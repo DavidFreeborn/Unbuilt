@@ -6,7 +6,7 @@ The collection has 16 proposals that remained on paper or in models and six that
 
 ## Architectural evidence
 
-The design records carry 74 references. Each of the 22 models was reviewed against published material. Where drawings disagree, or the evidence consists of a model or a single rendering, the notes explain the choice. Six heights use specific published totals or sums of published dimensions. For the other 16, the scale depends on interpretation, rounding, or assumptions about a particular version. The app shows rounded heights and explains uncertainty under Methods and sources. The technical measurements retain more digits for reproducibility.
+The design records carry 77 references. Each of the 22 models was reviewed against published material. Where drawings disagree, or the evidence consists of a model or a single rendering, the notes explain the choice. Six heights use specific published totals or sums of published dimensions. For the other 16, the scale depends on interpretation, rounding, or assumptions about a particular version. The app shows rounded heights and explains uncertainty under Methods and sources. The technical measurements retain more digits for reproducibility.
 
 | Studies | Review |
 | --- | --- |
@@ -26,13 +26,13 @@ The design records carry 74 references. Each of the 22 models was reviewed again
 
 The [124 matched pairs](https://davidfreeborn.github.io/Unbuilt/verification/changes.html) compare editions five and six with identical camera positions, field of view, targets and solar time. Chrome rendered each edition with its own viewer at the same viewport with the controls hidden. The captures are WebP at quality 94. The [coordinates](details/cameras.json) also drive **Open in 3D** in the gallery. Screen proportions can alter the crop.
 
-The full files contain 15,311,108 building triangles and 1,484,492 visitor triangles. This count includes closed cypress silhouettes for the plates. The viewer replaces those silhouettes with five instanced crown forms. The comparison uses simplified meshes.
+The full files contain 15,285,498 building triangles and 1,484,492 visitor triangles. This count includes closed cypress silhouettes for the plates. The viewer replaces those silhouettes with five instanced crown forms. The comparison uses simplified meshes.
 
 | Close view | Sixth edition |
 | --- | --- |
 | [Newton’s foliage](changes.html#newton-Tips) | The outer shoots carry lateral twigs, overlapping scale leaves and little woody cones. Thin tips resolve continuously over the last few metres. The denser interior uses folded cutouts. |
 | [Tatlin’s joints](changes.html#tatlin-Pin) | Rolled sections, bevelled joints and shaped rivet seats replace intersecting bars. The joints and bearing design are inferred. |
-| [Palace of the Soviets](changes.html#soviets-Eyes) | The face, hand and collar have been reshaped. A continuous sculpted surface joins the shirt, tie and lapels. The drum terraces have a single masonry roof and open-ended glazing below. All eleven scrolls have relief lettering. The six Latin-script inscriptions use modern approximations. |
+| [Palace of the Soviets](changes.html#soviets-Eyes) | Both editions now show the [pointing gesture](changes.html#soviets-Sleeve) and [profile](changes.html#soviets-Statue) from the 1939 sections. The tests measure the widths of the three drums, the fingertip, the lowered arm and the position of both shoes on the pedestal. A continuous sculpted surface joins the shirt, tie and lapels. The drum terraces have a single masonry roof and open-ended glazing below. All eleven scrolls have relief lettering. The six Latin-script inscriptions use modern approximations. |
 | [Berlin](changes.html#volkshalle-Palm) and [Baghdad](changes.html#crescent-Chasing) | Undercut leaf capitals and overlapping rows of feathers articulate the hall. The new hands follow the curve of the sash and the base of the lamp. The sleeves taper towards the turned cuffs. |
 | [Rabat](changes.html#hassan-Chutes) | Contiguous cells of enamel and gold form the wall of the bowl. Eight fluted nozzles direct narrowing streams into the basin. Submerged tiles, impact spray and jets represent one imagined instant. The number of spouts and design of the fittings are conjectural. |
 | [Bhojpur](changes.html#bhoj-Shaft) and [Mexico City](changes.html#benard-Nopal) | Closed stone reliefs follow the curve of the temple shafts. The new eagle grasps a serpent above a prickly pear. Its pedestal is 2.48 metres shorter to retain the model height of 65 metres. The studies in the research folder identify the comparanda and the limits of the drawings. |
@@ -59,8 +59,8 @@ The test looks at three consecutive frames at each pixel. It counts a reversal w
 
 | Move | Fifth rate | Sixth rate | Fifth severe | Sixth severe |
 | --- | ---: | ---: | ---: | ---: |
-| [soviets-Terraces](changes.html#soviets-Terraces) | 20131.19 | 494.72 | 272,990 | 185 |
-| [soviets-Sleeve](changes.html#soviets-Sleeve) | 555.22 | 13.82 | 5 | 0 |
+| [soviets-Terraces](changes.html#soviets-Terraces) | 617.52 | 327.76 | 25 | 21 |
+| [soviets-Sleeve](changes.html#soviets-Sleeve) | 110.16 | 32.31 | 12 | 17 |
 | [hassan-Inlay](changes.html#hassan-Inlay) | 1897.57 | 273.67 | 22,165 | 200 |
 | [hassan-Chutes](changes.html#hassan-Chutes) | 1905.97 | 180.71 | 20,399 | 73 |
 | [hassan-Band](changes.html#hassan-Band) | 1745.31 | 267.25 | 18,286 | 205 |
@@ -69,9 +69,11 @@ The test looks at three consecutive frames at each pixel. It counts a reversal w
 | [attraction-Jambs](changes.html#attraction-Jambs) | 1.25 | 0.62 | 0 | 1 |
 | [tatlin-Evening](changes.html#tatlin-Evening) | 29.04 | 23.51 | 1 | 1 |
 
-The strongest reductions are at the palace roof and the lower fountain inlay. The frontal hotel view has a higher rate with the added frame edges. Geometry tests check the central pane separately for a single reflection normal. Small reversals can occur on fine trim even without overlapping surfaces. The method cannot distinguish all samples on a passing highlight from depth flicker. The counts apply to these views and this hardware.
+The two Moscow moves were repeated with the corrected model in both editions. The hand view had fewer reversals overall in the sixth edition and five more at the severe threshold. The frontal hotel view has a higher rate with the added frame edges. Geometry tests check the central pane separately for a single reflection normal. Small reversals can occur on fine trim even without overlapping surfaces. The method cannot distinguish all samples on a passing highlight from depth flicker. The counts apply to these views and this hardware.
 
 ## Performance
+
+Timing runs predate the Moscow correction. The file sizes and geometry totals below refer to the corrected editions.
 
 [Timings and raw results](performance.json) include three runs per edition in separate headless Chrome processes on this Windows laptop, using the RTX 4070 Laptop GPU, a 1366 × 820 viewport, device scale 1 and offline mode. Each process opened the self-contained HTML and awaited the document fonts. The time to read and parse the HTML itself is excluded. The operating system and graphics driver caches were left in place. Each edition prepared its own assets as usual.
 
@@ -84,11 +86,11 @@ The strongest reductions are at the palace roof and the lower fountain inlay. Th
 | Close-up frame interval, 95th percentile per drag | 16.9 | 17 |
 | Close-up pointer dispatch, 95th percentile per drag | 0.2 | 0.2 |
 
-The standalone file fell from 131.5 MB to 121.8 MB. The first model ranged from 1,095 to 2,010 ms in the fifth edition and from 1,138 to 1,920 ms in the sixth. Three repetitions on one machine cannot establish a general speed comparison. The median opening time across all 22 models in the separate website test was 246.5 ms.
+The standalone file fell from 132.2 MB to 121.7 MB. The first model ranged from 1,095 to 2,010 ms in the fifth edition and from 1,138 to 1,920 ms in the sixth. Three repetitions on one machine cannot establish a general speed comparison. The median opening time across all 22 models in the separate website test was 246.5 ms.
 
 Model timings run from changing the URL fragment to the animation callback observing a submitted 3D frame. GPU presentation and monitor latency are outside this measurement. The sequence was Newton, Tatlin, Palace of the Soviets, Liverpool, then the palace, Tatlin and Newton again. For each of the first four models the test drags over 44 animation callbacks, then starts at eye level, applies seven wheel increments and repeats the drag. Each drag uses a real pointer press followed by scripted moves on the canvas. The three movement rows give medians of 12 per-gesture percentiles. Browser timers have limited precision. The distant view was already near the 60 Hz refresh interval.
 
-Exact copies of vertices are now shared when positions, normals, baked colours and any required texture coordinates agree. Models with entirely world-space materials use 12 bytes per packed vertex instead of 16. Across the full building files, [decoded vertex and index arrays](totals.json) together total 520.0 MB, down from 612.8 MB. These are summed array lengths across the collection. They exclude photographs, texture memory, reflection and picking indices, render targets and the application itself. The renderer loads one full building at a time. Local lighting passes on sculpture and stone relief add detail to the baked vertex colours without additional scene draws.
+Exact copies of vertices are now shared when positions, normals, baked colours and any required texture coordinates agree. Models with entirely world-space materials use 12 bytes per packed vertex instead of 16. Across the full building files, [decoded vertex and index arrays](totals.json) together total 519.6 MB, down from 623.3 MB. These are summed array lengths across the collection. They exclude photographs, texture memory, reflection and picking indices, render targets and the application itself. The renderer loads one full building at a time. Local lighting passes on sculpture and stone relief add detail to the baked vertex colours without additional scene draws.
 
 A separate [catalogue test](catalogue.json) activated the link for each of the eight rebuilt designs after giving it keyboard focus for 550 ms. Each edition ran three times in a fresh offline Chrome process per run, with a 1,100 ms wait on the opening map. The median across 24 activations per edition fell from 269.5 to 47 ms. Timing starts at activation and excludes the pause, during which the new viewer can fetch and decode the selected model. The median for immediate switches to the three uncached designs in the first test rose from 233 to 255 ms. The two tests have different samples and entry paths.
 
@@ -98,7 +100,7 @@ A separate desktop run at 1440 × 900 visited every design, opened the fitted co
 
 ## Verification and limitations
 
-[59 passing tests](tests.txt) cover decoded geometry, catalogue consistency, heights, home framing, comparison meshes, the sun path, camera sensitivity, tree instances, reflection bounds and ray intersections against the standard Three.js implementation. The regression tests include 3,960 rays at the joints in the lighthouse wall, 3,600 probes across the fountain inlay, the absence of horizontal glass triangles on the palace and the orientation of one hotel pane. The gallery check matched all 124 links to the camera list. It opened twelve in the portable viewer, checked their distances and clocks and returned each to full view. The [browser audit](audit.json) recorded no page errors or automated accessibility violations in the tested views. Checks included the nested static site, offline HTML, reduced motion, touch emulation, keyboard input, measuring, fullscreen, comparison selection, overlay, switching views and the non-WebGL fallback.
+[61 passing tests](tests.txt) cover decoded geometry, catalogue consistency, heights, home framing, comparison meshes, the sun path, camera sensitivity, tree instances, reflection bounds and ray intersections against the standard Three.js implementation. The regression tests include 3,960 rays at the joints in the lighthouse wall, 3,600 probes across the fountain inlay, the absence of horizontal glass triangles on the palace and the orientation of one hotel pane. The gallery check matched all 124 links to the camera list. It opened fourteen in the portable viewer, checked their distances and clocks and returned each to full view. The [browser audit](audit.json) recorded no page errors or automated accessibility violations in the tested views. Checks included the nested static site, offline HTML, reduced motion, touch emulation, keyboard input, measuring, fullscreen, comparison selection, overlay, switching views and the non-WebGL fallback.
 
 In the [camera test](interaction.json), a 100 px drag turned the model through 32.75° at full view and 7.97° close up on Newton, the Governor’s Palace and Sky Mile Tower. [Tatlin through the day](time.png) shows eight clock settings.
 
