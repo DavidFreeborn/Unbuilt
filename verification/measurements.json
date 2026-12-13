@@ -9,7 +9,7 @@
       "height": 150,
       "width": 252,
       "depth": 270.44999998807907,
-      "triangles": 236788,
+      "triangles": 240992,
       "materials": [
         "limestone",
         "marble",
@@ -25,7 +25,7 @@
       "height": 150,
       "width": 252,
       "depth": 270.44999998807907,
-      "triangles": 44017,
+      "triangles": 44054,
       "materials": [
         "limestone",
         "marble",
@@ -105,7 +105,7 @@
       "height": 416.4999998113528,
       "width": 364.1600000858307,
       "depth": 467.8799939393997,
-      "triangles": 1521219,
+      "triangles": 1543115,
       "materials": [
         "limestone",
         "marble",
@@ -121,7 +121,7 @@
       "height": 416.4999998113528,
       "width": 364.1600000858307,
       "depth": 467.8799939393997,
-      "triangles": 85893,
+      "triangles": 86106,
       "materials": [
         "limestone",
         "marble",
@@ -315,7 +315,7 @@
       "height": 40.7400016784668,
       "width": 63.56999969482422,
       "depth": 57.44399976730347,
-      "triangles": 35352,
+      "triangles": 35308,
       "materials": [
         "concrete",
         "glass",
@@ -329,7 +329,7 @@
       "height": 40.7400016784668,
       "width": 63.56999969482422,
       "depth": 57.44399976730347,
-      "triangles": 35352,
+      "triangles": 35308,
       "materials": [
         "concrete",
         "glass",
@@ -361,7 +361,7 @@
       "height": 156.00000000014902,
       "width": 218.48999997615815,
       "depth": 147.80999997615814,
-      "triangles": 196028,
+      "triangles": 196940,
       "materials": [
         "concrete",
         "iron",
@@ -375,7 +375,7 @@
       "height": 156.00000000014902,
       "width": 218.48999997615815,
       "depth": 147.80999997615814,
-      "triangles": 45696,
+      "triangles": 45776,
       "materials": [
         "concrete",
         "iron",
@@ -553,9 +553,9 @@
     "estimated": true,
     "main": {
       "height": 59.999999895095826,
-      "width": 54.547999985456464,
-      "depth": 54.547999985456464,
-      "triangles": 349732,
+      "width": 54.54800000106204,
+      "depth": 54.54800000106204,
+      "triangles": 349780,
       "materials": [
         "ashlar",
         "glass",
@@ -571,9 +571,9 @@
     },
     "scale": {
       "height": 59.999999895095826,
-      "width": 54.547999985456464,
-      "depth": 54.547999985456464,
-      "triangles": 56738,
+      "width": 54.54800000106204,
+      "depth": 54.54800000106204,
+      "triangles": 56795,
       "materials": [
         "ashlar",
         "glass",
@@ -609,7 +609,7 @@
       "height": 79.99999999165534,
       "width": 158.74559991073608,
       "depth": 158.74559991073608,
-      "triangles": 874240,
+      "triangles": 874288,
       "materials": [
         "limestone",
         "marble",
@@ -627,7 +627,7 @@
       "height": 79.99999999165534,
       "width": 158.74559991073608,
       "depth": 158.74559991073608,
-      "triangles": 44983,
+      "triangles": 44985,
       "materials": [
         "limestone",
         "marble",
@@ -808,8 +808,8 @@
     "main": {
       "height": 30.48116522568189,
       "width": 124.65273523330688,
-      "depth": 112.35252743567526,
-      "triangles": 309592,
+      "depth": 112.35452743583917,
+      "triangles": 315528,
       "materials": [
         "concrete",
         "glass",
@@ -823,8 +823,8 @@
     "scale": {
       "height": 30.48116522568189,
       "width": 124.65273523330688,
-      "depth": 112.35252743567526,
-      "triangles": 65960,
+      "depth": 112.35452743583917,
+      "triangles": 66027,
       "materials": [
         "concrete",
         "glass",
@@ -962,8 +962,8 @@
     "main": {
       "height": 300,
       "width": 176,
-      "depth": 217.91593467061088,
-      "triangles": 313636,
+      "depth": 218.38744023673627,
+      "triangles": 313900,
       "materials": [
         "ashlar",
         "concrete",
@@ -976,7 +976,7 @@
     "scale": {
       "height": 300,
       "width": 176,
-      "depth": 217.91593467061088,
+      "depth": 218.38744023673627,
       "triangles": 47828,
       "materials": [
         "ashlar",
@@ -1008,8 +1008,8 @@
     "main": {
       "height": 41.20000002384186,
       "width": 156.23750545639592,
-      "depth": 52.81628292359024,
-      "triangles": 291408,
+      "depth": 54.1038033022309,
+      "triangles": 294096,
       "materials": [
         "granite",
         "metal",
@@ -1022,8 +1022,8 @@
     "scale": {
       "height": 41.20000002384186,
       "width": 156.23750545639592,
-      "depth": 52.81628292359024,
-      "triangles": 46785,
+      "depth": 54.1038033022309,
+      "triangles": 46832,
       "materials": [
         "granite",
         "metal",
