@@ -1,0 +1,18 @@
+{
+  "fifth": {
+    "faces": 12785656,
+    "vertices": 16113766,
+    "vertexBytes": 467299214,
+    "indexBytes": 145457388,
+    "visitors": 1484492,
+    "standaloneBytes": 131540136
+  },
+  "sixth": {
+    "faces": 15311108,
+    "vertices": 15850286,
+    "vertexBytes": 344567766,
+    "indexBytes": 175422804,
+    "visitors": 1484492,
+    "standaloneBytes": 121848892
+  }
+}

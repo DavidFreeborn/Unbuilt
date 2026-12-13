@@ -1,0 +1,186 @@
+{
+  "fifth": {
+    "soviets-Terraces": {
+      "frames": 21,
+      "w": 1514,
+      "h": 948,
+      "nonempty": 21,
+      "changes": 11454333,
+      "events": 548981,
+      "severe": 272990,
+      "perMillion": 20131.19
+    },
+    "soviets-Sleeve": {
+      "frames": 21,
+      "w": 1514,
+      "h": 948,
+      "nonempty": 21,
+      "changes": 11187780,
+      "events": 15141,
+      "severe": 5,
+      "perMillion": 555.22
+    },
+    "hassan-Inlay": {
+      "frames": 21,
+      "w": 1514,
+      "h": 948,
+      "nonempty": 21,
+      "changes": 7517703,
+      "events": 51747,
+      "severe": 22165,
+      "perMillion": 1897.57
+    },
+    "hassan-Chutes": {
+      "frames": 21,
+      "w": 1514,
+      "h": 948,
+      "nonempty": 21,
+      "changes": 7186640,
+      "events": 51976,
+      "severe": 20399,
+      "perMillion": 1905.97
+    },
+    "hassan-Band": {
+      "frames": 21,
+      "w": 1514,
+      "h": 948,
+      "nonempty": 21,
+      "changes": 8037017,
+      "events": 47595,
+      "severe": 18286,
+      "perMillion": 1745.31
+    },
+    "hassan-Spouts": {
+      "frames": 21,
+      "w": 1514,
+      "h": 948,
+      "nonempty": 21,
+      "changes": 7524698,
+      "events": 8099,
+      "severe": 834,
+      "perMillion": 296.99
+    },
+    "attraction-Casements": {
+      "frames": 21,
+      "w": 1514,
+      "h": 948,
+      "nonempty": 21,
+      "changes": 13000738,
+      "events": 261,
+      "severe": 1,
+      "perMillion": 9.57
+    },
+    "attraction-Jambs": {
+      "frames": 21,
+      "w": 1514,
+      "h": 948,
+      "nonempty": 21,
+      "changes": 10978785,
+      "events": 34,
+      "severe": 0,
+      "perMillion": 1.25
+    },
+    "tatlin-Evening": {
+      "frames": 21,
+      "w": 1514,
+      "h": 948,
+      "nonempty": 21,
+      "changes": 2601431,
+      "events": 792,
+      "severe": 1,
+      "perMillion": 29.04
+    }
+  },
+  "sixth": {
+    "soviets-Terraces": {
+      "frames": 21,
+      "w": 1514,
+      "h": 948,
+      "nonempty": 21,
+      "changes": 9785452,
+      "events": 13491,
+      "severe": 185,
+      "perMillion": 494.72
+    },
+    "soviets-Sleeve": {
+      "frames": 21,
+      "w": 1514,
+      "h": 948,
+      "nonempty": 21,
+      "changes": 10505983,
+      "events": 377,
+      "severe": 0,
+      "perMillion": 13.82
+    },
+    "hassan-Inlay": {
+      "frames": 21,
+      "w": 1514,
+      "h": 948,
+      "nonempty": 21,
+      "changes": 6899484,
+      "events": 7463,
+      "severe": 200,
+      "perMillion": 273.67
+    },
+    "hassan-Chutes": {
+      "frames": 21,
+      "w": 1514,
+      "h": 948,
+      "nonempty": 21,
+      "changes": 6087871,
+      "events": 4928,
+      "severe": 73,
+      "perMillion": 180.71
+    },
+    "hassan-Band": {
+      "frames": 21,
+      "w": 1514,
+      "h": 948,
+      "nonempty": 21,
+      "changes": 6367053,
+      "events": 7288,
+      "severe": 205,
+      "perMillion": 267.25
+    },
+    "hassan-Spouts": {
+      "frames": 21,
+      "w": 1514,
+      "h": 948,
+      "nonempty": 21,
+      "changes": 6553354,
+      "events": 6116,
+      "severe": 65,
+      "perMillion": 224.27
+    },
+    "attraction-Casements": {
+      "frames": 21,
+      "w": 1514,
+      "h": 948,
+      "nonempty": 21,
+      "changes": 12336813,
+      "events": 479,
+      "severe": 2,
+      "perMillion": 17.56
+    },
+    "attraction-Jambs": {
+      "frames": 21,
+      "w": 1514,
+      "h": 948,
+      "nonempty": 21,
+      "changes": 10250035,
+      "events": 17,
+      "severe": 1,
+      "perMillion": 0.62
+    },
+    "tatlin-Evening": {
+      "frames": 21,
+      "w": 1514,
+      "h": 948,
+      "nonempty": 21,
+      "changes": 1948576,
+      "events": 641,
+      "severe": 1,
+      "perMillion": 23.51
+    }
+  }
+}

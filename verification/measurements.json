@@ -1,0 +1,1094 @@
+[
+  {
+    "id": "newton",
+    "title": "Cenotaph for Newton",
+    "place": "Paris",
+    "year": "1784",
+    "estimated": true,
+    "main": {
+      "height": 150,
+      "width": 252,
+      "depth": 270.44999998807907,
+      "triangles": 236788,
+      "materials": [
+        "limestone",
+        "marble",
+        "stone",
+        "plain",
+        "shell",
+        "wood",
+        "foliage",
+        "bronze"
+      ]
+    },
+    "scale": {
+      "height": 150,
+      "width": 252,
+      "depth": 270.44999998807907,
+      "triangles": 44017,
+      "materials": [
+        "limestone",
+        "marble",
+        "stone",
+        "plain",
+        "shell",
+        "wood",
+        "foliage",
+        "bronze"
+      ]
+    },
+    "visitor": {
+      "height": 1.6999999999999997,
+      "width": 0.556841637506443,
+      "depth": 0.4505371621101717,
+      "triangles": 61606,
+      "materials": [
+        "plain",
+        "visitor-young",
+        "twill"
+      ]
+    }
+  },
+  {
+    "id": "tatlin",
+    "title": "Tatlin’s Tower",
+    "place": "Petrograd",
+    "year": "1919–20",
+    "estimated": false,
+    "main": {
+      "height": 400,
+      "width": 368.5438952589035,
+      "depth": 366.03999999046323,
+      "triangles": 937011,
+      "materials": [
+        "redsteel",
+        "iron",
+        "concrete",
+        "metal",
+        "glass",
+        "roof"
+      ]
+    },
+    "scale": {
+      "height": 400,
+      "width": 368.5438952589035,
+      "depth": 366.03999999046323,
+      "triangles": 46589,
+      "materials": [
+        "redsteel",
+        "iron",
+        "concrete",
+        "metal",
+        "glass",
+        "roof"
+      ]
+    },
+    "visitor": {
+      "height": 1.7000000000000002,
+      "width": 0.5764245794985963,
+      "depth": 0.39268117782289985,
+      "triangles": 63879,
+      "materials": [
+        "plain",
+        "visitor-young",
+        "twill"
+      ]
+    }
+  },
+  {
+    "id": "soviets",
+    "title": "Palace of the Soviets",
+    "place": "Moscow",
+    "year": "1939",
+    "estimated": false,
+    "main": {
+      "height": 416.4999998113528,
+      "width": 364.1600000858307,
+      "depth": 446.4800000429153,
+      "triangles": 1546829,
+      "materials": [
+        "limestone",
+        "marble",
+        "granite",
+        "metal",
+        "glass",
+        "bronze",
+        "gilt",
+        "monel"
+      ]
+    },
+    "scale": {
+      "height": 416.4999998113528,
+      "width": 364.1600000858307,
+      "depth": 446.4800000429153,
+      "triangles": 85416,
+      "materials": [
+        "limestone",
+        "marble",
+        "granite",
+        "metal",
+        "glass",
+        "bronze",
+        "gilt",
+        "monel"
+      ]
+    },
+    "visitor": {
+      "height": 1.7000000000000002,
+      "width": 0.5009247728997374,
+      "depth": 0.40847885860355504,
+      "triangles": 63722,
+      "materials": [
+        "plain",
+        "visitor-young",
+        "twill"
+      ]
+    }
+  },
+  {
+    "id": "volkshalle",
+    "title": "Volkshalle",
+    "place": "Berlin",
+    "year": "1939",
+    "estimated": false,
+    "main": {
+      "height": 319.9999999268189,
+      "width": 351,
+      "depth": 389.5,
+      "triangles": 1147856,
+      "materials": [
+        "stone",
+        "limestone",
+        "marble",
+        "glass",
+        "bronze",
+        "granite",
+        "gilt",
+        "copper",
+        "metal"
+      ]
+    },
+    "scale": {
+      "height": 319.9999999268189,
+      "width": 351,
+      "depth": 389.5,
+      "triangles": 83975,
+      "materials": [
+        "stone",
+        "limestone",
+        "marble",
+        "glass",
+        "bronze",
+        "granite",
+        "gilt",
+        "copper",
+        "metal"
+      ]
+    },
+    "visitor": {
+      "height": 1.6999999999999997,
+      "width": 0.5497826797977885,
+      "depth": 0.4489636523965461,
+      "triangles": 63522,
+      "materials": [
+        "plain",
+        "visitor-older",
+        "twill"
+      ]
+    }
+  },
+  {
+    "id": "liverpool",
+    "title": "Metropolitan Cathedral",
+    "place": "Liverpool",
+    "year": "1932–34",
+    "estimated": false,
+    "main": {
+      "height": 155.0000000190735,
+      "width": 139.00000000000003,
+      "depth": 207.89291303779652,
+      "triangles": 359026,
+      "materials": [
+        "brick",
+        "roof",
+        "granite",
+        "limestone",
+        "marble",
+        "glass",
+        "iron",
+        "copper",
+        "bronze",
+        "wood",
+        "gold"
+      ]
+    },
+    "scale": {
+      "height": 155.0000000190735,
+      "width": 139.00000000000003,
+      "depth": 207.89291303779652,
+      "triangles": 48507,
+      "materials": [
+        "brick",
+        "roof",
+        "granite",
+        "limestone",
+        "marble",
+        "glass",
+        "iron",
+        "copper",
+        "bronze",
+        "wood",
+        "gold"
+      ]
+    },
+    "visitor": {
+      "height": 1.7,
+      "width": 0.5100640156707461,
+      "depth": 0.41788650995312465,
+      "triangles": 63444,
+      "materials": [
+        "plain",
+        "visitor-young",
+        "twill"
+      ]
+    }
+  },
+  {
+    "id": "crescent",
+    "title": "Crescent Opera House",
+    "place": "Baghdad",
+    "year": "1957",
+    "estimated": true,
+    "main": {
+      "height": 101,
+      "width": 180.39999961853027,
+      "depth": 163.7099999976158,
+      "triangles": 1363258,
+      "materials": [
+        "ashlar",
+        "copper",
+        "limestone",
+        "bronze",
+        "metal",
+        "glass",
+        "gilt",
+        "roof",
+        "brick"
+      ]
+    },
+    "scale": {
+      "height": 101,
+      "width": 180.39999961853027,
+      "depth": 163.7099999976158,
+      "triangles": 52002,
+      "materials": [
+        "ashlar",
+        "copper",
+        "limestone",
+        "bronze",
+        "metal",
+        "glass",
+        "gilt",
+        "roof",
+        "brick"
+      ]
+    },
+    "visitor": {
+      "height": 1.6999999999999997,
+      "width": 0.5584801195710865,
+      "depth": 0.3500295501318367,
+      "triangles": 67497,
+      "materials": [
+        "plain",
+        "visitor-older",
+        "twill"
+      ]
+    }
+  },
+  {
+    "id": "governor",
+    "title": "Governor’s Palace",
+    "place": "Chandigarh",
+    "year": "1951–53",
+    "estimated": true,
+    "main": {
+      "height": 40.7400016784668,
+      "width": 63.56999969482422,
+      "depth": 57.44399976730347,
+      "triangles": 35352,
+      "materials": [
+        "concrete",
+        "glass",
+        "bronze",
+        "wood",
+        "plaster",
+        "metal"
+      ]
+    },
+    "scale": {
+      "height": 40.7400016784668,
+      "width": 63.56999969482422,
+      "depth": 57.44399976730347,
+      "triangles": 35352,
+      "materials": [
+        "concrete",
+        "glass",
+        "bronze",
+        "wood",
+        "plaster",
+        "metal"
+      ]
+    },
+    "visitor": {
+      "height": 1.7,
+      "width": 0.5656917104079452,
+      "depth": 0.41232026967825525,
+      "triangles": 72233,
+      "materials": [
+        "plain",
+        "visitor-young",
+        "twill"
+      ]
+    }
+  },
+  {
+    "id": "air",
+    "title": "City in the Air",
+    "place": "Tokyo",
+    "year": "1960–61",
+    "estimated": true,
+    "main": {
+      "height": 156.00000000014902,
+      "width": 218.48999997615815,
+      "depth": 147.80999997615814,
+      "triangles": 196028,
+      "materials": [
+        "concrete",
+        "iron",
+        "roof",
+        "metal",
+        "glass",
+        "copper"
+      ]
+    },
+    "scale": {
+      "height": 156.00000000014902,
+      "width": 218.48999997615815,
+      "depth": 147.80999997615814,
+      "triangles": 45696,
+      "materials": [
+        "concrete",
+        "iron",
+        "roof",
+        "metal",
+        "glass",
+        "copper"
+      ]
+    },
+    "visitor": {
+      "height": 1.7000000000000002,
+      "width": 0.5290287158004798,
+      "depth": 0.443183855486995,
+      "triangles": 67426,
+      "materials": [
+        "plain",
+        "visitor-young",
+        "twill"
+      ]
+    }
+  },
+  {
+    "id": "attraction",
+    "title": "Hotel Attraction",
+    "place": "New York",
+    "year": "1908?",
+    "estimated": true,
+    "main": {
+      "height": 300.000000038147,
+      "width": 192.74999999642372,
+      "depth": 192.74999999642372,
+      "triangles": 890420,
+      "materials": [
+        "copper",
+        "gold",
+        "marble",
+        "stone",
+        "bronze",
+        "metal",
+        "glass",
+        "ashlar"
+      ]
+    },
+    "scale": {
+      "height": 300.000000038147,
+      "width": 192.74999999642372,
+      "depth": 192.74999999642372,
+      "triangles": 96942,
+      "materials": [
+        "copper",
+        "gold",
+        "marble",
+        "stone",
+        "bronze",
+        "metal",
+        "glass",
+        "ashlar"
+      ]
+    },
+    "visitor": {
+      "height": 1.7,
+      "width": 0.5278962748171164,
+      "depth": 0.35567397888371,
+      "triangles": 63743,
+      "materials": [
+        "plain",
+        "visitor-young",
+        "twill"
+      ]
+    }
+  },
+  {
+    "id": "hassan",
+    "title": "Great Mosque of Hassan",
+    "place": "Rabat",
+    "year": "1195–99",
+    "estimated": true,
+    "main": {
+      "height": 86.58999994277954,
+      "width": 142.45999999761585,
+      "depth": 198.03399694097044,
+      "triangles": 1401354,
+      "materials": [
+        "ashlar",
+        "stone",
+        "wood",
+        "bronze",
+        "gold",
+        "tile",
+        "marble",
+        "limestone",
+        "water",
+        "jet"
+      ]
+    },
+    "scale": {
+      "height": 86.58999994277954,
+      "width": 142.45999999761585,
+      "depth": 198.03399694097044,
+      "triangles": 51866,
+      "materials": [
+        "ashlar",
+        "stone",
+        "wood",
+        "bronze",
+        "gold",
+        "tile",
+        "marble",
+        "limestone",
+        "water",
+        "jet"
+      ]
+    },
+    "visitor": {
+      "height": 1.7000000000000002,
+      "width": 0.5586761492087511,
+      "depth": 0.4127239875149895,
+      "triangles": 66448,
+      "materials": [
+        "plain",
+        "visitor-older",
+        "twill"
+      ]
+    }
+  },
+  {
+    "id": "bhoj",
+    "title": "Bhojeshwar Temple",
+    "place": "Bhojpur",
+    "year": "11th century",
+    "estimated": true,
+    "main": {
+      "height": 99.99999999403954,
+      "width": 54.009999980926516,
+      "depth": 65.39243879150298,
+      "triangles": 1648836,
+      "materials": [
+        "stone",
+        "ashlar",
+        "wood",
+        "bronze",
+        "gold"
+      ]
+    },
+    "scale": {
+      "height": 99.99999999403954,
+      "width": 54.009999980926516,
+      "depth": 65.39243879150298,
+      "triangles": 68684,
+      "materials": [
+        "stone",
+        "ashlar",
+        "wood",
+        "bronze",
+        "gold"
+      ]
+    },
+    "visitor": {
+      "height": 1.7,
+      "width": 0.5330534816753147,
+      "depth": 0.38087054499271655,
+      "triangles": 69070,
+      "materials": [
+        "plain",
+        "visitor-young",
+        "twill"
+      ]
+    }
+  },
+  {
+    "id": "globe",
+    "title": "The Great Globe",
+    "place": "Paris",
+    "year": "1898",
+    "estimated": true,
+    "main": {
+      "height": 59.999999895095826,
+      "width": 54.547999985456464,
+      "depth": 54.547999985456464,
+      "triangles": 349732,
+      "materials": [
+        "ashlar",
+        "glass",
+        "stone",
+        "marble",
+        "copper",
+        "bronze",
+        "limestone",
+        "gold",
+        "iron",
+        "earth"
+      ]
+    },
+    "scale": {
+      "height": 59.999999895095826,
+      "width": 54.547999985456464,
+      "depth": 54.547999985456464,
+      "triangles": 56738,
+      "materials": [
+        "ashlar",
+        "glass",
+        "stone",
+        "marble",
+        "copper",
+        "bronze",
+        "limestone",
+        "gold",
+        "iron",
+        "earth"
+      ]
+    },
+    "visitor": {
+      "height": 1.7000000000000002,
+      "width": 0.6662985279091862,
+      "depth": 0.5375013221943634,
+      "triangles": 77444,
+      "materials": [
+        "plain",
+        "visitor-young",
+        "twill"
+      ]
+    }
+  },
+  {
+    "id": "capitol",
+    "title": "The Australian Capitol",
+    "place": "Canberra",
+    "year": "1911–12",
+    "estimated": true,
+    "main": {
+      "height": 79.99999999165534,
+      "width": 158.74559991073608,
+      "depth": 158.74559991073608,
+      "triangles": 874240,
+      "materials": [
+        "limestone",
+        "marble",
+        "glass",
+        "stone",
+        "copper",
+        "bronze",
+        "gold",
+        "metal",
+        "wood",
+        "granite"
+      ]
+    },
+    "scale": {
+      "height": 79.99999999165534,
+      "width": 158.74559991073608,
+      "depth": 158.74559991073608,
+      "triangles": 44983,
+      "materials": [
+        "limestone",
+        "marble",
+        "glass",
+        "stone",
+        "copper",
+        "bronze",
+        "gold",
+        "metal",
+        "wood",
+        "granite"
+      ]
+    },
+    "visitor": {
+      "height": 1.7,
+      "width": 0.5567793388350042,
+      "depth": 0.34914236072589977,
+      "triangles": 63760,
+      "materials": [
+        "plain",
+        "visitor-older",
+        "twill"
+      ]
+    }
+  },
+  {
+    "id": "fuji",
+    "title": "Mount Fuji Memorial",
+    "place": "Mount Fuji",
+    "year": "1942",
+    "estimated": true,
+    "main": {
+      "height": 44.999999985694885,
+      "width": 185.02000427246094,
+      "depth": 153.5199999809265,
+      "triangles": 417656,
+      "materials": [
+        "stone",
+        "concrete",
+        "ashlar",
+        "granite",
+        "limestone",
+        "marble",
+        "copper",
+        "glass",
+        "wood",
+        "bronze"
+      ]
+    },
+    "scale": {
+      "height": 44.999999985694885,
+      "width": 185.02000427246094,
+      "depth": 153.5199999809265,
+      "triangles": 44833,
+      "materials": [
+        "stone",
+        "concrete",
+        "ashlar",
+        "granite",
+        "limestone",
+        "marble",
+        "copper",
+        "glass",
+        "wood",
+        "bronze"
+      ]
+    },
+    "visitor": {
+      "height": 1.7000000000000002,
+      "width": 0.5820331818732538,
+      "depth": 0.3862856982505302,
+      "triangles": 62665,
+      "materials": [
+        "plain",
+        "visitor-older",
+        "twill"
+      ]
+    }
+  },
+  {
+    "id": "caracas",
+    "title": "Museum of Modern Art",
+    "place": "Caracas",
+    "year": "1955",
+    "estimated": true,
+    "main": {
+      "height": 22.854999999701977,
+      "width": 92.15650001101196,
+      "depth": 70.03300002336502,
+      "triangles": 33680,
+      "materials": [
+        "concrete",
+        "glass",
+        "metal",
+        "plaster",
+        "copper"
+      ]
+    },
+    "scale": {
+      "height": 22.854999999701977,
+      "width": 92.15650001101196,
+      "depth": 70.03300002336502,
+      "triangles": 33680,
+      "materials": [
+        "concrete",
+        "glass",
+        "metal",
+        "plaster",
+        "copper"
+      ]
+    },
+    "visitor": {
+      "height": 1.6999999999999997,
+      "width": 0.5859146773950672,
+      "depth": 0.5000613396949629,
+      "triangles": 81076,
+      "materials": [
+        "plain",
+        "visitor-young",
+        "twill"
+      ]
+    }
+  },
+  {
+    "id": "illinois",
+    "title": "The Illinois",
+    "place": "Chicago",
+    "year": "1956",
+    "estimated": false,
+    "main": {
+      "height": 1731.2639990844727,
+      "width": 341.1710588718795,
+      "depth": 295.46280401908393,
+      "triangles": 240336,
+      "materials": [
+        "glass",
+        "metal",
+        "gold",
+        "iron",
+        "bronze",
+        "concrete",
+        "granite"
+      ]
+    },
+    "scale": {
+      "height": 1731.2639990844727,
+      "width": 341.1710588718795,
+      "depth": 295.46280401908393,
+      "triangles": 45142,
+      "materials": [
+        "glass",
+        "metal",
+        "gold",
+        "iron",
+        "bronze",
+        "concrete",
+        "granite"
+      ]
+    },
+    "visitor": {
+      "height": 1.7,
+      "width": 0.47550515434902285,
+      "depth": 0.4360613824674292,
+      "triangles": 63851,
+      "materials": [
+        "plain",
+        "visitor-older",
+        "twill"
+      ]
+    }
+  },
+  {
+    "id": "ouaga",
+    "title": "Burkina Faso National Assembly",
+    "place": "Ouagadougou",
+    "year": "2015",
+    "estimated": true,
+    "main": {
+      "height": 30.48116522568189,
+      "width": 124.65273523330688,
+      "depth": 112.35252743567526,
+      "triangles": 309592,
+      "materials": [
+        "concrete",
+        "glass",
+        "wood",
+        "bronze",
+        "stone",
+        "plaster",
+        "foliage"
+      ]
+    },
+    "scale": {
+      "height": 30.48116522568189,
+      "width": 124.65273523330688,
+      "depth": 112.35252743567526,
+      "triangles": 65960,
+      "materials": [
+        "concrete",
+        "glass",
+        "wood",
+        "bronze",
+        "stone",
+        "plaster",
+        "foliage"
+      ]
+    },
+    "visitor": {
+      "height": 1.7000000000000002,
+      "width": 0.4941283626731426,
+      "depth": 0.4884548222811005,
+      "triangles": 77152,
+      "materials": [
+        "plain",
+        "visitor-young",
+        "twill"
+      ]
+    }
+  },
+  {
+    "id": "accra",
+    "title": "National Cathedral of Ghana",
+    "place": "Accra",
+    "year": "2018",
+    "estimated": true,
+    "main": {
+      "height": 41,
+      "width": 134.49999997615816,
+      "depth": 199.5849999998212,
+      "triangles": 274072,
+      "materials": [
+        "concrete",
+        "stone",
+        "marble",
+        "bronze",
+        "metal",
+        "glass",
+        "wood",
+        "roof"
+      ]
+    },
+    "scale": {
+      "height": 41,
+      "width": 134.49999997615816,
+      "depth": 199.5849999998212,
+      "triangles": 45608,
+      "materials": [
+        "concrete",
+        "stone",
+        "marble",
+        "bronze",
+        "metal",
+        "glass",
+        "wood",
+        "roof"
+      ]
+    },
+    "visitor": {
+      "height": 1.7000000000000002,
+      "width": 0.5153390061805452,
+      "depth": 0.4240503932772327,
+      "triangles": 64677,
+      "materials": [
+        "plain",
+        "visitor-young",
+        "twill"
+      ]
+    }
+  },
+  {
+    "id": "benard",
+    "title": "Federal Legislative Palace",
+    "place": "Mexico City",
+    "year": "1910",
+    "estimated": true,
+    "main": {
+      "height": 65.0000000004635,
+      "width": 115.17999999046329,
+      "depth": 134.28999995708466,
+      "triangles": 1620774,
+      "materials": [
+        "granite",
+        "ashlar",
+        "stone",
+        "limestone",
+        "copper",
+        "bronze",
+        "glass",
+        "marble",
+        "metal",
+        "wood",
+        "gold"
+      ]
+    },
+    "scale": {
+      "height": 65.0000000004635,
+      "width": 115.17999999046329,
+      "depth": 134.28999995708466,
+      "triangles": 56350,
+      "materials": [
+        "granite",
+        "ashlar",
+        "stone",
+        "limestone",
+        "copper",
+        "bronze",
+        "glass",
+        "marble",
+        "metal",
+        "wood",
+        "gold"
+      ]
+    },
+    "visitor": {
+      "height": 1.7,
+      "width": 0.515727578624872,
+      "depth": 0.4201999010799287,
+      "triangles": 63643,
+      "materials": [
+        "plain",
+        "visitor-young",
+        "twill"
+      ]
+    }
+  },
+  {
+    "id": "melnikov",
+    "title": "Columbus Memorial Lighthouse",
+    "place": "Santo Domingo",
+    "year": "1929",
+    "estimated": true,
+    "main": {
+      "height": 300,
+      "width": 176,
+      "depth": 217.91593467061088,
+      "triangles": 313636,
+      "materials": [
+        "ashlar",
+        "concrete",
+        "glass",
+        "stone",
+        "metal",
+        "iron"
+      ]
+    },
+    "scale": {
+      "height": 300,
+      "width": 176,
+      "depth": 217.91593467061088,
+      "triangles": 47828,
+      "materials": [
+        "ashlar",
+        "concrete",
+        "glass",
+        "stone",
+        "metal",
+        "iron"
+      ]
+    },
+    "visitor": {
+      "height": 1.7,
+      "width": 0.4942304960400334,
+      "depth": 0.38438962493455975,
+      "triangles": 63804,
+      "materials": [
+        "plain",
+        "visitor-young",
+        "twill"
+      ]
+    }
+  },
+  {
+    "id": "peak",
+    "title": "The Peak",
+    "place": "Hong Kong",
+    "year": "1982–83",
+    "estimated": true,
+    "main": {
+      "height": 41.20000002384186,
+      "width": 156.23750545639592,
+      "depth": 52.81628292359024,
+      "triangles": 291408,
+      "materials": [
+        "granite",
+        "metal",
+        "concrete",
+        "glass",
+        "marble",
+        "water"
+      ]
+    },
+    "scale": {
+      "height": 41.20000002384186,
+      "width": 156.23750545639592,
+      "depth": 52.81628292359024,
+      "triangles": 46785,
+      "materials": [
+        "granite",
+        "metal",
+        "concrete",
+        "glass",
+        "marble",
+        "water"
+      ]
+    },
+    "visitor": {
+      "height": 1.7,
+      "width": 0.49775990861494307,
+      "depth": 0.4994279089858372,
+      "triangles": 81158,
+      "materials": [
+        "plain",
+        "visitor-older",
+        "twill"
+      ]
+    }
+  },
+  {
+    "id": "skymile",
+    "title": "Sky Mile Tower",
+    "place": "Tokyo Bay",
+    "year": "2015",
+    "estimated": false,
+    "main": {
+      "height": 1700.0000000119212,
+      "width": 170.30345103440146,
+      "depth": 153.2141664898813,
+      "triangles": 823224,
+      "materials": [
+        "glass",
+        "concrete",
+        "metal",
+        "bronze",
+        "iron",
+        "curtain"
+      ]
+    },
+    "scale": {
+      "height": 1700.0000000119212,
+      "width": 170.30345103440146,
+      "depth": 153.2141664898813,
+      "triangles": 43964,
+      "materials": [
+        "glass",
+        "concrete",
+        "metal",
+        "bronze",
+        "iron",
+        "curtain"
+      ]
+    },
+    "visitor": {
+      "height": 1.7000000000000002,
+      "width": 0.5427760117041893,
+      "depth": 0.3770975740425294,
+      "triangles": 62672,
+      "materials": [
+        "plain",
+        "visitor-older",
+        "twill"
+      ]
+    }
+  }
+]

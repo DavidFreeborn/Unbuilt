@@ -1,0 +1,860 @@
+{
+  "units": "ms",
+  "aggregate": "Median by stage. Drag metrics are medians of the p95 for each 44-event gesture.",
+  "groups": {
+    "fifth": {
+      "first": 1750,
+      "next": 233,
+      "revisit": 52,
+      "distantFrame95": 17.05,
+      "nearFrame95": 16.9,
+      "nearInput95": 0.2
+    },
+    "sixth": {
+      "first": 1467,
+      "next": 255,
+      "revisit": 40,
+      "distantFrame95": 16.9,
+      "nearFrame95": 17,
+      "nearInput95": 0.2
+    }
+  },
+  "runs": {
+    "fifth": [
+      {
+        "version": "158.0.8127.108",
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002860) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "rows": [
+          {
+            "id": "newton",
+            "ms": 1750,
+            "marks": {
+              "model-ready": 638,
+              "camera-ready": 651,
+              "program-ready": 1385,
+              "scene-ready": 1750
+            },
+            "full": {
+              "turns": 44,
+              "median": 16.7,
+              "p95": 16.9,
+              "mean": 16.67,
+              "handler95": 0.3
+            },
+            "close": {
+              "turns": 44,
+              "median": 16.7,
+              "p95": 16.9,
+              "mean": 16.66,
+              "handler95": 0.3
+            }
+          },
+          {
+            "id": "tatlin",
+            "ms": 420,
+            "marks": {
+              "model-ready": 319,
+              "camera-ready": 362,
+              "program-ready": 375,
+              "scene-ready": 420
+            },
+            "full": {
+              "turns": 44,
+              "median": 16.7,
+              "p95": 16.8,
+              "mean": 16.67,
+              "handler95": 0.2
+            },
+            "close": {
+              "turns": 44,
+              "median": 16.7,
+              "p95": 16.9,
+              "mean": 16.67,
+              "handler95": 0.2
+            }
+          },
+          {
+            "id": "soviets",
+            "ms": 322,
+            "marks": {
+              "model-ready": 234,
+              "camera-ready": 271,
+              "program-ready": 283,
+              "scene-ready": 321
+            },
+            "full": {
+              "turns": 44,
+              "median": 16.7,
+              "p95": 18.7,
+              "mean": 16.67,
+              "handler95": 0.2
+            },
+            "close": {
+              "turns": 44,
+              "median": 16.7,
+              "p95": 18.6,
+              "mean": 16.67,
+              "handler95": 0.3
+            }
+          },
+          {
+            "id": "liverpool",
+            "ms": 228,
+            "marks": {
+              "model-ready": 139,
+              "camera-ready": 158,
+              "program-ready": 169,
+              "scene-ready": 228
+            },
+            "full": {
+              "turns": 44,
+              "median": 16.7,
+              "p95": 17.3,
+              "mean": 16.67,
+              "handler95": 0.2
+            },
+            "close": {
+              "turns": 44,
+              "median": 16.7,
+              "p95": 16.9,
+              "mean": 16.67,
+              "handler95": 0.2
+            }
+          },
+          {
+            "id": "soviets",
+            "ms": 102,
+            "marks": {
+              "model-ready": 5,
+              "camera-ready": 56,
+              "program-ready": 68,
+              "scene-ready": 102
+            }
+          },
+          {
+            "id": "tatlin",
+            "ms": 80,
+            "marks": {
+              "model-ready": 4,
+              "camera-ready": 18,
+              "program-ready": 29,
+              "scene-ready": 80
+            }
+          },
+          {
+            "id": "newton",
+            "ms": 45,
+            "marks": {
+              "model-ready": 5,
+              "camera-ready": 10,
+              "program-ready": 24,
+              "scene-ready": 44
+            }
+          }
+        ],
+        "errors": []
+      },
+      {
+        "version": "158.0.8127.108",
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002860) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "rows": [
+          {
+            "id": "newton",
+            "ms": 2010,
+            "marks": {
+              "model-ready": 779,
+              "camera-ready": 798,
+              "program-ready": 1579,
+              "scene-ready": 2010
+            },
+            "full": {
+              "turns": 44,
+              "median": 16.7,
+              "p95": 16.8,
+              "mean": 16.67,
+              "handler95": 0.3
+            },
+            "close": {
+              "turns": 44,
+              "median": 16.7,
+              "p95": 16.8,
+              "mean": 16.67,
+              "handler95": 0.2
+            }
+          },
+          {
+            "id": "tatlin",
+            "ms": 404,
+            "marks": {
+              "model-ready": 291,
+              "camera-ready": 342,
+              "program-ready": 356,
+              "scene-ready": 404
+            },
+            "full": {
+              "turns": 44,
+              "median": 16.7,
+              "p95": 18,
+              "mean": 16.67,
+              "handler95": 0.2
+            },
+            "close": {
+              "turns": 44,
+              "median": 16.7,
+              "p95": 16.9,
+              "mean": 16.64,
+              "handler95": 0.2
+            }
+          },
+          {
+            "id": "soviets",
+            "ms": 264,
+            "marks": {
+              "model-ready": 176,
+              "camera-ready": 219,
+              "program-ready": 230,
+              "scene-ready": 264
+            },
+            "full": {
+              "turns": 44,
+              "median": 16.7,
+              "p95": 16.9,
+              "mean": 16.67,
+              "handler95": 0.2
+            },
+            "close": {
+              "turns": 44,
+              "median": 16.7,
+              "p95": 16.9,
+              "mean": 17.2,
+              "handler95": 0.2
+            }
+          },
+          {
+            "id": "liverpool",
+            "ms": 115,
+            "marks": {
+              "model-ready": 71,
+              "camera-ready": 79,
+              "program-ready": 90,
+              "scene-ready": 114
+            },
+            "full": {
+              "turns": 44,
+              "median": 16.7,
+              "p95": 17.1,
+              "mean": 16.67,
+              "handler95": 0.1
+            },
+            "close": {
+              "turns": 44,
+              "median": 16.7,
+              "p95": 16.8,
+              "mean": 16.67,
+              "handler95": 0.2
+            }
+          },
+          {
+            "id": "soviets",
+            "ms": 41,
+            "marks": {
+              "model-ready": 3,
+              "camera-ready": 9,
+              "program-ready": 20,
+              "scene-ready": 41
+            }
+          },
+          {
+            "id": "tatlin",
+            "ms": 52,
+            "marks": {
+              "model-ready": 2,
+              "camera-ready": 12,
+              "program-ready": 23,
+              "scene-ready": 52
+            }
+          },
+          {
+            "id": "newton",
+            "ms": 27,
+            "marks": {
+              "model-ready": 3,
+              "camera-ready": 5,
+              "program-ready": 16,
+              "scene-ready": 24
+            }
+          }
+        ],
+        "errors": []
+      },
+      {
+        "version": "158.0.8127.108",
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002860) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "rows": [
+          {
+            "id": "newton",
+            "ms": 1095,
+            "marks": {
+              "model-ready": 393,
+              "camera-ready": 400,
+              "program-ready": 875,
+              "scene-ready": 1095
+            },
+            "full": {
+              "turns": 44,
+              "median": 16.7,
+              "p95": 16.8,
+              "mean": 16.67,
+              "handler95": 0.2
+            },
+            "close": {
+              "turns": 44,
+              "median": 16.7,
+              "p95": 16.8,
+              "mean": 16.65,
+              "handler95": 0.2
+            }
+          },
+          {
+            "id": "tatlin",
+            "ms": 233,
+            "marks": {
+              "model-ready": 175,
+              "camera-ready": 199,
+              "program-ready": 211,
+              "scene-ready": 233
+            },
+            "full": {
+              "turns": 44,
+              "median": 16.7,
+              "p95": 17.2,
+              "mean": 16.67,
+              "handler95": 0.2
+            },
+            "close": {
+              "turns": 44,
+              "median": 16.7,
+              "p95": 17,
+              "mean": 16.67,
+              "handler95": 0.2
+            }
+          },
+          {
+            "id": "soviets",
+            "ms": 180,
+            "marks": {
+              "model-ready": 127,
+              "camera-ready": 148,
+              "program-ready": 160,
+              "scene-ready": 180
+            },
+            "full": {
+              "turns": 44,
+              "median": 16.7,
+              "p95": 17,
+              "mean": 16.67,
+              "handler95": 0.2
+            },
+            "close": {
+              "turns": 44,
+              "median": 16.7,
+              "p95": 17.3,
+              "mean": 16.67,
+              "handler95": 0.2
+            }
+          },
+          {
+            "id": "liverpool",
+            "ms": 180,
+            "marks": {
+              "model-ready": 103,
+              "camera-ready": 118,
+              "program-ready": 129,
+              "scene-ready": 180
+            },
+            "full": {
+              "turns": 44,
+              "median": 16.7,
+              "p95": 26.3,
+              "mean": 17.43,
+              "handler95": 0.2
+            },
+            "close": {
+              "turns": 44,
+              "median": 16.7,
+              "p95": 18.1,
+              "mean": 16.67,
+              "handler95": 0.2
+            }
+          },
+          {
+            "id": "soviets",
+            "ms": 85,
+            "marks": {
+              "model-ready": 5,
+              "camera-ready": 37,
+              "program-ready": 49,
+              "scene-ready": 85
+            }
+          },
+          {
+            "id": "tatlin",
+            "ms": 116,
+            "marks": {
+              "model-ready": 4,
+              "camera-ready": 18,
+              "program-ready": 39,
+              "scene-ready": 116
+            }
+          },
+          {
+            "id": "newton",
+            "ms": 44,
+            "marks": {
+              "model-ready": 3,
+              "camera-ready": 9,
+              "program-ready": 29,
+              "scene-ready": 44
+            }
+          }
+        ],
+        "errors": []
+      }
+    ],
+    "sixth": [
+      {
+        "version": "158.0.8127.108",
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002860) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "rows": [
+          {
+            "id": "newton",
+            "ms": 1920,
+            "marks": {
+              "model-ready": 608,
+              "camera-ready": 630,
+              "program-ready": 1534,
+              "scene-ready": 1919
+            },
+            "full": {
+              "turns": 44,
+              "median": 16.7,
+              "p95": 16.8,
+              "mean": 16.67,
+              "handler95": 0.3
+            },
+            "close": {
+              "turns": 44,
+              "median": 16.7,
+              "p95": 16.9,
+              "mean": 16.67,
+              "handler95": 0.3
+            }
+          },
+          {
+            "id": "tatlin",
+            "ms": 296,
+            "marks": {
+              "model-ready": 233,
+              "camera-ready": 239,
+              "program-ready": 251,
+              "scene-ready": 296
+            },
+            "full": {
+              "turns": 44,
+              "median": 16.6,
+              "p95": 18.5,
+              "mean": 16.67,
+              "handler95": 0.2
+            },
+            "close": {
+              "turns": 44,
+              "median": 16.7,
+              "p95": 16.8,
+              "mean": 16.64,
+              "handler95": 0.2
+            }
+          },
+          {
+            "id": "soviets",
+            "ms": 330,
+            "marks": {
+              "model-ready": 255,
+              "camera-ready": 265,
+              "program-ready": 276,
+              "scene-ready": 329
+            },
+            "full": {
+              "turns": 44,
+              "median": 16.7,
+              "p95": 16.9,
+              "mean": 16.67,
+              "handler95": 0.2
+            },
+            "close": {
+              "turns": 44,
+              "median": 16.7,
+              "p95": 16.8,
+              "mean": 16.66,
+              "handler95": 0.2
+            }
+          },
+          {
+            "id": "liverpool",
+            "ms": 132,
+            "marks": {
+              "model-ready": 82,
+              "camera-ready": 84,
+              "program-ready": 95,
+              "scene-ready": 132
+            },
+            "full": {
+              "turns": 44,
+              "median": 16.7,
+              "p95": 16.9,
+              "mean": 16.67,
+              "handler95": 0.2
+            },
+            "close": {
+              "turns": 44,
+              "median": 16.7,
+              "p95": 17.7,
+              "mean": 16.66,
+              "handler95": 0.2
+            }
+          },
+          {
+            "id": "soviets",
+            "ms": 40,
+            "marks": {
+              "model-ready": 3,
+              "camera-ready": 7,
+              "program-ready": 19,
+              "scene-ready": 40
+            }
+          },
+          {
+            "id": "tatlin",
+            "ms": 32,
+            "marks": {
+              "model-ready": 3,
+              "camera-ready": 6,
+              "program-ready": 17,
+              "scene-ready": 32
+            }
+          },
+          {
+            "id": "newton",
+            "ms": 31,
+            "marks": {
+              "model-ready": 3,
+              "camera-ready": 4,
+              "program-ready": 15,
+              "scene-ready": 26
+            }
+          }
+        ],
+        "errors": []
+      },
+      {
+        "version": "158.0.8127.108",
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002860) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "rows": [
+          {
+            "id": "newton",
+            "ms": 1138,
+            "marks": {
+              "model-ready": 350,
+              "camera-ready": 361,
+              "program-ready": 780,
+              "scene-ready": 1137
+            },
+            "full": {
+              "turns": 44,
+              "median": 16.7,
+              "p95": 17,
+              "mean": 16.67,
+              "handler95": 0.3
+            },
+            "close": {
+              "turns": 44,
+              "median": 16.7,
+              "p95": 17,
+              "mean": 16.67,
+              "handler95": 0.2
+            }
+          },
+          {
+            "id": "tatlin",
+            "ms": 255,
+            "marks": {
+              "model-ready": 182,
+              "camera-ready": 187,
+              "program-ready": 212,
+              "scene-ready": 254
+            },
+            "full": {
+              "turns": 44,
+              "median": 16.6,
+              "p95": 18.1,
+              "mean": 16.67,
+              "handler95": 0.2
+            },
+            "close": {
+              "turns": 44,
+              "median": 16.7,
+              "p95": 17,
+              "mean": 16.66,
+              "handler95": 0.2
+            }
+          },
+          {
+            "id": "soviets",
+            "ms": 259,
+            "marks": {
+              "model-ready": 193,
+              "camera-ready": 199,
+              "program-ready": 213,
+              "scene-ready": 258
+            },
+            "full": {
+              "turns": 44,
+              "median": 16.7,
+              "p95": 16.9,
+              "mean": 16.67,
+              "handler95": 0.2
+            },
+            "close": {
+              "turns": 44,
+              "median": 16.6,
+              "p95": 16.9,
+              "mean": 16.67,
+              "handler95": 0.2
+            }
+          },
+          {
+            "id": "liverpool",
+            "ms": 101,
+            "marks": {
+              "model-ready": 61,
+              "camera-ready": 63,
+              "program-ready": 74,
+              "scene-ready": 101
+            },
+            "full": {
+              "turns": 44,
+              "median": 16.7,
+              "p95": 17.6,
+              "mean": 16.67,
+              "handler95": 0.2
+            },
+            "close": {
+              "turns": 44,
+              "median": 16.7,
+              "p95": 20.8,
+              "mean": 17.05,
+              "handler95": 0.2
+            }
+          },
+          {
+            "id": "soviets",
+            "ms": 61,
+            "marks": {
+              "model-ready": 3,
+              "camera-ready": 7,
+              "program-ready": 18,
+              "scene-ready": 61
+            }
+          },
+          {
+            "id": "tatlin",
+            "ms": 44,
+            "marks": {
+              "model-ready": 4,
+              "camera-ready": 9,
+              "program-ready": 21,
+              "scene-ready": 43
+            }
+          },
+          {
+            "id": "newton",
+            "ms": 32,
+            "marks": {
+              "model-ready": 3,
+              "camera-ready": 4,
+              "program-ready": 16,
+              "scene-ready": 32
+            }
+          }
+        ],
+        "errors": []
+      },
+      {
+        "version": "158.0.8127.108",
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002860) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "rows": [
+          {
+            "id": "newton",
+            "ms": 1467,
+            "marks": {
+              "model-ready": 484,
+              "camera-ready": 492,
+              "program-ready": 1137,
+              "scene-ready": 1466
+            },
+            "full": {
+              "turns": 44,
+              "median": 16.7,
+              "p95": 16.9,
+              "mean": 16.66,
+              "handler95": 0.3
+            },
+            "close": {
+              "turns": 44,
+              "median": 16.7,
+              "p95": 17,
+              "mean": 16.67,
+              "handler95": 0.2
+            }
+          },
+          {
+            "id": "tatlin",
+            "ms": 231,
+            "marks": {
+              "model-ready": 185,
+              "camera-ready": 190,
+              "program-ready": 202,
+              "scene-ready": 231
+            },
+            "full": {
+              "turns": 44,
+              "median": 16.7,
+              "p95": 16.9,
+              "mean": 16.66,
+              "handler95": 0.2
+            },
+            "close": {
+              "turns": 44,
+              "median": 16.7,
+              "p95": 17.4,
+              "mean": 16.66,
+              "handler95": 0.2
+            }
+          },
+          {
+            "id": "soviets",
+            "ms": 260,
+            "marks": {
+              "model-ready": 197,
+              "camera-ready": 200,
+              "program-ready": 213,
+              "scene-ready": 259
+            },
+            "full": {
+              "turns": 44,
+              "median": 16.7,
+              "p95": 16.9,
+              "mean": 16.67,
+              "handler95": 0.2
+            },
+            "close": {
+              "turns": 44,
+              "median": 16.7,
+              "p95": 17,
+              "mean": 16.67,
+              "handler95": 0.2
+            }
+          },
+          {
+            "id": "liverpool",
+            "ms": 130,
+            "marks": {
+              "model-ready": 81,
+              "camera-ready": 83,
+              "program-ready": 95,
+              "scene-ready": 130
+            },
+            "full": {
+              "turns": 44,
+              "median": 16.7,
+              "p95": 17.3,
+              "mean": 16.66,
+              "handler95": 0.2
+            },
+            "close": {
+              "turns": 44,
+              "median": 16.7,
+              "p95": 16.8,
+              "mean": 16.63,
+              "handler95": 0.2
+            }
+          },
+          {
+            "id": "soviets",
+            "ms": 91,
+            "marks": {
+              "model-ready": 4,
+              "camera-ready": 18,
+              "program-ready": 53,
+              "scene-ready": 91
+            }
+          },
+          {
+            "id": "tatlin",
+            "ms": 52,
+            "marks": {
+              "model-ready": 4,
+              "camera-ready": 10,
+              "program-ready": 21,
+              "scene-ready": 52
+            }
+          },
+          {
+            "id": "newton",
+            "ms": 31,
+            "marks": {
+              "model-ready": 7,
+              "camera-ready": 10,
+              "program-ready": 23,
+              "scene-ready": 31
+            }
+          }
+        ],
+        "errors": []
+      }
+    ]
+  },
+  "transitions": {
+    "frames": 401,
+    "live": 46,
+    "plates": 0,
+    "partial": 0,
+    "contexts": 1,
+    "times": {
+      "newton": 1024,
+      "tatlin": 434,
+      "soviets": 429,
+      "volkshalle": 296,
+      "liverpool": 164,
+      "crescent": 259,
+      "governor": 448,
+      "air": 104,
+      "attraction": 262,
+      "hassan": 390,
+      "bhoj": 368,
+      "globe": 143,
+      "capitol": 234,
+      "fuji": 125,
+      "caracas": 54,
+      "illinois": 161,
+      "ouaga": 263,
+      "accra": 110,
+      "benard": 380,
+      "melnikov": 128,
+      "peak": 92,
+      "skymile": 213
+    },
+    "compare": 1039,
+    "final": "Cenotaph for Newton"
+  },
+  "allModels": 246.5
+}

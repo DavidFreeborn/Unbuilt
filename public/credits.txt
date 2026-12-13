@@ -1,0 +1,26 @@
+Unbuilt. Asset credits and licences
+
+Adapted from World in 1500.
+Rock Face 04 · https://polyhaven.com/a/rock_face_04
+White Plaster Rough 01 · https://polyhaven.com/a/white_plaster_rough_01
+Clay Floor 001 · https://polyhaven.com/a/clay_floor_001
+Sandstone Cracks · Rob Tuytel · https://polyhaven.com/a/sandstone_cracks
+Marble Rock 01 · Amal Kumar · https://polyhaven.com/a/marble_rock_01
+Fine Grained Wood · Rob Tuytel · https://polyhaven.com/a/fine_grained_wood
+Grey Plaster · Rob Tuytel · https://polyhaven.com/a/grey_plaster
+White Sandstone Blocks 02 · Rob Tuytel · https://polyhaven.com/a/white_sandstone_blocks_02
+Kloofendal 38d Partly Cloudy (Pure Sky) · Greg Zaal, Jarod Guest · https://polyhaven.com/a/kloofendal_38d_partly_cloudy_puresky
+Qwantani Sunset (Pure Sky) · Greg Zaal, Jarod Guest · https://polyhaven.com/a/qwantani_sunset_puresky
+
+Adapted assets from https://github.com/DavidFreeborn/World-in-1500
+Poly Haven photography and branches are CC0 · https://polyhaven.com/license
+Island Tree 03 and Pine Tree 01 · Rob Tuytel and Rico Cilliers
+https://polyhaven.com/a/island_tree_03
+https://polyhaven.com/a/pine_tree_01
+Procedural gold leaf, weathering and twill from the 1500 atlas.
+Map relief and coastlines · Natural Earth · https://www.naturalearthdata.com/
+MakeHuman hm08 base mesh, adult shape targets and skin maps (CC0) adapted for the visitors, the gilded lamp bearer and the statue on the Palace of the Soviets.
+Original artists and rights holders include Manuel Bastioni, Joel Palmius, Jonas Hauquier and Data Collection AB.
+https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.md#c-the-license-for-the-bundled-assets
+https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html
+See the separate software notices and the EB Garamond font licence.
