@@ -25,12 +25,15 @@ export const monuments=[
  },
  {
   id:'soviets',title:'Palace of the Soviets',place:'Moscow',coords:[37.605,55.7445],year:'1939',
-  architect:'Boris Iofan, Vladimir Shchuko and Vladimir Gelfreikh',status:'Unfinished',height:416.5,estimated:false,angle:.38,elevation:.14,
+  architect:'Boris Iofan, Vladimir Shchuko and Vladimir Gelfreikh',status:'Unfinished',height:416.5,estimated:false,angle:1.22,elevation:.065,
   description:'The architects of Stalin’s proposed congress hall made the building itself a pedestal. Three ribbed cylinders would rise in diminishing widths to support a 100-metre statue of Lenin. The great hall below was to seat 21,000 people.',
   history:'Soviet authorities demolished the Cathedral of Christ the Saviour in 1931. Work on the palace stopped during the Second World War. Its foundations later supported an open-air swimming pool, and the cathedral has since been rebuilt.',
-  model:'The height follows a dimensioned section of the late design, including the statue. Other versions differ. The rib spacing, wings and reliefs are approximate. The pose and pale Monel finish follow sculptor Sergei Merkurov’s account. The face, clothing and hands are interpretations. Six inscriptions on the crest use modern Latin spellings.',
+  model:'The late design places the 100-metre figure on a pedestal 316.5 metres above ground. The three main drums follow the proportions of the 1939 drawings. The statue points along the entrance axis with its other arm lowered. The exact pose, wings, cladding and reliefs are interpretations. The smaller rooftop groups are omitted. Six inscriptions on the crest use modern Latin spellings.',
   sources:[
    ['Soviet architects’ union · The 1939 scheme, in Russian','https://tehne.com/event/arhivsyachina/arhitektura-dvorca-sovetov-1939'],
+   ['1939 model photograph · Entrance and setbacks','https://tehne.com/assets/i/upload/event/arhitektura-dvortca-sovetov-1939jpg_page101.jpg'],
+   ['1939 longitudinal section · Statue in profile','https://tehne.com/assets/i/upload/event/arhitektura-dvortca-sovetov-1939jpg_page107.jpg'],
+   ['1939 structural drawing · Tower and pointing hand','https://tehne.com/assets/i/upload/event/arhitektura-dvortca-sovetov-1939jpg_page108.jpg'],
    ['Sergei Merkurov · Modelling the statue, 1939, in Russian','https://ussr.totalarch.com/node/169'],
    ['Moscow State University of Civil Engineering · Section, page 21 (PDF)','https://mgsu.ru/science/Dissoveti/Zashita_dissert/nikiforov-sergey-vladimirovich/Dissertacia_Nikiforov_SV_.pdf#page=21'],
    ['Museum of Moscow · Robert Falk’s painting of the building site','https://idemvmuzei.ru/en/catalog/museum/muzej-moskvy/collection/520883']

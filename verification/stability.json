@@ -5,20 +5,20 @@
       "w": 1514,
       "h": 948,
       "nonempty": 21,
-      "changes": 11454333,
-      "events": 548981,
-      "severe": 272990,
-      "perMillion": 20131.19
+      "changes": 14218997,
+      "events": 16840,
+      "severe": 25,
+      "perMillion": 617.52
     },
     "soviets-Sleeve": {
       "frames": 21,
       "w": 1514,
       "h": 948,
       "nonempty": 21,
-      "changes": 11187780,
-      "events": 15141,
-      "severe": 5,
-      "perMillion": 555.22
+      "changes": 5487056,
+      "events": 3004,
+      "severe": 12,
+      "perMillion": 110.16
     },
     "hassan-Inlay": {
       "frames": 21,
@@ -97,20 +97,20 @@
       "w": 1514,
       "h": 948,
       "nonempty": 21,
-      "changes": 9785452,
-      "events": 13491,
-      "severe": 185,
-      "perMillion": 494.72
+      "changes": 7334251,
+      "events": 8938,
+      "severe": 21,
+      "perMillion": 327.76
     },
     "soviets-Sleeve": {
       "frames": 21,
       "w": 1514,
       "h": 948,
       "nonempty": 21,
-      "changes": 10505983,
-      "events": 377,
-      "severe": 0,
-      "perMillion": 13.82
+      "changes": 2301369,
+      "events": 881,
+      "severe": 17,
+      "perMillion": 32.31
     },
     "hassan-Inlay": {
       "frames": 21,

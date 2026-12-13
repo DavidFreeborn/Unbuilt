@@ -5,7 +5,7 @@ GlobalFonts.registerFromPath('public/fonts/eb-garamond-v33-normal-latin.woff2','
 const rows=[
  ['benard-Nopal','Mexico City  ·  The eagle and serpent'],
  ['bhoj-Shaft','Bhojpur  ·  The relief on the shaft'],
- ['soviets-Sleeve','Moscow  ·  Hand and lapels'],
+ ['soviets-Sleeve','Moscow  ·  Pointing hand'],
  ['attraction-Casements','New York  ·  The hotel casements'],
  ['hassan-Inlay','Rabat  ·  The fountain bowl'],
  ['soviets-Terraces','Moscow  ·  Terraces beneath the statue'],

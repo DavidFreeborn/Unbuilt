@@ -14,6 +14,7 @@ export function build({mat}){
  box(root,0,3.75,0,318,7.5,422,shade)
  box(root,0,8.25,0,320,1.5,424,stone)
  stair(root,0,212,0,9,100,21.4,51,sand)
+ stair(group(root,Math.PI),0,212,0,9,100,21.4,51,sand)
  // Stone cheeks at the ends of the flights. The visible front lip now
  // terminates behind the stair rather than passing through its risers.
  function cheek(g,x,z,run,w){
@@ -140,7 +141,7 @@ export function build({mat}){
  }
  storey(9,39,259,260,28,28,11)
  storey(39,54,233,233,30,30,5)
- storey(54,61,207,207,30,30,4)
+ storey(54,66,202,202,28,28,4)
  // Wings flanking the entrance court.
  for(const s of [-1,1]){
    const g=group(root,0,0,s*99)
@@ -169,6 +170,14 @@ export function build({mat}){
  box(root,0,55.26,121.21,24.6,.56,8.78,white)
  box(root,0,55.65,121.21,19.7,.22,8.22,bronze)
  box(root,0,59.02,117.85,14.9,6.52,4.03,sand)
+ // Deep central bay under the cartouche in the model photograph (p. 102).
+ box(root,0,65,108,21,23,19,sand)
+ for(const s of [-1,1])for(let i=0;i<3;i++){
+   const top=76-i*3.4
+   box(root,s*(12+i*3.2),(top+52)/2,106-i*2,3.2,top-52,24,stone)
+   box(root,s*(12+i*3.2),top-.34,106-i*2,3.44,.78,24.6,white)
+   box(root,s*(12+i*3.2),(top+51)/2,118-i*2,1.31,top-53,.66,white)
+ }
  crest(shop)
  // The glazing is a vertical skin, open at both ends. A profiled
  // stone cornice turns into a shallow roof, upstand and drip. The
@@ -219,15 +228,42 @@ export function build({mat}){
      column(0,.606,pitch*.59,.412,hi-3.68,hi-3.514,white)
    })
  }
- drum(61,78,98,84,3,89,true)
- drum(78,137.4,89,76,6,68)
- drum(137.4,201,68,64,5.2,49)
- drum(201,283.5,49,52,4.8,32)
- drum(283.5,310.5,32,36,3.1,30,true)
+ // The plate on p. 108 gives the profile between the principal levels.
+ // Radii are to the backing of each fin, allowing 1.16 m for its rib.
+ drum(66,83,84.34,64,4,73.84)
+ drum(83,104,73.84,48,4,62.34)
+ drum(104,137.4,62.34,32,5.4,39.34)
+ drum(137.4,201.2,39.34,32,4.6,26.34)
+ drum(201.2,283.5,26.34,32,3.5,21.34)
+ drum(283.5,310.5,21.34,32,2.4,20.15,true)
+ // Projecting groups of piers interrupt the cylindrical silhouette on
+ // p. 101. Their stepped returns run into the drum below each setback.
+ ring(root,4,0,g=>{
+   for(const [lo,hi,outer,inner,w] of [
+     [54,92,117,82,24],[66,143,88,56,19],[104,207,63,33,14],[137.4,267,40,21,10]
+   ]){
+     for(let j=-2;j<=2;j++){
+       const step=Math.abs(j),top=hi-step*3.1,face=outer-step*2.4
+       const x=j*w*.2,d=face-inner
+       box(g,x,(lo+top)/2,face-d/2,w*.2,top-lo,d,step===1?sand:stone)
+       box(g,x,top-.49,face-d/2,w*.2+.18,.97,d+.52,white)
+       box(g,x,top-1.4,face+.12,w*.2,.66,.41,shade)
+       for(let k=-1;k<=1;k++){
+         box(g,x+w*k*.058,(lo+top-2.2)/2,face+.21,w*.023,top-lo-2.2,.6,white)
+       }
+     }
+     for(const sign of [-1,1]){
+       for(let j=1;j<4;j++){
+         const z=outer-5-j*(outer-inner-5)*.21
+         box(g,sign*w*.51,(lo+hi-8)/2,z,.64,hi-8-lo,1.13,white)
+       }
+     }
+   }
+ },Math.PI/4)
  for(let i=0;i<4;i++){
-   const y=310.5+i*1.5,r=30-i*1.9
-   shop.lathe(root,0,0,0,[[r,y-.18],[r,y+1.28],[r-.16,y+1.5],
-     [i===3?0:r-1.92,y+1.5]],i%2?stone:shade,144)
+   const y=310.5+i*1.5,r=22.73-i*.17
+   shop.lathe(root,0,0,0,[[i===0?20.32:r,y-.18],[r,y+.07],[r,y+1.28],[r-.16,y+1.5],
+     [i===3?0:r-.28,y+1.5]],i%2?stone:shade,144)
  }
  figure(shop)
  return root

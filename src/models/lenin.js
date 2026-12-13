@@ -5,7 +5,6 @@ import * as T from 'three'
 import {readFileSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
 import {tau} from './monumental.js'
-import {fitPalm} from './palmContact.js'
 import {tailoring} from './tailoredCoat.js'
 
 const {sin,cos,PI,sqrt,min,max,abs,pow,exp}=Math
@@ -35,7 +34,8 @@ function smoothPatch(arr,indices,amount){
 }
 
 export function figure({root,group,paint,grid,mesh,ellipsoid}){
- const base=group(root,.19)
+ // Front and longitudinal views in the 1939 proceedings, plates 101, 107 and 108.
+ const base=group(root,1.072)
  base.position.y=316.5
  const suit=paint(0x96958e,'monel'),shirt=paint(0xbebbb0,'monel'),hair=paint(0x686560,'monel')
  const skin=paint(0xadaba3,'monel'),press=paint(0x85827a,'monel'),dark=paint(0x504d49,'monel')
@@ -101,8 +101,8 @@ export function figure({root,group,paint,grid,mesh,ellipsoid}){
  // The ankle, knee and hip of the near leg advance with the gesture.
  // The other leg carries the weight and stays comparatively straight.
  for(const s of [-1,1]){
-   const back=s===1,X=back?6.82:-8.16,Z=back?-5.11:6.72
-   const foot=group(base,back?.23:-.31,Z,X)
+   const back=s===1,X=back?10.69:-6.32,Z=back?-8.94:5.74
+   const foot=group(base,back?.053:-.474,Z,X)
    const last=[[-5,0,0,2.9],[-4.5,1.92,0,4.53],[-3.4,2.64,0,5.31],
      [-1,2.93,0,5.7],[1.8,2.75,.02,5.31],[4.2,2.89,-.05,3.92],
      [6.9,3.27,-.03,2.65],[8.84,3.22,-.14,2.51],[10.71,2.54,-.55,2.29],[11.87,1.2,-.81,1.85],[12.05,0,-.89,1.59]]
@@ -317,21 +317,24 @@ export function figure({root,group,paint,grid,mesh,ellipsoid}){
 
  for(const s of [-1,1]){
    const out=s<0
+   // Shoulder to hand measured in the longitudinal projection.
+   // The relaxed left arm hangs behind the hip.
    const rows=out?[
-     [-42.7,84.31,20.66,2.91,2.82],[-41.2,83.98,19.83,3.16,2.95],[-36,82.32,17.22,3.43,3.44],
-     [-31.2,80.8,14.72,3.55,3.72],[-27.3,79.6,12.12,3.87,3.8],[-24.4,79.13,9.99,3.94,3.96],
-     [-20,78.16,6.77,4.39,4.22],[-15.63,76.48,3.92,5.27,5.38],
-     [-12.74,75.82,2.69,5.16,5.31],[-10.85,74.77,1.88,4.22,3.96],[-9.2,73.6,1.08,2.31,2.26]
+     [-40.93,89.88,22.73,2.86,2.69],[-39.34,89.54,21.91,3.16,2.95],
+     [-35.28,88.11,19.73,3.44,3.44],[-31.32,86.51,17.56,3.58,3.74],
+     [-27.19,84.69,14.8,3.87,3.84],[-24.2,83.18,12.68,4.14,4.04],
+     [-19.72,81.39,9.1,4.49,4.4],[-15.24,78.33,5.49,5.52,5.46],
+     [-12.74,76.67,3.27,5.46,5.61],[-10.85,74.77,1.88,4.22,3.96],[-9.2,73.6,1.08,2.31,2.26]
    ]:[
-     [9.32,64.21,12.98,2.74,2.61],[10.92,62.93,12.17,3.07,2.99],
-     [12.23,61.91,10.52,3.357,3.42],[13.29,61.46,8.39,3.65,3.61],
-     [14.13,61.24,6.14,3.63,3.71],[14.82,62.34,4.12,3.94,3.71],
-     [14.81,64.15,2.67,4.28,4.02],[14.21,68.62,1.54,4.33,4.28],
-     [13.56,71.51,.48,4.73,4.77],[11.78,73.81,.11,4.86,4.57],
-     [9.39,75.44,-.3,4.25,4.48],[7.08,76.21,-.71,2.16,2.12]
+     [16.51,47.4,-8.76,2.66,2.6],[16.84,49.05,-8.86,3.01,2.92],
+     [17.17,52.75,-8.5,3.28,3.31],[17.27,56.6,-7.91,3.61,3.56],
+     [17.05,60.63,-6.9,3.95,3.87],[16.74,63.19,-5.74,4.05,4.17],
+     [15.94,66.08,-4.52,4.37,4.26],[14.65,70.17,-3.08,4.7,4.76],
+     [13.16,73.12,-1.28,4.77,4.82],[11.06,74.32,-.84,4.22,4.13],
+     [8.98,75.21,-.3,3.27,3.41],[7.08,75.39,-.71,2.16,2.12]
    ]
    const sample=t=>V(...interp(rows,t).slice(0,3))
-   let hint=out?V(0,1,0):V(.42,0,1)
+   let hint=out?V(0,1,0):V(1,0,0)
    const frames=[]
    for(let j=0;j<=112;j++){
      const t=j/112,[x,y,z,w,d]=interp(rows,t)
@@ -357,7 +360,7 @@ export function figure({root,group,paint,grid,mesh,ellipsoid}){
      // Collapse a fold into the crook of the bent elbow, leaving the
      // outside of the same sleeve full and rounded.
      if(!out){
-       const bend=V(-.31,1,.17).normalize()
+       const bend=V(-.11,0,1).normalize()
        v.addScaledVector(bend,-.44*gauss(t-.323,.187)*max(0,v.dot(bend)-.76))
      }
      return v.add(p).toArray()
@@ -409,15 +412,15 @@ export function figure({root,group,paint,grid,mesh,ellipsoid}){
      return V(...sleeve(.56,j,.056)).lerp(V(...sleeve(.56,j+1,.056)),110*t-j).toArray()
    },.094)
    const wrist=sample(0)
-   const axis=out?V(.892,-.203,-.4):V(.827,-.553,-.092)
-   const [a,b]=axes(axis,out?V(-.06,-1,.15):V(.02,.245,1))
+   const axis=out?V(.858,-.258,-.455):V(.099,.992,-.072)
+   const [a,b]=axes(axis,out?V(.22,-1,.425):V(1,0,.14))
    const layer=group(base)
    layer.position.copy(wrist)
    layer.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(a,axis,b))
    layer.scale.x=s
    const vertices=[],colour=[]
-   // Bend the fingers into the cloth of the lapel on one side. The
-   // opposite hand is pronated, with the fingers reaching forwards.
+   // Flex the three finger joints, beginning at the tip. Use smooth
+   // skin weights in the web and oppose the thumb across the curled hand.
    for(let i=0;i<source.length;i++){
      const p=source[i].clone()
      const t=smooth((-p.y-47)/140),thumb=smooth((p.z-36)/26)*smooth((-p.y-42)/44)
@@ -432,33 +435,44 @@ export function figure({root,group,paint,grid,mesh,ellipsoid}){
      p.x+=knuckle*ridge*smooth((p.x+21)/20)
      p.x+=.085*spread*(p.x-(10-43*t))*(1-thumb)
      p.z*=1-.111*t-.158*thumb
-     if(out){
-       p.x+=19*t-5*thumb
-       p.z-=4*t
-     }else{
-       // A gentle fan between the proximal joints. Offset the pivot
-       // on each digit, avoiding the parallel spread of an open gesture.
-       const distal=smooth((-p.y-104)/83)
-       const flex=smooth((-p.y-76)/57)
-       p.z-=.208*flex*joint*(1-thumb)
-       p.z*=1-.052*t
-       p.y+=t*(24+3.67*sin(.136*joint))*(1-thumb)
-       p.x+=((23.6*t+13.17*flex-4*distal)*(1-thumb)+32*thumb)
-     }
      const [depth,value]=carved[i]
      const normal=V().fromBufferAttribute(handGeo.attributes.normal,i)
      p.addScaledVector(normal,depth)
-     vertices.push(p.multiplyScalar(.059))
+     const u=-source[i].y,z0=source[i].z
+     const pole=smooth((z0-9)/9),big=smooth((z0-39)/15)*smooth((-source[i].x-13)/24)
+     // The rays diverge from the wrist. Track their moving boundaries so
+     // the outer edge of the ring finger cannot inherit the little finger's bend.
+     const little=smooth((-z0-30-.28*(u-95))/7)
+     const ring=smooth((-z0-5-.158*(u-95))/8)
+     const length=1-.156*little-.046*ring
+     const curl=(out?1-pole:.71-.21*pole)*(1-big)
+     const amount=smooth((u-50)/55)
+     p.x+=((u-74)*.275*amount+5.6*t)*(1-big)
+     p.z+=((1.5-joint*.19)*spread-5.9*t)*(1-big)
+     const fold=(joint,turn,width)=>{
+       const angle=-turn*curl*smooth(.5+(u-joint)/width)
+       const x=p.x+4,y=p.y+joint
+       p.x=x*cos(angle)-y*sin(angle)-4
+       p.y=x*sin(angle)+y*cos(angle)-joint
+     }
+     fold(158*length,1.10,25)
+     fold(130*length,1.54,24)
+     fold(94*length,1.16+.04*ring,34)
+     if(out){
+       p.x+=pole*smooth((u-92)/61)*6.3*(1-big)
+       p.z-=big*smooth((u-42)/58)*33
+       p.y+=big*smooth((u-55)/58)*12
+     }else p.z-=big*smooth((u-42)/58)*17
+     vertices.push(p.multiplyScalar(out?.064:.058))
      colour.push(value,value,value)
    }
-   if(!out)fitPalm(source,vertices,layer,fabric.geometry)
    const palm=anatomy(layer,skin,smoothPatch(vertices,palmFaces,.327),palmFaces)
    palm.geometry.setAttribute('color',new T.Float32BufferAttribute(colour,3))
  }
 
  // The eyes define a local horizontal datum. Broaden the skull and jaw,
  // emphasise the cheekbones, recede the temples and pinch the nose bridge.
- const head=group(base,-.621,2.36,-1.82)
+ const head=group(base,-.893,2.36,-1.82)
  head.rotation.order='YXZ';head.rotation.x=.022;head.rotation.z=.027
  const {v,f}=data('statue-head')
  const pos=[]

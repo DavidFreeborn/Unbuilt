@@ -4,7 +4,7 @@
 // at the edge. The extra shading is baked once and costs no frame time.
 import {bakeLight} from './occlusion.mjs'
 const centres={
- soviets:[[0,371,0,78],[0,404,1,14],[6,387,12,14]],
+ soviets:[[0,371,0,78],[0,404,1,14],[0,407,53,11],[1,362,-19,10]],
  benard:[[0,62.1,0,9.1]],
  crescent:[[0,58.4,26.45,7.9]],
  hassan:[[0,2.75,57,1.76],[41,2.75,-33,1.76],[-41,2.75,-33,1.76]]

@@ -8,7 +8,7 @@ The building dimensions and design history are in the [architectural notes](monu
 
 The sixth edition reworks the skull, jaw, nose, brow and eyelids. A shallow recess forms each pupil in the same curved surface as the iris. The cuts in the moustache spread out from the upper lip. Separate longer cuts follow the beard down to the chin. These decisions interpret the expression and appearance of the proposed statue. The historical material does not establish the exact portrait or the ageing of the metal.
 
-The front of the coat now carries the shirt, tie, waistcoat and notched lapels in one continuous relief. Curves taken from a flat cutting pattern determine where the cloth turns back, and how far each fold lifts from the chest. The raised arm draws the gorge of the lapel inwards, clear of the armhole seam. Both sleeves turn back over a second cuff. A depth map of the finished garment sets the contact of each finger pad against the lapel. The gesture, costume details and proportions of the hands are interpretations.
+The front of the coat now carries the shirt, tie, waistcoat and notched lapels in one continuous relief. Curves taken from a flat cutting pattern determine where the cloth turns back, and how far each fold lifts from the chest. The raised arm draws the gorge of the lapel inwards, clear of the armhole seam. Both sleeves turn back over a second cuff. The right arm projects along the long axis. A separate bend at each finger joint curls the three fingers below the extended index finger. The other hand hangs behind the hip. The silhouettes in the [1939 section](https://tehne.com/assets/i/upload/event/arhitektura-dvortca-sovetov-1939jpg_page107.jpg) and [frame drawing](https://tehne.com/assets/i/upload/event/arhitektura-dvortca-sovetov-1939jpg_page108.jpg) guide the pose. The precise hand shape and costume details are inferred.
 
 ## Roofs and glazing
 
@@ -26,15 +26,15 @@ I inspected the rendered summit in profile, from the front, and looking up from 
 
 ## Sixth edition checks
 
-A build-time check of all 89 glazing meshes found no horizontal glass triangles. The highest vertex is 416.50 m above the base. No two boxes had identical bounds. These checks address the roof reflections and duplicated blocks. They do not establish that every joint in the building is watertight.
+The packed model is checked for horizontal glass triangles, the narrowing of the three drums, the crown at 416.5 m and the profile of the pointing hand. The tests do not establish that every joint is watertight.
 
 Camera positions used in inspection are in metres, with the second coordinate vertical.
 
 | View | Eye | Target |
 | --- | --- | --- |
-| Head and shoulders | 18, 405, 47 | −3, 402, 5 |
-| Face | −19, 408, 31 | −2, 406, 5 |
-| Lapels | 6, 397, 39 | 1, 393, 7 |
-| Resting hand | 13, 391, 30 | 6, 387, 14 |
-| Summit terraces | 100, 412, 131 | 0, 287, 0 |
+| Figure | 210, 370, 22 | 0, 367, 14 |
+| Face | −14, 408, 31 | 1, 406, 6 |
+| Lapels | 34, 397, 17 | 7, 393, 1 |
+| Pointing hand | 21, 408, 52 | 0, 406, 52 |
+| Summit terraces | 36, 373, 64 | 0, 303, 0 |
 | Entrance wing | 110, 24, 237 | 99, 22, 165 |

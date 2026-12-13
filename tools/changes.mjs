@@ -10,7 +10,7 @@ const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replace
 const descriptions={
  newton:'Each cypress has a tapering framework of branches. Look for the small cones and the paired scales on the outermost twigs.',
  tatlin:'Follow the reflected trusses across the panes as the sun sets. The last two pictures show a chamfered splice plate and the seat of a pin. The joint design is inferred.',
- soviets:'One continuous surface shapes the coat, shirt and tie. The hand follows the breast of the coat. Look down at the masonry terraces beneath the statue. The crest has raised lettering on eleven ribbons. Six Latin-script inscriptions use modern approximations. The face and the tailoring interpret Merkurov’s design.',
+ soviets:'One continuous surface shapes the coat, shirt and tie. The pointing hand and lowered left arm follow the 1939 sections. Both editions shown here include the corrected figure and tower. Look down at the masonry terraces beneath the statue. The crest has raised lettering on eleven ribbons. Six Latin-script inscriptions use modern approximations. The face and the tailoring interpret Merkurov’s design.',
  volkshalle:'Look beneath the collars of the capitals for two layers of folded palm leaves. Feather edges overlap across the wings, breast and head of the bronze eagle.',
  liverpool:'The two close views of the same brick corner show the transition between individual mortar joints and a distant wall.',
  crescent:'The bearer has a folded headdress, a clasp, an embroidered coat and a chased lamp. The costume and pose are conjectural. Smaller reliefs appear on the wings of the building.',

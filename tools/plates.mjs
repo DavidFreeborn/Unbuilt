@@ -83,7 +83,7 @@ export async function plates(name,list){
  const meta={}
  meta.front=await plate(list,name,'front',0,0,1152)
  meta.plan=await plate(list,name,'plan',0,Math.PI/2,800)
- const [az,el]=({ouaga:[-.59,.48],accra:[.52,.28],peak:[-.54,.29],skymile:[.24,.08],benard:[-.46,.30],melnikov:[-.17,.10],tatlin:[.22,.1],newton:[-.34,.26],soviets:[-.35,.12],air:[.51,.28],caracas:[-.6,.15],globe:[-.33,.23],illinois:[.53,.09],hassan:[.47,.47],fuji:[.49,.4],attraction:[.33,.11],capitol:[-.48,.33],crescent:[-.47,.25]})[name]??[-.5,.21]
+ const [az,el]=({ouaga:[-.59,.48],accra:[.52,.28],peak:[-.54,.29],skymile:[.24,.08],benard:[-.46,.30],melnikov:[-.17,.10],tatlin:[.22,.1],newton:[-.34,.26],soviets:[1.25,.078],air:[.51,.28],caracas:[-.6,.15],globe:[-.33,.23],illinois:[.53,.09],hassan:[.47,.47],fuji:[.49,.4],attraction:[.33,.11],capitol:[-.48,.33],crescent:[-.47,.25]})[name]??[-.5,.21]
  meta.small=await plate(list,name,'small',az,el,900)
  fs.writeFileSync(out+'/'+name+'.json',JSON.stringify(meta))
 }
