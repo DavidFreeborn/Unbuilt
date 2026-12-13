@@ -1,0 +1,125 @@
+{
+  "rows": [
+    {
+      "id": "newton",
+      "start": 102.2321,
+      "stop": 11.059,
+      "away": 20.5113,
+      "reversed": 19.1002,
+      "reset": 414.0655,
+      "later": 414.0655,
+      "sizes": [
+        "1669x786"
+      ],
+      "changes": 0,
+      "allocations": [],
+      "distinct": 35,
+      "largestStep": 0.11200126978405439,
+      "reversals": 0,
+      "frame95": 17.200000000000273,
+      "connected": true,
+      "requests": 0
+    },
+    {
+      "id": "tatlin",
+      "start": 214.2965,
+      "stop": 23.1816,
+      "away": 42.8319,
+      "reversed": 39.8993,
+      "reset": 944.9603,
+      "later": 944.9603,
+      "sizes": [
+        "1669x786"
+      ],
+      "changes": 0,
+      "allocations": [],
+      "distinct": 35,
+      "largestStep": 0.11200053798868816,
+      "reversals": 0,
+      "frame95": 16.899999999999636,
+      "connected": true,
+      "requests": 0
+    },
+    {
+      "id": "soviets",
+      "start": 200.1236,
+      "stop": 21.6485,
+      "away": 40.159,
+      "reversed": 37.3831,
+      "reset": 1021.7024,
+      "later": 1021.7024,
+      "sizes": [
+        "1669x786"
+      ],
+      "changes": 0,
+      "allocations": [],
+      "distinct": 35,
+      "largestStep": 0.11200074371183659,
+      "reversals": 0,
+      "frame95": 16.900000000000546,
+      "connected": true,
+      "requests": 0
+    },
+    {
+      "id": "fuji",
+      "start": 148.1106,
+      "stop": 16.0219,
+      "away": 30.343,
+      "reversed": 28.2655,
+      "reset": 182.8938,
+      "later": 182.8938,
+      "sizes": [
+        "1669x786"
+      ],
+      "changes": 0,
+      "allocations": [],
+      "distinct": 35,
+      "largestStep": 0.11200082781474191,
+      "reversals": 0,
+      "frame95": 16.899999999999636,
+      "connected": true,
+      "requests": 0
+    },
+    {
+      "id": "skymile",
+      "start": 145.2352,
+      "stop": 15.7109,
+      "away": 29.1115,
+      "reversed": 27.1278,
+      "reset": 3358.6723,
+      "later": 3358.6723,
+      "sizes": [
+        "1669x786"
+      ],
+      "changes": 0,
+      "allocations": [],
+      "distinct": 35,
+      "largestStep": 0.1120027933134276,
+      "reversals": 0,
+      "frame95": 16.80000000000109,
+      "connected": true,
+      "requests": 0
+    },
+    {
+      "id": "peak",
+      "start": 47.8176,
+      "stop": 5.1727,
+      "away": 9.5882,
+      "reversed": 8.9286,
+      "reset": 132.5167,
+      "later": 132.5167,
+      "sizes": [
+        "1669x786"
+      ],
+      "changes": 0,
+      "allocations": [],
+      "distinct": 35,
+      "largestStep": 0.11200465975381596,
+      "reversals": 0,
+      "frame95": 20.299999999999272,
+      "connected": true,
+      "requests": 0
+    }
+  ],
+  "errors": []
+}

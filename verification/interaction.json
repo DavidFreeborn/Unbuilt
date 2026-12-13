@@ -1,0 +1,110 @@
+{
+  "report": [
+    {
+      "id": "newton",
+      "distant": {
+        "pivot": 414.0655,
+        "speed": 0.555,
+        "turnDegrees": 32.754
+      },
+      "close": {
+        "pivot": 1.135,
+        "speed": 0.135,
+        "turnDegrees": 7.967
+      }
+    },
+    {
+      "id": "governor",
+      "distant": {
+        "pivot": 116.5758,
+        "speed": 0.555,
+        "turnDegrees": 32.754
+      },
+      "close": {
+        "pivot": 0.5599,
+        "speed": 0.135,
+        "turnDegrees": 7.967
+      }
+    },
+    {
+      "id": "skymile",
+      "distant": {
+        "pivot": 3358.6723,
+        "speed": 0.555,
+        "turnDegrees": 32.754
+      },
+      "close": {
+        "pivot": 1.6056,
+        "speed": 0.135,
+        "turnDegrees": 7.967
+      }
+    }
+  ],
+  "light": [
+    {
+      "hour": 5,
+      "rgb": [
+        59,
+        68,
+        89
+      ]
+    },
+    {
+      "hour": 7,
+      "rgb": [
+        168,
+        142,
+        129
+      ]
+    },
+    {
+      "hour": 9,
+      "rgb": [
+        163,
+        161,
+        163
+      ]
+    },
+    {
+      "hour": 12,
+      "rgb": [
+        165,
+        169,
+        175
+      ]
+    },
+    {
+      "hour": 15,
+      "rgb": [
+        161,
+        160,
+        163
+      ]
+    },
+    {
+      "hour": 17.5,
+      "rgb": [
+        167,
+        135,
+        116
+      ]
+    },
+    {
+      "hour": 18.25,
+      "rgb": [
+        125,
+        105,
+        98
+      ]
+    },
+    {
+      "hour": 19,
+      "rgb": [
+        58,
+        67,
+        87
+      ]
+    }
+  ],
+  "errors": []
+}

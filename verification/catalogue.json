@@ -1,0 +1,105 @@
+{
+  "units": "ms",
+  "pause": 550,
+  "ids": [
+    "soviets",
+    "hassan",
+    "bhoj",
+    "benard",
+    "crescent",
+    "attraction",
+    "melnikov",
+    "capitol"
+  ],
+  "medians": {
+    "fifth": 269.5,
+    "sixth": 47
+  },
+  "trials": [
+    {
+      "version": "fifth",
+      "run": 1,
+      "result": {
+        "soviets": 391,
+        "hassan": 435,
+        "bhoj": 329,
+        "benard": 284,
+        "crescent": 279,
+        "attraction": 160,
+        "melnikov": 76,
+        "capitol": 1254
+      }
+    },
+    {
+      "version": "sixth",
+      "run": 1,
+      "result": {
+        "soviets": 101,
+        "hassan": 158,
+        "bhoj": 33,
+        "benard": 37,
+        "crescent": 66,
+        "attraction": 29,
+        "melnikov": 29,
+        "capitol": 32
+      }
+    },
+    {
+      "version": "sixth",
+      "run": 2,
+      "result": {
+        "soviets": 100,
+        "hassan": 161,
+        "bhoj": 70,
+        "benard": 71,
+        "crescent": 94,
+        "attraction": 45,
+        "melnikov": 41,
+        "capitol": 49
+      }
+    },
+    {
+      "version": "fifth",
+      "run": 2,
+      "result": {
+        "soviets": 374,
+        "hassan": 416,
+        "bhoj": 297,
+        "benard": 260,
+        "crescent": 283,
+        "attraction": 150,
+        "melnikov": 102,
+        "capitol": 317
+      }
+    },
+    {
+      "version": "fifth",
+      "run": 3,
+      "result": {
+        "soviets": 248,
+        "hassan": 289,
+        "bhoj": 196,
+        "benard": 179,
+        "crescent": 179,
+        "attraction": 126,
+        "melnikov": 68,
+        "capitol": 224
+      }
+    },
+    {
+      "version": "sixth",
+      "run": 3,
+      "result": {
+        "soviets": 100,
+        "hassan": 161,
+        "bhoj": 33,
+        "benard": 33,
+        "crescent": 68,
+        "attraction": 40,
+        "melnikov": 30,
+        "capitol": 34
+      }
+    }
+  ],
+  "errors": []
+}
