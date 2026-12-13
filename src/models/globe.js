@@ -44,7 +44,12 @@ export function build({mat}){
     [22.4,8.29],[21.2,8.29],[21.2,9.29,ivory],[21.6,9.57,bronze],[21.6,9.87,verdigris],
     [18.72,10.73],[18.72,11.05,ivory],[19.12,11.32],[19.12,11.6]
   ],96)
-  around(root,4,0,g=>stairs(g,8,22.84,1.82,11,4.4,ivory))
+  // A straight top tread cannot follow the curvature of the cornice.
+  // Bed each landing across the full chord and keep its nosing clear.
+  around(root,4,0,g=>{
+    box(g,0,.915,22.785,8,1.83,.47,ivory)
+    stairs(g,8,23.02,1.82,11,4.22,ivory)
+  })
   around(root,32,20.37,(g,i)=>{
     // The back and front of each pier belong to adjacent bays. A single
     // column on their bisector avoids the earlier doubled, intersecting shafts.

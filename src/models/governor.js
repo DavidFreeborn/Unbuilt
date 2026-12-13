@@ -12,7 +12,11 @@ export function build({mat}){
  slab(0,63.3,55.2,.47,concrete)
  slab(.47,63.57,55.48,.16,pale)
  slab(.63,63.19,55.16,.17,pale)
- for(let i=0;i<5;i++)box(root,0,(i+1)*.08,29.5-i*.4,11.6,(i+1)*.16,.408,white)
+ // Continue the top tread to the upper slab at z = 27.58.
+ for(let i=0;i<5;i++){
+   const bed=i===4?.116:0
+   box(root,0,(i+1)*.08,29.5-i*.4-bed/2,11.6,(i+1)*.16,.408+bed,white)
+ }
  // The screen, the five-bay structural grid and the curtain wall are
  // separate layers. Some divisions only run part of the height.
  slab(.8,54.78,37.8,11.28,dark)
@@ -130,8 +134,19 @@ export function build({mat}){
  const hi=arc(72,t=>[30*t-15,line(t)+2.24-.69*(2*t-1)**2])
  panel(root,0,0,-3.6,[...lo,[15,40.74],[13.7,40.48],...hi.slice(4,-4).reverse(),[-13.7,40.48],[-15,40.74]],17.6,pale,0)
  for(const z of [-3.44,13.84]){
-   strand(root,hi.slice(4,-4).map(([x,y])=>[x,y+1,z]),.055,steel,6)
-   for(let i=4;i<=68;i+=4)strut(root,[...hi[i],z],[hi[i][0],hi[i][1]+1,z],.043,steel,5)
+   // Keep the 2.8 m mouth of the roof stair open and return the
+   // handrail along its flanks. The far edge is continuous.
+   const railPoint=x=>[x,line((x+15)/30)+3.24-.69*(x/15)**2,z]
+   const xs=hi.slice(4,-4).map(([x])=>x)
+   const spans=z<0?[[...xs.filter(x=>x<-4.4),-4.4],[-1.6,...xs.filter(x=>x>-1.6)]]:[xs]
+   for(const span of spans)strand(root,span.map(railPoint),.055,steel,6)
+   for(let i=4;i<=68;i+=4)if(z>0||hi[i][0]<-4.4||hi[i][0]>-1.6)
+     strut(root,[...hi[i],z],railPoint(hi[i][0]),.043,steel,5)
+   if(z<0)for(const x of [-4.4,-1.6]){
+     const top=railPoint(x)
+     strut(root,[x,top[1]-1,z],top,.043,steel,8)
+     strut(root,[x,37.07,-3.59],top,.055,steel)
+   }
  }
  for(const x of [-13,-8.5,5,15]){
    box(root,x,29.91,15.28,4.4,.76,4.95,white)
@@ -151,12 +166,12 @@ export function build({mat}){
  box(root,4.6,32.13,-11.3,4.7,5.24,5.84,concrete)
  box(root,4.6,34.8,-11.3,4.93,.21,6.03,pale)
  glazing(root,4.6,31.26,-8.33,2.53,3.48,2,1,bronze,deep)
- for(let j=0;j<36;j++)box(root,-3,29.55+.184*j,-14.8+j*.316,2.83,.28,.317,pale)
+ const going=(14.958-3.6)/36
+ for(let j=0;j<36;j++)box(root,-3,29.55+.184*j,-14.958+(j+.5)*going,2.83,.28,going,pale)
  const flight=group(root,0,-9.25,-3)
  flight.position.y=32.54
  flight.rotation.x=-Math.atan(.184/.316)
  box(flight,0,0,0,2.72,.36,13.11,concrete)
- box(root,-3,35.91,-3.52,2.82,.34,.28,pale)
  for(const x of [-4.4,-1.6]){
    strut(root,[x,30.54,-14.8],[x,37.07,-3.59],.055,steel)
    for(let j=0;j<36;j+=3)strut(root,[x,29.55+.184*j,-14.8+j*.316],[x,30.56+.184*j,-14.8+j*.316],.045,steel)

@@ -32,17 +32,21 @@ export function build({mat}){
  }
  for(const s of [-1,1]){
    const g=group(root,s===1?0:PI)
-   for(let i=0;i<65;i++){
-     const h=11.482*(i+1)/65
-     box(g,0,h/2,108.7-i*.41,45-.19*i,h,.423,white)
+   // The stair heads must clear the projecting cornices (r = 85.59
+   // and 72.63). Extend the landings back to the chord at each flank.
+   function flight(foot,head,level,rise,n,width,taper,landing,m){
+     const run=(foot-head)/n
+     for(let i=0;i<n;i++){
+       const h=rise*(i+1)/n
+       box(g,0,level+h/2,foot-(i+.5)*run,width-taper*i,h,run,m)
+     }
+     box(g,0,level+(rise+.015)/2,(head+landing)/2,width-taper*(n-1),rise+.015,head-landing,m)
    }
-   for(let i=0;i<42;i++){
-     const h=7.43*(i+1)/42
-     box(g,0,11.5+h/2,83.72-i*.4,29,h,.41,deck)
-   }
+   flight(108.91,85.65,0,11.5,65,45,.19,83.72,white)
+   flight(84.01,72.67,11.5,7.45,42,29,0,71,deck)
    for(const k of [-1,1]){
-     strut(g,[k*22.2,.78,108.7],[k*16.18,12.2,82.6],.61,pale,4)
-     strut(g,[k*14.32,12.49,83.72],[k*14.32,19.82,67.35],.43,stone,4)
+     strut(g,[k*22.2,.78,108.91],[k*16.18,12.2,85.65],.61,pale,4)
+     strut(g,[k*14.32,12.49,84.01],[k*14.32,19.82,72.67],.43,stone,4)
    }
    box(g,0,24.55,57,24,11.2,5.903,shadow)
    glazing(g,0,24.2,59.98,20,10.35,12,3,black,deep,.17,.28)
@@ -95,16 +99,25 @@ export function build({mat}){
  }
  close()
  for(let i=0;i<8;i++){
-   const g=group(root,i*PI/4)
+   // Lean the clerestory with the cone about its sill. Vertical
+   // glazing projects through the first turn of the promenade.
+   const pivot=group(group(root,i*PI/4),0,43.7)
+   pivot.position.y=36
+   pivot.rotation.x=-Math.atan(.181)
+   const g=group(pivot,0,-43.7)
+   g.position.y=-36
    glazing(g,0,43.83,43.99,6.58,15.64,4,4,black,deep,.15)
    for(const s of [-1,1])box(g,s*3.42,43.85,43.09,.52,15.71,2.38,black)
-   box(g,0,51.79,42.9,7.47,.47,4.87,steel)
+   box(g,0,51.79,42.9,7.47,.47,2.96,steel)
  }
  // Thick helical slab with radial bearings, perimeter posts and guard wires.
- function promenade(start,end,angle,turns,inset,width){
+ function promenade(start,end,angle,turns,inset,width,climb=t=>t){
    const S=shell(root),n=Math.round(138*turns)
+   // Leave the final few metres level at each end, with a return
+   // into the first terrace and a guarded lookout at the waist.
+   const landing=start===36?5:2
    const point=(t,d,h)=>{
-     const y=start+t*(end-start)
+     const y=start+climb(Math.min(1,t*n/(n-landing)))*(end-start)
      return radial(angle+turns*t*tau,y+h,inset(y)+d)
    }
    for(let j=0;j<n;j++){
@@ -116,15 +129,24 @@ export function build({mat}){
      if(!j)S.face(steel,p(0,0,-.69),p(0,width,-.69),p(0,width),p(0,0))
      if(j===n-1){
        S.face(steel,p(1,0,-.69),p(1,0),p(1,width),p(1,width,-.69))
-       strut(root,p(1,width-.08),p(1,width-.08,1.26),.075,steel,8)
+       for(const d of [.84,width/2,width-.08])strut(root,p(1,d),p(1,d,1.26),.075,steel,8)
+       for(const h of [.39,.76,1.26])strut(root,p(1,.26,h),p(1,width-.08,h),h>1?.081:.048,steel,5)
      }
-     if(j%5===0)strut(root,p(0,-.51,-3.24),p(0,width-.67,-.6),.31,steel,4,.23)
+     if(j%5===0&&!(start<36&&Math.abs(angle+turns*tau*j/n-PI)<.24))
+       strut(root,p(0,-.51,-3.24),p(0,width-.67,-.6),.31,steel,4,.23)
      strut(root,p(0,width-.08),p(0,width-.08,1.26),.075,steel,5)
      for(const h of [.39,.76,1.26])strut(root,p(0,width-.08,h),p(1,width-.08,h),h>1?.081:.048,steel,5)
    }
    S.close()
  }
- promenade(18.95,36,.58,.83,()=>56,6.5)
+ // Clear the rear porch by easing from the steeper first section to
+ // the shallower approach to the terrace over a fifth of the run.
+ function climb(t){
+   if(t<.46)return 1.66*t
+   if(t>.66)return 1-.16*(1-t)
+   return 1.66*t-3.75*(t-.46)**2
+ }
+ promenade(18.95,36.015,.58,.83,()=>56,6.5,climb)
  promenade(36,173,-1.12,5.73,y=>radius(y)-.22,5.27)
  // Read the dark inscription across the light apron in the original
  // elevation. Each figure is a single bevelled casting with a proper

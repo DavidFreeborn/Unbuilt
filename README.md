@@ -1,10 +1,12 @@
 # Unbuilt · Sixth edition
 
-[Open Unbuilt](https://davidfreeborn.github.io/Unbuilt/) · [124 matched pairs](https://davidfreeborn.github.io/Unbuilt/verification/changes.html) · [Illustrated audit](https://davidfreeborn.github.io/Unbuilt/verification/) · [Evidence and tests](verification/README.md)
+[Open Unbuilt](https://davidfreeborn.github.io/Unbuilt/) · [138 matched pairs](https://davidfreeborn.github.io/Unbuilt/verification/changes.html) · [Illustrated audit](https://davidfreeborn.github.io/Unbuilt/verification/) · [Evidence and tests](verification/README.md)
 
 Explore 22 unrealised designs, from the unfinished temple at Bhojpur to a proposed tower in Tokyo Bay. Six designs reached construction in some form. Each model shows one interpretation of the intended exterior.
 
-The [Palace of the Soviets](https://davidfreeborn.github.io/Unbuilt/#soviets) follows the stepped profile and [pointing gesture](https://davidfreeborn.github.io/Unbuilt/?detail=soviets-Statue#soviets) in the 1939 drawings. The [reconstruction notes](research/monuments.md#palace-of-the-soviets) distinguish measured heights from estimated widths. Both editions in the gallery include this correction.
+The [Palace of the Soviets](https://davidfreeborn.github.io/Unbuilt/#soviets) follows the stepped profile and [pointing gesture](https://davidfreeborn.github.io/Unbuilt/?detail=soviets-Statue#soviets) in the 1939 drawings. The [reconstruction notes](research/monuments.md#palace-of-the-soviets) distinguish measured heights from estimated widths. The [cap in the lowered hand](https://davidfreeborn.github.io/Unbuilt/?detail=soviets-Cap#soviets) is described in the 1939 proceedings. The shape of its peak and the grip are inferred.
+
+At [The Peak](https://davidfreeborn.github.io/Unbuilt/?detail=peak-Landing#peak), follow the terrace up to the pool, across the [lounge bridge](https://davidfreeborn.github.io/Unbuilt/?detail=peak-Bridge#peak) and around the [drive](https://davidfreeborn.github.io/Unbuilt/?detail=peak-Drive#peak). The reconstructed routes are described in the [audit](verification/README.md#stairs-ramps-and-landings). Both editions in the gallery include the corrections.
 
 For an offline copy, run `npm ci` and `npm run portable`, then open **Unbuilt.html** in Chrome or Edge. It contains the map, models, illustrations, textures, typefaces and notes. Only external source links need a connection. Browsers without WebGL 2 can use the still views and comparison.
 
@@ -48,6 +50,7 @@ These commands build the static site and single-file edition, run local checks a
 ```sh
 npm run build
 npm run portable
+node tools/verify-assets.mjs
 npm run check
 npm test > qa/tests.txt
 npm run inspect

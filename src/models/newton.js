@@ -15,55 +15,56 @@ export function build({mat}){
  for(const [y,w,r,m] of [[1,.3,124.7,edge],[7.8,.45,124.35,trim],[8.5,.5,125,edge],[9,.42,125.5,stone]]){
    disk(y-w,y,r,m,240)
  }
- stair(root,0,122.5,0,base,34,21,54,edge)
+ // Carry the straight flight to a chord on the curved cornice. A small
+ // overrun at the corners beds the full width of the landing into the drum.
+ const lip=125.55,foot=143.5,run=foot-lip
+ box(root,0,4.51,(lip+123.85)/2,36.8,9.02,lip-123.85,stone)
+ stair(root,0,lip,0,base,34,run,54,edge)
  for(const s of [-1,1]){
    const x=s*17.7
    for(let j=0;j<18;j++){
      const h=9*(1-j/18)
-     box(root,x,h/2,122.5+21*(j+.5)/18,1.4,h,21/18,stone)
+     box(root,x,h/2,lip+run*(j+.5)/18,1.4,h,run/18,stone)
    }
-   beam(root,[x,9.8,122],[x,.8,143.5],1.34,edge,1.6)
-   box(root,x,.68,143.5,1.95,1.36,1.9,stone)
+   beam(root,[x,9.8,lip],[x,.8,foot],1.34,edge,1.6)
+   box(root,x,.68,foot,1.95,1.36,1.9,stone)
  }
- // Circular portal cut into the wall, returning to the dark mouth of the passage.
- const R=110,phi=Math.asin(9/R),cy=17.5
+ // In the 1784 exterior view the dark semicircle springs from the walk.
+ // Give the passage a level floor at the terrace datum on both approaches.
+ const R=110,phi=Math.asin(9/R),radius=7.6
  const outer=(u,v)=>polar(phi+(PI-2*phi)*u,9+17*v,R)
  for(const a of [0,PI]){
- const face=group(root,a)
- grid(face,stone,240,6,outer)
- // Each approach contributes one half of the deck and a portal landing.
- grid(face,edge,120,4,(u,v)=>polar(phi+(PI-2*phi)*u,26,R-110*v))
- grid(face,stone,12,3,(u,v)=>polar(phi*(2*u-1),26,R-110*v))
- for(let j=0;j<4;j++){
-   const step=(u,v)=>{
-     const a=PI/2*(u+j)-PI/4
-     const r=4.8+(1/Math.max(abs(cos(a))/9,abs(sin(a))/8.5)-4.8)*v
-     const x=r*cos(a)
-     return [x,cy+r*sin(a),sqrt(R*R-x*x)]
+   const face=group(root,a)
+   grid(face,stone,240,6,outer)
+   grid(face,edge,120,4,(u,v)=>polar(phi+(PI-2*phi)*u,26,R-110*v))
+   grid(face,stone,12,3,(u,v)=>polar(phi*(2*u-1),26,R-110*v))
+   const arch=(angle,r,offset=0)=>{
+     const x=r*cos(angle)
+     return [x,base+r*sin(angle),sqrt(R*R-x*x)+offset]
    }
-   grid(face,stone,24,5,step,true)
- }
- grid(face,trim,96,10,(u,v)=>{
-   const x=4.8*cos(tau*u)
-   return [x,cy+4.8*sin(tau*u),sqrt(R*R-x*x)-16*v]
- })
- mesh(face,new T.CircleGeometry(4.81,96),dark,0,cy,94.1)
- for(const [r,d,z,m] of [[4.92,.16,R,edge],[5.26,.17,R-.05,trim],[5.47,.09,R,edge]]){
-   mesh(face,new T.TorusGeometry(r,d,8,100),m,0,cy,z)
- }
- for(let i=0;i<64;i++){
-   const a=tau*i/64,b=a+tau/64
-   grid(face,i%3===0?trim:stone,2,1,(u,v)=>{
-     const t=a+.002+(b-a-.004)*u,r=4.85+.58*v,x=r*cos(t)
-     return [x,cy+r*sin(t),sqrt(R*R-x*x)+.075]
+   // Return the spandrels to the exact upper corners of the cutout.
+   const cut=Math.atan2(17,9),angles=[0,cut,PI-cut,PI]
+   for(let j=0;j<3;j++)grid(face,stone,32,5,(u,v)=>{
+     const t=angles[j]+(angles[j+1]-angles[j])*u
+     const outside=1/Math.max(abs(cos(t))/9,sin(t)/17)
+     return arch(t,radius+(outside-radius)*v)
    },true)
- }
- // Follow the curvature of the tunnel. A dark recess behind the first
- // series of voussoirs suggests its depth beneath the sphere.
- for(let i=0;i<9;i++){
-   const z=109.5-i*1.75
-   mesh(face,new T.TorusGeometry(4.78,.044,5,72),stone,0,cy,z)
- }
+   grid(face,trim,96,10,(u,v)=>arch(PI*u,radius,-16*v))
+   mesh(face,new T.CircleGeometry(radius+.02,96,0,PI),dark,0,base,94.1)
+   // Form mouldings against the curved wall instead of hanging flat
+   // rings in front of it. The tunnel ribs terminate at the paving.
+   for(const [r,d] of [[radius+.09,.135],[radius+.69,.115]]){
+     grid(face,edge,96,8,(u,v)=>arch(PI*u,r+d*cos(v*PI),d*sin(v*PI)))
+   }
+   for(let i=0;i<48;i++){
+     grid(face,i%3===0?trim:stone,2,1,(u,v)=>{
+       const t=(i+.014+.972*u)*PI/48
+       return arch(t,radius+.18+.47*v,.063)
+     },true)
+   }
+   for(let i=0;i<9;i++){
+     mesh(face,new T.TorusGeometry(radius-.016,.044,6,96,PI),stone,0,base,109.5-i*1.75)
+   }
  }
  // Courses and cornice, with recessed intervals underneath the ledge.
  for(const [y,h,r,m] of [[24.2,.4,110.16,edge],[25.45,.38,110.5,trim],[25.86,.3,110.9,edge]]){

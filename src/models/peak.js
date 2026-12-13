@@ -15,6 +15,34 @@ export function build({mat}){
     const n=Math.max(1,Math.round(len/1.62))
     for(let j=0;j<=n;j++)box(g,x+(j/n-.5)*len,y+.58,z,.061,1.16,.088,silver)
   }
+  // A pair of glazed leaves also marks the way back into the club
+  // from the promenade. The threshold has no rail across the opening.
+  function doors(g,y,h,w){
+    for(const k of [-1,1]){
+      box(g,k*w/4,y+1.2,0,w/2-.08,2.4,.094,glass[5])
+      box(g,k*w/4,y+.13,.065,w/2-.08,.176,.061,zinc)
+      box(g,k*.039,y+1.2,.045,.072,2.4,.114,indigo)
+      box(g,k*(w/2-.038),y+1.2,0,.088,2.4,.17,zinc)
+      cylinder(g,k*.162,y+1.18,.188,.023,.743,vermilion,12)
+      for(const rise of [.89,1.47])box(g,k*.162,y+rise,.126,.035,.035,.135,silver)
+    }
+    box(g,0,y+2.44,0,w,.089,.16,zinc)
+    box(g,0,y+(2.47+h)*.5,0,w,h-2.47,.112,glass[1])
+  }
+  const garageCell=(156-23*.45-1.98)/76
+  const garageX=78-23*.45-.99-22*garageCell
+  function garage(g,y,w,h){
+    box(g,0,y+h*.5,-.23,w,h,.4,indigo)
+    for(const s of [-1,1]){
+      box(g,s*(w*.5-.132),y+h*.5,.012,.264,h,.3,zinc)
+      box(g,s*2.93,y+.559,.15,.192,1.118,.155,vermilion)
+    }
+    box(g,0,y+h-.259,.05,w-.51,.52,.294,indigo)
+    for(let j=0;j<16;j++){
+      const rise=(h-.52)/16
+      box(g,0,y+(j+.5)*rise,.022,5.52,rise-.014,.084,j===5?glass[1]:zinc)
+    }
+  }
   // The artificial cliff is part of the building's load path. Sloping faces
   // are cut between irregular granite footprints rather than a flat podium.
   function cliff(planPts,lo,hi,shift,tints){
@@ -54,7 +82,10 @@ export function build({mat}){
         const run=Math.hypot(bx-ax,bz-az)
         const side=group(g,Math.atan2(az-bz,bx-ax),(az+bz)*.5,(ax+bx)*.5)
         const n=Math.ceil(run/1.91),cell=run/n
+        const entrance=y===32&&k===2
+        if(entrance)garage(group(g,0,w-.99,garageX),y+.531,4*cell,room-.071)
         for(let p=0;p<n;p++){
+          if(entrance&&p>=20&&p<24)continue
           const u=(p+.5)*cell-run/2
           const infill=(p+3*j+2*k)%17
           box(side,u,yy+.46+room/2,0,cell-.036,room,.18,infill===0?cement:pane())
@@ -76,6 +107,7 @@ export function build({mat}){
             box(side,u+.7,yy+.46+room/2,-.96,.14,room,.16,vermilion)
           }
         }
+        if(entrance)continue
         box(side,0,yy+room*.86,-.15,run,.082,.22,silver)
         box(side,0,yy+.61,-.23,run,.147,.49,indigo)
       }
@@ -83,6 +115,7 @@ export function build({mat}){
     const roofY=y+h-.019
     if(!top){
       for(const k of [-1,1]){
+        if(y===11.5&&k===1)continue
         const len0=len-slant-4.5
         box(g,0,roofY+.11,k*(w-.43),len0,.29,.31,zinc)
         if(y>5&&y<20)balustrade(g,0,roofY,k*(w-.52),len0)
@@ -111,12 +144,12 @@ export function build({mat}){
   }
   const base=bar(4,7.5,152,21,-3,4,.089,29,2,cement)
   bar(11.5,7.5,146,17,1,3,-.083,17,2,cream)
-  bar(32,4,156,15,-4,2,.141,23,1,silver)
+  const upper=bar(32,4,156,15,-4,2,.141,23,1,silver)
   bar(36,4,139,14,3,-1,-.062,14,1,cream,true)
 
   // The stair meets paired doors under a folded canopy cantilevered from
   // the first beam. Set the frame ahead of the recessed curtain wall.
-  const lobby=group(base,0,10.05,-4.95)
+  const lobby=group(base,0,10.62,-4.95)
   box(lobby,0,3.98,1.51,8.46,.44,4.94,cream)
   box(lobby,0,5.88,.11,8.41,3.42,.37,indigo)
   for(let j=-2;j<=2;j++){
@@ -129,9 +162,9 @@ export function build({mat}){
     for(const y of [5.291,5.371])box(lobby,x,y,.448,1.412,.026,.058,silver)
     for(const y of [4.509,6.989])cylinder(lobby,x-.632,y,.581,.033,.215,indigo,10)
   }
-  plan(lobby,[[-6.34,.07],[5.3,.07],[3.48,3.1],[-7.93,5.7]],7.88,.18,silver)
-  beam(lobby,[-5.28,7.99,4.73],[-4,10.46,.08],.091,indigo)
-  beam(lobby,[2.87,7.99,3],[3.5,10.46,.08],.091,indigo)
+  plan(lobby,[[-6.34,-1.29],[5.3,-1.29],[3.48,3.1],[-7.93,5.7]],7.88,.18,silver)
+  beam(lobby,[-5.28,7.99,4.73],[-4,10.46,-1.21],.091,indigo)
+  beam(lobby,[2.87,7.99,3],[3.5,10.46,-1.21],.091,indigo)
   for(const k of [-1,1]){
     box(lobby,k*3.78,3.827,1.64,.226,.314,4.39,indigo)
     box(lobby,k*3.78,3.663,1.64,.422,.109,4.39,zinc)
@@ -149,28 +182,49 @@ export function build({mat}){
       box(core,1.9*(j-1),25.5,3.62,1.71,13.1,.42,glass[j])
       box(core,1.9*(j-1)-.89,25.5,3.94,.18,13.12,.33,indigo)
     }
+    doors(group(core,0,4.182),19.02,2.75,2.61)
     for(let k=0;k<5;k++)box(core,0,20.68+k*2.57,3.93,5.88,.116,.16,zinc)
   }
-  for(const [x,z,b,v] of [[-56,1,-49,12],[-22,-4,-15,-1],[10,6,21,3],[41,11,35,4],[53,4,48,-5]]){
+  for(const [x,z,b,v] of [[-56,1,-49,12],[-22,-4,-15,-1],[10,2,21,1],[36,1,35,4]]){
     beam(root,[x,18.74,z],[b,32.22,v],.72,indigo,.67)
     beam(root,[x+.89,18.74,z],[b+.89,32.22,v],.177,vermilion)
   }
-  // Club deck and suspended pool. The pool sits on steel cross-girders
-  // with narrow hangers picked up at the next beam.
-  plan(root,[[-59,6],[31,-6],[57,17],[33,20],[12,15],[-29,24]],18.41,.61,cream)
+  // Extend the club terrace past the entire flight. Its old diagonal
+  // edge passed under the middle risers, leaving the foot over open air.
+  const terrace=19.02,waterDeck=24.0755,edge=17.959,run=6.87,count=28
+  const onUpper=(u,v)=>[-4+u*Math.cos(.141)+v*Math.sin(.141),2-u*Math.sin(.141)+v*Math.cos(.141)]
+  const end=onUpper(44.5,8.2),corner=onUpper(44.5,22)
+  const front=[corner,[33,20],[12,15],[-29,24],[-48,22.5],[-59,6]]
+  plan(root,[[31,-6],end,...front],18.41,.61,cream)
+  const guard=[onUpper(44.5,15.8),...front]
+  for(let j=1;j<guard.length;j++){
+    const [ax,az]=guard[j-1],[bx,bz]=guard[j]
+    const path=group(root,Math.atan2(az-bz,bx-ax),(az+bz)/2,(ax+bx)/2)
+    balustrade(path,0,terrace,-.082,Math.hypot(bx-ax,bz-az))
+  }
+  // Suspended pool. The stair and both railings share its exact edge,
+  // and a full-width landing at the foot leads to the western core.
   const pool=group(root,.138,15.6,-17)
-  stairs(group(pool,-Math.PI/2,0,-17.84),2.16,0,5.04,28,6.87,cream,19.02)
+  const step=run/count,rise=(waterDeck-terrace)/count
+  stairs(group(pool,-Math.PI/2,0,-edge),2.16,0,waterDeck-terrace,count,run,cream,terrace)
   for(const k of [-1,1]){
-    beam(pool,[-24.6,20.21,k],[-17.84,25.07,k],.085,zinc)
-    for(let i=0;i<14;i++)box(pool,-24.5+i*.509,19.57+i*.362,k,.053,1.09,.067,silver)
+    for(const h of [.561,1.145]){
+      beam(pool,[-edge,waterDeck+h,k],[-edge-run,terrace+h,k],.066,zinc)
+      beam(pool,[-edge-run,terrace+h,k],[-edge-run-.328,terrace+h,k],.066,zinc)
+    }
+    for(let j=1;j<count;j+=2){
+      const y=waterDeck-j*rise,height=1.145-.5*rise
+      box(pool,-edge-(j+.5)*step,y+height/2,k,.058,height,.066,silver)
+    }
+    box(pool,-edge-run-.328,terrace+.5725,k,.066,1.145,.066,silver)
   }
   fitPool(pool,mat)
   for(const k of [-1,1]){
-    box(pool,0,23.911,5.148*k,33.21,.329,2.16,cream)
+    box(pool,0,23.911,5.148*k,31.526,.329,2.16,cream)
     box(pool,16.861*k,23.911,0,2.196,.329,12.401,cream)
-    balustrade(pool,0,24.066,6.088*k,35.76)
-    const end=group(pool,k*Math.PI*.5,0,k*17.892)
-    for(const q of [-1,1])balustrade(end,q*3.551,24.066,0,4.967)
+    balustrade(pool,0,waterDeck,6.088*k,35.918)
+    const end=group(pool,k*Math.PI*.5,0,k*edge)
+    for(const q of [-1,1])balustrade(end,q*3.539,waterDeck,0,5.078)
     for(let i=-19;i<=19;i++){
       box(pool,i*.836,24.071,k*4.008,.829,.118,.497,cream)
       box(pool,i*.836,24.083,k*4.449,.781,.019,.088,indigo)
@@ -198,52 +252,98 @@ export function build({mat}){
       beam(pool,[x,22.113,k*4.209],[x,23.835,k*5.852],.171,zinc)
     }
   }
-  const lounge=group(root,-.27,7.92,11.5)
-  cylinder(lounge,0,26.61,0,5.12,3.34,glass[2],32).scale.x=1.84
-  for(const y of [24.76,28.45])cylinder(lounge,0,y,0,5.62,.38,y<27?indigo:vermilion,36).scale.x=1.93
-  for(let j=0;j<32;j++){
-    const a=j*Math.PI/16
-    box(lounge,9.44*Math.cos(a),26.59,5.11*Math.sin(a),.13,3.75,.16,indigo)
-    if(j%8===0)beam(lounge,[9.11*Math.cos(a),28.22,5.05*Math.sin(a)],[8*Math.cos(a),32.21,-6],.15,zinc)
+  // The pool bridge follows the centreline of the gap in the end rail.
+  // Cut a matching chord in the lounge, so the two decks meet exactly
+  // and the doors replace a bay of glazing rather than hiding inside it.
+  const reach=8.4,landing=24.95,doorWidth=2.6,rz=5.5,rx=8.57
+  const cut=Math.asin(doorWidth/(2*rz))
+  const lounge=group(pool,0,0,edge+reach+rx*Math.cos(cut))
+  const shell=Array.from({length:39},(_,j)=>{
+    const a=(j/19-1)*(Math.PI-cut)
+    return [rx*Math.cos(a),rz*Math.sin(a)]
+  })
+  plan(lounge,shell,landing-.38,.38,indigo)
+  plan(lounge,shell,28.26,.38,vermilion)
+  for(let j=0;j<shell.length;j++){
+    const [x,z]=shell[j]
+    box(lounge,x,26.605,z,.131,3.31,.151,indigo)
+    if(!shell[j+1])break
+    const [xx,zz]=shell[j+1],len=Math.hypot(xx-x,zz-z)
+    const bay=group(lounge,Math.atan2(z-zz,xx-x),(z+zz)/2,(x+xx)/2)
+    box(bay,0,26.605,0,len,3.31,.079,pane())
+    for(const h of [25.136,27.66])box(bay,0,h,-.035,len,.073,.097,zinc)
   }
-  // A slender bridge reaches the circular lounge from the pool terrace.
-  const point=(t,s,y=0)=>[.673+2.771*t+.939*s,24.079+.864*t+y,13.311-7.589*t+.343*s]
-  const q=[point(0,1),point(1,1),point(1,-1),point(0,-1)]
-  faces(root,[...q,...q.map(([x,y,z])=>[x,y-.267,z])],
-    [[0,1,2,3],[4,7,6,5],[0,4,5,1],[2,6,7,3],[0,3,7,4],[1,5,6,2]],cream)
-  for(const k of [-1,1])beam(root,point(0,k,-.192),point(1,k,-.192),.115,indigo,.198)
+  doors(group(lounge,-Math.PI/2,0,shell[0][0]),landing,28.26-landing,doorWidth)
   for(const k of [-1,1]){
-    for(const y of [.368,.721,1.047])beam(root,point(0,k,y),point(1,k,y),.059,silver)
-    for(let j=0;j<=7;j++)beam(root,point(j/7,k),point(j/7,k,1.086),.067,indigo)
+    box(lounge,k*3.0,28.816,0,.256,.352,9.46,indigo)
+    beam(lounge,[k*3.0,28.86,4.632],[k*3.0,32.19,-5.953],.184,zinc)
+    beam(lounge,[k*3.0,28.86,-4.632],[k*3.0,32.19,-6.661],.184,zinc)
   }
-  // A continuous swept car ramp in the gap curves into the upper floors.
+  const point=(t,s,y=0)=>[edge+t*reach,waterDeck+(landing-waterDeck)*t+y,s]
+  const q=[point(0,1),point(1,1),point(1,-1),point(0,-1)]
+  faces(pool,[...q,...q.map(([x,y,z])=>[x,y-.267,z])],
+    [[0,1,2,3],[4,7,6,5],[0,4,5,1],[2,6,7,3],[0,3,7,4],[1,5,6,2]],cream)
+  for(const k of [-1,1]){
+    beam(pool,point(0,k,-.192),point(1,k,-.192),.115,indigo,.198)
+    for(const y of [.368,.721,1.145])beam(pool,point(0,k,y),point(1,k,y),.059,silver)
+    for(let j=1;j<=6;j++)beam(pool,point(j/6,k),point(j/6,k,1.158),.067,indigo)
+  }
+  // The car ramp has a tangent at each portal. Both heads use the
+  // finished levels of their floors, including the upper topping.
+  box(upper,40.4,20.893,12,7.38,3.746,7.6,indigo)
+  box(upper,40.39,22.942,12,8.34,.352,7.6,silver)
+  garage(group(upper,Math.PI/2,12,44.5),terrace,7.6,3.746)
+  const bend=8.35,sweep=11.6,entry=12+2*bend-sweep,throat=garageX+sweep
+  const arc=13+Math.PI*bend,turnAt=arc+57.5-throat
+  const straight=turnAt+Math.PI*sweep*.5,total=straight+entry-7.5
   const R=(t,k,offset=0)=>{
-    const a=t*Math.PI*1.215-.94
-    return [35+(19.6+k)*Math.cos(a),19.18+t*13.17+offset,4.5+(19.6+k)*Math.sin(a)-5*Math.max(0,(t-.76)/.24)**2]
+    const d=t*total,easing=5
+    const grade=u=>u<easing?u*u/(2*easing):u-.5*easing
+    const gained=d<total/2?grade(d):total-easing-grade(total-d)
+    const y=terrace+(32.531-terrace)*gained/(total-easing)+offset
+    if(d<13)return [44.5+d,y,12-k]
+    if(d<arc){
+      const a=(d-13)/bend-Math.PI/2
+      return [57.5+(bend+k)*Math.cos(a),y,12+bend+(bend+k)*Math.sin(a)]
+    }
+    if(d<turnAt)return [57.5-(d-arc),y,12+2*bend+k]
+    if(d<straight){
+      const a=(d-turnAt)/sweep+Math.PI/2
+      return [throat+(sweep+k)*Math.cos(a),y,entry+(sweep+k)*Math.sin(a)]
+    }
+    return [garageX-k,y,7.5+total-d]
   }
   for(let i=0;i<72;i++){
     const a=i/72,b=(i+1)/72
     const v=[R(a,-2.57),R(a,2.57),R(b,2.57),R(b,-2.57),R(a,-2.57,-.54),R(a,2.57,-.54),R(b,2.57,-.54),R(b,-2.57,-.54)]
-    faces(root,v,[[0,3,2,1],[4,5,6,7],[0,1,5,4],[3,7,6,2],[0,4,7,3],[1,2,6,5]],cement)
+    faces(upper,v,[[0,3,2,1],[4,5,6,7],[0,1,5,4],[3,7,6,2],[0,4,7,3],[1,2,6,5]],cement)
     for(const side of [-1,1]){
       const off=side*2.57
-      beam(root,R(a,off*.737,-.697),R(b,off*.737,-.697),.291,indigo,.277)
-      beam(root,R(a,off*.795,.014),R(b,off*.795,.014),.057,silver,.053)
-      beam(root,R(a,off,.13),R(b,off,.13),.29,cream)
-      for(const h of [.52,.82,1.12])beam(root,R(a,off,h),R(b,off,h),.066,side===1?vermilion:zinc)
-      beam(root,R(a,off,.04),R(a,off,1.15),.081,indigo)
+      beam(upper,R(a,off*.737,-.697),R(b,off*.737,-.697),.291,indigo,.277)
+      beam(upper,R(a,off*.795,.014),R(b,off*.795,.014),.057,silver,.053)
+      beam(upper,R(a,off,.13),R(b,off,.13),.29,cream)
+      for(const h of [.52,.82,1.12])beam(upper,R(a,off,h),R(b,off,h),.066,side===1?vermilion:zinc)
+      beam(upper,R(a,off,.04),R(a,off,1.15),.081,indigo)
     }
-    if(i%9===0){
+    if(i%9===0&&i>0){
       const [x,y,z]=R(a,0,-.54)
-      cylinder(root,x,(y+1.46)*.5,z,.43,y-1.46,indigo,12)
-      cylinder(root,x,.73,z,.72,1.46,cement,12)
-      turn(root,x,y,z,[[.433,-1.457],[.474,-.912],[.871,-.346],[.914,-.093],[.9,.113]],zinc,18)
-      beam(root,R(a,-2.014,-.81),R(a,2.014,-.81),.623,indigo,.388)
+      const foot=i===63?terrace:i===9?18.981:0
+      const plinth=i===9?.19:1.46
+      cylinder(upper,x,(y+foot+plinth)*.5,z,.43,y-foot-plinth,indigo,16)
+      cylinder(upper,x,foot+plinth*.5,z,.72,plinth,cement,16)
+      turn(upper,x,y,z,[[.433,-1.457],[.474,-.912],[.871,-.346],[.914,-.093],[.9,.113]],zinc,18)
+      beam(upper,R(a,-2.014,-.81),R(a,2.014,-.81),.623,indigo,.388)
     }
+  }
+  // Continue the recessed metal topping across the 140 mm slab nose.
+  box(upper,garageX,32.4955,7.43,5.45,.071,.14,indigo)
+  for(const k of [-1,1]){
+    beam(upper,R(1,k*2.57),R(1,k*2.57,1.15),.081,indigo)
+    for(const h of [.52,.82,1.12])beam(upper,R(1,k*2.57,h),[garageX-k*2.57,32.531+h,6.58],.066,k===1?vermilion:zinc)
   }
   // Both runs of handrail finish at the landing posts. Keep the stair
   // within the edge of the front terrace so the projecting flank is clear.
-  stairs(lobby,7.31,3.98,4.194,24,6.83,cream)
+  stairs(lobby,7.31,3.98,4.2,24,6.83,cream)
   for(const k of [-1,1]){
     const x=k*3.51
     for(const y of [0,.493])beam(lobby,[x,5.239-y,3.808],[x,1.081-y,10.764],.091,y?zinc:indigo)

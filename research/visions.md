@@ -34,9 +34,11 @@ The first roof left almost half the hall’s height exposed below the eaves. [Th
 
 ## The Peak, Hong Kong
 
-[Hadid’s own account, chapters 12–14](https://www.pidgeondigital.com/talks/to-a-new-modernism/play/), the [M+ plans](https://www.mplus.org.hk/en/collection/objects/plans-the-peak-project-hong-kong-1983-competition-201529/) and [MoMA’s catalogue, plates 64–76](https://assets.moma.org/documents/moma_catalogue_1813_300062863.pdf#page=71) establish the four skewed beams, the artificial granite cliff and the club in the gap between them. The model follows their sequence, with tapered slab ends, inset curtain walls and a separate sweeping ramp. Hangers carry a swimming pool and a circular lounge across the void.
+[Hadid’s own account, chapters 12–16](https://www.pidgeondigital.com/talks/to-a-new-modernism/play/), the [M+ plans](https://www.mplus.org.hk/en/collection/objects/plans-the-peak-project-hong-kong-1983-competition-201529/) and [MoMA’s catalogue, plates 64–76](https://www.moma.org/documents/moma_catalogue_1813_300062863.pdf#page=71) establish the four skewed beams, the artificial granite cliff and the club in the gap between them. The model follows their sequence, with tapered slab ends, inset curtain walls and a separate sweeping ramp. Hangers carry a swimming pool and a circular lounge across the void.
 
 Hadid described a space six storeys high. The 13 m used here follows the dimensional account in [The Complete Zaha Hadid](https://architecture-history.org/books/Complete%20Zaha%20Hadid.pdf#page=26). The model is 41.2 m high overall. Its beam lengths, hangers, car ramp curvature, support cores and façade colours are estimates. The visitor sees the portions of artificial cliff under the building, with the wider hillside omitted.
+
+Hadid describes the ramps and suspended decks in chapters 15 and 16. The precise circulation details here are reconstructions. The stair links the terrace to a landing at the pool, a bridge leads to the circular lounge and a curved drive joins the parking levels. The plans do not establish these exact treads, door widths or ramp alignments.
 
 ## Sky Mile Tower, Tokyo Bay
 

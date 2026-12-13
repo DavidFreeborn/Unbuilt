@@ -10,7 +10,7 @@ const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replace
 const descriptions={
  newton:'Each cypress has a tapering framework of branches. Look for the small cones and the paired scales on the outermost twigs.',
  tatlin:'Follow the reflected trusses across the panes as the sun sets. The last two pictures show a chamfered splice plate and the seat of a pin. The joint design is inferred.',
- soviets:'One continuous surface shapes the coat, shirt and tie. The pointing hand and lowered left arm follow the 1939 sections. Both editions shown here include the corrected figure and tower. Look down at the masonry terraces beneath the statue. The crest has raised lettering on eleven ribbons. Six Latin-script inscriptions use modern approximations. The face and the tailoring interpret Merkurov’s design.',
+ soviets:'One continuous surface shapes the coat, shirt and tie. The pointing hand and lowered left arm follow the 1939 sections. The sculptors’ discussion mentions the cap. Its shape and the grip are inferred. Both editions shown here include the corrected figure and tower. Look down at the masonry terraces beneath the statue. The crest has raised lettering on eleven ribbons. Six Latin-script inscriptions use modern approximations. The face and the tailoring interpret Merkurov’s design.',
  volkshalle:'Look beneath the collars of the capitals for two layers of folded palm leaves. Feather edges overlap across the wings, breast and head of the bronze eagle.',
  liverpool:'The two close views of the same brick corner show the transition between individual mortar joints and a distant wall.',
  crescent:'The bearer has a folded headdress, a clasp, an embroidered coat and a chased lamp. The costume and pose are conjectural. Smaller reliefs appear on the wings of the building.',
@@ -28,7 +28,7 @@ const descriptions={
  accra:'Bronze shoes and fixings connect the timber fins to the entrance. Each roof layer follows a continuous profile.',
  benard:'The bronze eagle grasps a snake above a prickly pear. A photograph of Georges Gardet’s studio model informed the pose. The lions are conjectural.',
  melnikov:'Recessed joints close the metal cladding beside the ramp. The date follows the drawing. The model gives each numeral an enamel face and a raised rim that follows the drum.',
- peak:'The ladder extends below the surface into sockets in the pool wall. Refraction shifts the submerged tiles and lane markings.',
+ peak:'Stairs connect the club terrace to the pool. A bridge leads to the lounge doors and a curved drive links two garage entrances. These connections interpret the plans. The ladder extends below the surface into sockets in the pool wall. Refraction shifts the submerged tiles and lane markings.',
  skymile:'The curtain wall and recessed windows now reflect the structure in front of them at every hour. The seals and brackets are modelled separately.',
 }
 let count=0,html=''
@@ -64,5 +64,5 @@ nav,span,select{font:15px/1.45 system-ui,sans-serif}select{background:white;bord
 </style></head><body><header id="top"><h1>Unbuilt · Matched views</h1>
 <p>These ${count} pairs show all 22 designs. Both editions use the same camera position, direction, field of view and solar time. Select an image for the full image. Open in 3D takes you to the same detail and time in the sixth edition.</p>
 <select aria-label="Go to design" onchange="if(this.value)location.hash=this.value"><option value="">Go to a design</option>${sites.map(s=>'<option value="'+s.id+'">'+escape(s.title)+'</option>').join('')}</select>
-<nav><a href="#soviets-Terraces">Terraces</a> · <a href="#soviets-Face">Portrait</a> · <a href="#benard-Nopal">Eagle</a> · <a href="#bhoj-Recess">Carving</a> · <a href="#attraction-Casements">Windows</a> · <a href="#crescent-Bearer">Lamp</a> · <a href="#hassan-Band">Fountain</a> · <a href="#tatlin-Evening">Night glass</a> · <a href="tatlin.webp">Three angles in six lights</a> · <a href="index.html">All elevations and sources</a> · <a href="details/cameras.json">Camera coordinates</a> · <a href="../Unbuilt.html">Open Unbuilt</a></nav></header>${html}</body></html>`)
+<nav><a href="#soviets-Cap">Cap</a> · <a href="#peak-Landing">Pool stair</a> · <a href="#soviets-Terraces">Terraces</a> · <a href="#soviets-Face">Portrait</a> · <a href="#benard-Nopal">Eagle</a> · <a href="#bhoj-Recess">Carving</a> · <a href="#attraction-Casements">Windows</a> · <a href="#crescent-Bearer">Lamp</a> · <a href="#hassan-Band">Fountain</a> · <a href="#tatlin-Evening">Night glass</a> · <a href="tatlin.webp">Three angles in six lights</a> · <a href="index.html">All elevations and sources</a> · <a href="details/cameras.json">Camera coordinates</a> · <a href="../Unbuilt.html">Open Unbuilt</a></nav></header>${html}</body></html>`)
 console.log(count,'pairs')

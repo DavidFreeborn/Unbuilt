@@ -468,6 +468,48 @@ export function figure({root,group,paint,grid,mesh,ellipsoid}){
    }
    const palm=anatomy(layer,skin,smoothPatch(vertices,palmFaces,.327),palmFaces)
    palm.geometry.setAttribute('color',new T.Float32BufferAttribute(colour,3))
+   if(!out){
+     // Kepinov describes a hand holding a cap in the 1939 discussion.
+     // Work in the fingers' own frame. The underside, sweatband, crown
+     // and seams deform together where the fingers pinch the peak.
+     palm.name='Left hand'
+     const cap=group(layer)
+     cap.name='Cap'
+     const xyz=(h,p,q)=>[h-1.59,-11.06+.686*p+.728*q,-7.81+.728*p-.686*q]
+     const profile=[[0,3.89],[.29,3.65],[.53,3.06],[.72,2.02],
+       [.743,.83],[.747,.14],[.77,0],[.81,.04],[.819,.31],[.827,1.05],
+       [.892,1.16],[1.01,1.28],[1.035,1.61],[1.016,1.99],[.93,2.77],
+       [.8,3.26],[.58,3.97],[.32,4.35],[0,4.51]]
+     const shell=(a,t)=>{
+       let [r,h]=interp(profile,t)
+       const top=smooth((t-.5)*6),fold=smooth((t-.49)*14)*smooth((1-t)*5)
+       const roll=sin(5*a+.34)+.61*cos(3*a+1.1)
+       const crease=gauss(sin(4*a),.138)
+       const pinch=gauss(sin(a*.5),.31)
+       r+=fold*(.025*roll-.018*crease-.057*gauss(h-1.93+.14*roll,.26)+.009*sin(13*a+h))
+       h+=r*(.13*roll-.75*pinch*top-.064*crease*fold+.035*sin(11*a-.4*h))
+       return xyz(h,5.77*r*cos(a)+.91*pinch*r*top-.63*(1-r),4.94*r*sin(a))
+     }
+     surface(cap,suit,112,54,(u,t)=>shell(tau*u,t),true)
+     for(const t of [7/18,9/18])stroke(cap,press,108,u=>shell(tau*u,t),.069)
+     for(let i=0;i<8;i++)stroke(cap,press,38,u=>shell(tau*i/8,.61+u*.39),.035)
+     ellipsoid(cap,...shell(0,1),.128,.36,.36,press,24,10)
+     // A cupped peak narrowing between the folded fingers and thumb.
+     const bill=(a,t)=>{
+       const u=sin(a),w=cos(a)
+       const p=mix(3.26+1.25*w*w,10.05-1.37*u*u,t)
+       const q=u*(3.19-1.06*t-1.07*t*t)
+       return xyz(.54-.88*t-.57*u*u+.13*w+.13*sin(t*PI)+.14*u,p,q)
+     }
+     const peak=surface(cap,press,48,24,(u,t)=>bill(tau*u,t))
+     peak.name='Visor'
+     for(const t of [0,1])grid(cap,press,40,2,(u,v)=>{
+       const a=Math.asin(2*u-1)
+       const front=bill(a,t),back=bill(PI-a,t)
+       return [mix(back[0],front[0],v),front[1],front[2]]
+     },!!t)
+     stroke(cap,suit,42,u=>bill((u-.5)*PI,.946),.046)
+   }
  }
 
  // The eyes define a local horizontal datum. Broaden the skull and jaw,

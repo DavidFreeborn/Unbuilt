@@ -4,7 +4,7 @@ export const monuments=[
   architect:'Étienne-Louis Boullée',status:'Unbuilt',height:150,estimated:true,angle:-.26,elevation:.19,
   description:'Day and night would have changed places inside Boullée’s vast sphere. Pinholes in the shell would admit specks of daylight like stars above Newton’s empty tomb. After dark, a lamp suspended at the centre would light up the chamber.',
   history:'Boullée drew the Cénotaphe à Newton as an architectural study. The map marks Paris, where he worked. His drawings establish no precise site.',
-  model:'The model takes a diameter of about 150 metres for the sphere. Cypress rows and circular entrances come from the drawings. Terrace levels, the route of the ramps and the distribution of pinholes are inferred.',
+  model:'The model takes a diameter of about 150 metres for the sphere. Cypress rows and arched entrances come from the drawings. Terrace levels, the route of the ramps and the distribution of pinholes are inferred.',
   sources:[
    ['Bibliothèque nationale de France · Boullée’s drawings','https://catalogue.bnf.fr/ark:/12148/cb45190334b'],
    ['Arts · Entrances and planting in Boullée’s design','https://www.mdpi.com/2076-0752/13/1/13'],
@@ -28,13 +28,14 @@ export const monuments=[
   architect:'Boris Iofan, Vladimir Shchuko and Vladimir Gelfreikh',status:'Unfinished',height:416.5,estimated:false,angle:1.22,elevation:.065,
   description:'The architects of Stalin’s proposed congress hall made the building itself a pedestal. Three ribbed cylinders would rise in diminishing widths to support a 100-metre statue of Lenin. The great hall below was to seat 21,000 people.',
   history:'Soviet authorities demolished the Cathedral of Christ the Saviour in 1931. Work on the palace stopped during the Second World War. Its foundations later supported an open-air swimming pool, and the cathedral has since been rebuilt.',
-  model:'The late design places the 100-metre figure on a pedestal 316.5 metres above ground. The three main drums follow the proportions of the 1939 drawings. The statue points along the entrance axis with its other arm lowered. The exact pose, wings, cladding and reliefs are interpretations. The smaller rooftop groups are omitted. Six inscriptions on the crest use modern Latin spellings.',
+  model:'The late design places the 100-metre figure on a pedestal 316.5 metres above ground. The three main drums follow the proportions of the 1939 drawings. Lenin points along the entrance axis and holds a cap in his lowered left hand. The 1939 discussion mentions the cap. Its shape, the grip, the wings, cladding and reliefs are interpretations. The smaller rooftop groups are omitted. Six inscriptions on the crest use modern Latin spellings.',
   sources:[
    ['Soviet architects’ union · The 1939 scheme, in Russian','https://tehne.com/event/arhivsyachina/arhitektura-dvorca-sovetov-1939'],
    ['1939 model photograph · Entrance and setbacks','https://tehne.com/assets/i/upload/event/arhitektura-dvortca-sovetov-1939jpg_page101.jpg'],
    ['1939 longitudinal section · Statue in profile','https://tehne.com/assets/i/upload/event/arhitektura-dvortca-sovetov-1939jpg_page107.jpg'],
    ['1939 structural drawing · Tower and pointing hand','https://tehne.com/assets/i/upload/event/arhitektura-dvortca-sovetov-1939jpg_page108.jpg'],
    ['Sergei Merkurov · Modelling the statue, 1939, in Russian','https://ussr.totalarch.com/node/169'],
+   ['Sergei Merkurov · Letter of 8 August 1940 on the experimental model, in Russian','https://oms.ru/sergej-merkurov-dvorets-sovetov'],
    ['Moscow State University of Civil Engineering · Section, page 21 (PDF)','https://mgsu.ru/science/Dissoveti/Zashita_dissert/nikiforov-sergey-vladimirovich/Dissertacia_Nikiforov_SV_.pdf#page=21'],
    ['Museum of Moscow · Robert Falk’s painting of the building site','https://idemvmuzei.ru/en/catalog/museum/muzej-moskvy/collection/520883']
   ]

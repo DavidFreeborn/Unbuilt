@@ -2,7 +2,7 @@
 // the files used, and share a single URL for each illustration or mesh.
 const cache=new Map()
 export function asset(file){
-  if(!globalThis.unbuiltFiles)return './'+file+(typeof window!=='undefined'&&/[/]soviets[.-]/.test(file)?'?moscow=1939b':'')
+  if(!globalThis.unbuiltFiles)return './'+file+(typeof window!=='undefined'&&/[/](?:newton|soviets|globe|capitol|benard|peak|melnikov|ouaga|governor|air)[.-]/.test(file)?'?v=access-1':'')
   if(!cache.has(file)){
     const [mime,data]=globalThis.unbuiltFiles[file]
     const bytes=Uint8Array.fromBase64?Uint8Array.fromBase64(data):Uint8Array.from(atob(data),c=>c.charCodeAt(0))

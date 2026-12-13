@@ -119,14 +119,16 @@ export function build({mat}){
      // inserts had coincident top faces. Actual expansion joints now
      // separate panels and rest on a continuous darker substrate.
      const ht=Math.min(.734,y)
-     box(root,(a+b)/2,y-ht*.5-.049,z-.016,width,ht-.098,.426,clay)
+     // The substrate carries the expansion joints through the nosing.
+     // Its rear edge meets the next riser at the same z.
+     box(root,(a+b)/2,y-ht*.5-.047,z,width,ht-.094,.47,clay)
      let start=a
      for(let x=(Math.floor(a/5.8)+1)*5.8;x<b+5.8;x+=5.8){
        const end=Math.min(x,b)
        if(end-start>.04){
          const w=end-start-.009,c=(start+end)*.5
          box(root,c,y-.047,z-.026,w,.094,.418,pick(steps))
-         box(root,c,y-.061,z+.208,w,.101,.05,slab)
+         box(root,c,y-.05225,z+.209,w,.0835,.052,slab)
        }
        start=end
      }
@@ -188,20 +190,26 @@ export function build({mat}){
  for(let j=0;j<6;j++){
    const x=-62+11*j,y=7.41+3.69*j,z=34.9-10*j,back=-55+.216*y
    box(root,x+5.5,y-.48,(z+back)/2,11.05,.96,z-back,slab)
-   box(root,x+5.52,y+.05,back+15,7.8,.38,23.2,clay)
+   // Bring the last farm walk round to the summit, clear of the
+   // descending public steps. Shorten only this last bed to suit.
+   const last=j===5,bed=last?18.2:23.2,mid=back+3.4+bed/2
+   box(root,x+5.52,y+.05,mid,7.8,.38,bed,clay)
    for(let row=0;row<8;row++){
      const at=x+2.24+row*.93
-     box(root,at,y+.241,back+15,.68,.091,22.86,core)
+     box(root,at,y+.241,mid,.68,.091,bed-.34,core)
      for(let t=0;t<51;t++){
        const c=pick(herb).color
-       plant(at+rand()*.19,y+.28,back+4+t*.432+rand()*.17,.91+rand()*.48,c)
+       plant(at+rand()*.19,y+.28,back+4+t*.432*bed/23.2+rand()*.17,.91+rand()*.48,c)
      }
    }
+   // Fit each flight between the actual slab edges, including the
+   // 275 mm previously left open beyond the highest tread.
+   const going=((last?10.2:10.975)-2.3)/21
    for(let k=0;k<21;k++){
-      const h=.176*(k+1)
-      for(const row of [back+1.6,back+28.4])box(root,x+2.5+.4*k,y+h*.5,row,.404,h,2.2,pale)
+      const h=(last?3.72:3.69)*(k+1)/21
+      for(const row of [back+1.6,back+bed+5.2])box(root,x+2.3+going*(k+.5),y+h*.5,row,going,h,2.2,pale)
    }
-   for(let i=0;i<15;i++)box(root,x+10.85,y+1.69,back+3.7+i*1.54,.26,3.45,1.42,shade)
+   for(let i=0;i<(last?12:15);i++)box(root,x+(last?10.07:10.85),y+1.69,back+3.7+i*1.54,.26,3.45,1.42,shade)
  }
  const beds=new T.BufferGeometry()
  beds.setAttribute('position',new T.Float32BufferAttribute(pos,3))
@@ -209,20 +217,54 @@ export function build({mat}){
  beds.setIndex(index)
  beds.computeVertexNormals()
  mesh(root,beds,leaf,0,0,0)
- // Roof over the event space. Slender crossing laths with an open centre.
- box(root,28.91,26.04,-35.86,50.33,.62,23.72,slab)
+ // In the section published by Kéré Architecture the stepped face
+ // meets a level crown. Continue the last tread around the light well.
+ // The exact landing width, bearing lines and railing are inferred.
+ const terrace=(x0,x1,z0,z1)=>{
+   box(root,(x0+x1)/2,29.27,(z0+z1)/2,x1-x0,.62,z1-z0,slab)
+ }
+ terrace(3.2,17.85,-48.98,-24.565)
+ terrace(44.15,54.22,-48.98,-24.565)
+ terrace(17.85,44.15,-48.98,-47.4)
+ terrace(17.85,44.15,-26.6,-24.565)
+ // Roof over the event space. Keep the crossing laths inside the
+ // summit and support them from the surrounding structure.
  for(let j=-32;j<=32;j++){
-   const d=j*.41,rad=Math.sqrt(Math.max(0,3.98**2-d*d))
-   const h=30.01+.81*(d/21)**2
-   interval(-13.4,13.4,0,rad,(a,b)=>{
-     box(root,cx+d,h,cz+(a+b)/2,.162,.31,b-a,brass)
-     box(root,cx+(a+b)/2,h-.265,cz+d,b-a,.238,.15,shade)
-   })
+   for(const side of [-1,1]){
+     const d=j*(side>0?.41:.322),span=side>0?10.6:13.4
+     const rad=Math.sqrt(Math.max(0,3.98**2-d*d))
+     const h=30.01+.81*(d/21)**2
+     interval(-span,span,0,rad,(a,b)=>{
+       if(side>0)box(root,cx+d,h,cz+(a+b)/2,.162,.31,b-a,brass)
+       else box(root,cx+(a+b)/2,h-.265,cz+d,b-a,.238,.15,shade)
+     })
+   }
  }
  for(let i=0;i<64;i++){
     const p=a=>[cx+4*Math.sin(a*Math.PI/32),29.5,cz+4*Math.cos(a*Math.PI/32)]
     post(p(i),p(i+1),.23,brass)
  }
- for(const x of [18,31,44])for(const z of [-50,-37,-24])if(!(x===31&&z===-37))box(root,x,28.18,z,.29,4.25,.29,brass)
+ // Bear the perimeter on the recessed upper floor and the western
+ // return on the lower 23.89 m level beyond its edge.
+ for(const x of [6,17.3,31,44.7,52])for(const z of [-47.08,-37,-25.53]){
+   if(x===31&&z===-37)continue
+   const floor=x===6?23.89:27.72
+   box(root,x,(floor+28.96)/2,z,.29,28.96-floor,.29,brass)
+ }
+ // Low guard returns protect the open edges and the lattice. Leave
+ // both western garden flights free where they arrive on the terrace.
+ function rail(x,z,X,Z){
+   const n=Math.ceil(Math.hypot(X-x,Z-z)/1.63)
+   for(let i=0;i<=n;i++){
+     const a=x+(X-x)*i/n,b=z+(Z-z)*i/n
+     post([a,29.52,b],[a,30.43,b],.035,brass,10)
+   }
+   for(const h of [29.97,30.42])post([x,h,z],[X,h,Z],.042,shade,12)
+ }
+ rail(3.35,-48.81,54.05,-48.81)
+ rail(54.05,-48.81,54.05,-24.72)
+ rail(3.35,-46.56,3.35,-27.22)
+ for(const x of [17.52,44.48])rail(x,-47.66,x,-26.34)
+ for(const z of [-47.66,-26.34])rail(17.52,z,44.48,z)
  return root
 }

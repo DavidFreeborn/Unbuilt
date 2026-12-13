@@ -167,6 +167,8 @@ export function build({mat}){
     }
     stairs(g,51,92.75,3.37,19,8.8,marble)
     stairs(g,42,85.82,3.65,20,6.6,marble,3.37)
+    // Continue the 7.02 m terrace from its 84.5 m edge to the stair head.
+    box(g,0,6.815,85.16,42,.41,1.32,marble)
     for(const k of [-1,1]){
       box(g,k*26.68,1.96,97.2,2.33,3.92,8.83,sand)
       box(g,k*26.68,4.03,97.2,2.54,.35,9.12,white)

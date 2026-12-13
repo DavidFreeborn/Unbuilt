@@ -43,7 +43,7 @@ function decode(folder){
   }
   return {statue,slices,rim}
 }
-for(const folder of ['models','scale'])test('Moscow '+folder+' mesh retains the 1939 proportions and pointing gesture',()=>{
+for(const folder of ['models','scale'])test('Moscow '+folder+' mesh retains the 1939 proportions, gesture and cap',()=>{
   const {statue,slices,rim}=decode(folder)
   let crown=-Infinity,feet=Infinity,tip=[0,0,0]
   for(const p of statue){
@@ -54,6 +54,7 @@ for(const folder of ['models','scale'])test('Moscow '+folder+' mesh retains the 
   assert.ok(Math.abs(crown-416.5)<.02&&Math.abs(feet-316.5)<.05,[feet,crown])
   assert.ok(tip[2]>54&&Math.abs(tip[0])<6&&tip[1]>400&&tip[1]<414,tip)
   assert.ok(statue.some(([x,y,z])=>z< -17&&y>355&&y<368&&Math.abs(x)<9),'left arm down')
+  assert.ok(statue.some(([x,y,z])=>x< -5&&z< -23&&y>345&&y<353),'cap below the lowered hand')
   if(folder==='models'){
     assert.ok(statue.every(([x,y,z])=>y>316.52||Math.hypot(x,z)<rim-.02),'both soles sit on the plinth')
     assert.ok(statue.some(([,y,z])=>z>tip[2]-7&&y<tip[1]-3),'other fingers folded')
@@ -62,5 +63,36 @@ for(const folder of ['models','scale'])test('Moscow '+folder+' mesh retains the 
     // The outer rib line narrows in three stages below the plinth.
     const [a,b,c,d]=slices.map(s=>s.r)
     assert.ok(Math.abs(a-63.5)<1&&Math.abs(b-40.5)<1&&Math.abs(c-27.5)<1&&Math.abs(d-22.5)<1,JSON.stringify(slices))
+  }
+})
+test('The left fingers hold the visor and the visor meets the crown',async()=>{
+  const T=await import('three')
+  const {studio}=await import('../src/models/monumental.js')
+  const {figure}=await import('../src/models/lenin.js')
+  const shop=studio((kind,color)=>new T.MeshStandardMaterial({color,side:T.DoubleSide}),1939)
+  figure(shop)
+  shop.root.updateMatrixWorld(true)
+  const hand=shop.root.getObjectByName('Left hand')
+  const cap=shop.root.getObjectByName('Cap')
+  const visor=cap.getObjectByName('Visor')
+  const shell=cap.children[0]
+  // Cast along each longitudinal rail of the bill. A ray may only hit
+  // within the length of its own segment, never beyond the mesh.
+  const p=visor.geometry.attributes.position
+  const {wrap}=visor.geometry.userData
+  const step=wrap+1
+  const pos=i=>new T.Vector3().fromBufferAttribute(p,i).applyMatrix4(visor.matrixWorld)
+  const ray=new T.Raycaster()
+  for(const [surface,label] of [[hand,'grip'],[shell,'crown']]){
+    let contacts=0
+    for(let u=0;u<wrap;u+=2){
+      for(let i=u;i+step<p.count;i+=step){
+        const a=pos(i),d=pos(i+step).sub(a)
+        ray.far=d.length()
+        ray.set(a,d.normalize())
+        if(ray.intersectObject(surface,false).length){contacts++;break}
+      }
+    }
+    assert.ok(contacts>=3,label+' touches only '+contacts+' rails')
   }
 })

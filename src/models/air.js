@@ -60,8 +60,12 @@ export function build({mat}){
        box(f,0,h/2,11.39-j*.389-(j===10?.185:0),6.2,h,j===10?.759:.389,white)
      }
      const u=group(g,(k+.5)*PI/2)
+     // Replace the shaft window and its head-height sill where a
+     // circulation deck arrives. Leave the other elevations unchanged.
+     const transfer=i===0?k===1:i===2?k===2:k===0||k===3
      for(let j=0;j<Math.floor((H-13)/step);j++){
        const y=10+j*step
+       if(transfer&&y>71&&y<76)continue
        box(u,0,y,6.09,1.44,3.22,.26,dark)
        box(u,0,y,6.23,1.13,2.94,.09,glass)
        box(u,0,y,6.3,1.18,.12,.07,white)
@@ -139,6 +143,18 @@ export function build({mat}){
    box(f,0,.53,L/2,8.3,1.06,L,concrete)
    box(f,0,1.07,L/2,7.78,.08,L-.13,cap)
    box(f,0,5.73,L/2,8.21,.46,L,pale)
+   // Each bridge meets its own doorway on the exact bearing of the
+   // span. Sills are flush with the deck and returns die into the shaft.
+   for(const end of [0,1]){
+     const entrance=group(f,end*PI,end*L)
+     glazing(entrance,0,2.52,6.155,3.22,2.82,2,1,steel,deep,.086,.12)
+     glazing(entrance,0,4.72,6.155,3.22,1.56,2,1,steel,glass,.086,.12)
+     for(const sign of [-1,1]){
+       box(entrance,sign*1.69,3.305,5.91,.19,4.39,.78,concrete)
+       box(entrance,sign*.16,2.35,6.31,.047,.74,.06,copper)
+       for(const h of [2.02,2.68])box(entrance,sign*.16,h,6.23,.047,.056,.161,steel)
+     }
+   }
    for(const s of [-1,1]){
      const side=group(f,PI/2,L/2,s*3.79)
      rail(side,0,1.1,0,L,1.17,dark)

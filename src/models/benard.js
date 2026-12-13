@@ -172,7 +172,9 @@ export function build({mat}){
  // Entrance flight and solid parapets.
  for(let i=0;i<28;i++){
    const h=5.022*(i+1)/28
-   box(root,0,h/2,71.84-i*.407,32.1-i*.14,h,.418,limestone)
+   // Extend the last tread back to the portico slab at z = 60.61.
+   const bed=i===27?.045:0
+   box(root,0,h/2,71.84-i*.407-bed/2,32.1-i*.14,h,.418+bed,limestone)
  }
  for(const s of [-1,1]){
    strut(root,[s*16,.56,71.99],[s*14.08,5.56,60.25],.53,buff,4)

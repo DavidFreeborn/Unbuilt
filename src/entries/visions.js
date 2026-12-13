@@ -70,10 +70,10 @@ export const visions=[
     height:41.2,estimated:true,angle:-.54,elevation:.29,
     description:'Hadid turned four skyscrapers on their sides and pushed them into an artificial cliff. The gap between the upper and lower pairs became the club. Suspended decks, a pool and a curving car ramp would cross the open space.',
     history:'The design won an international competition in 1983. The club remained unbuilt. Hadid’s drawings brought her international attention.',
-    model:'The four beams follow the sequence in Hadid’s plans. The model allows 13 metres for the club and about 41 metres overall. The slopes, room divisions and supports are interpretations. Only the parts of the artificial cliff that carry the building are shown.',
+    model:'The four beams follow the sequence in Hadid’s plans. The model allows 13 metres for the club and about 41 metres overall. The pool stair, lounge entrance, path of the drive, room divisions and supports are interpretations. Only the parts of the artificial cliff that carry the building are shown.',
     sources:[
-      ['Zaha Hadid · Her account of The Peak, chapters 12–14','https://www.pidgeondigital.com/talks/to-a-new-modernism/play/'],
-      ['Museum of Modern Art · The Peak, plans 64–76 (PDF)','https://assets.moma.org/documents/moma_catalogue_1813_300062863.pdf#page=71'],
+      ['Zaha Hadid · Her account of The Peak, chapters 12–16','https://www.pidgeondigital.com/talks/to-a-new-modernism/play/'],
+      ['Museum of Modern Art · The Peak, plans 64–76 (PDF)','https://www.moma.org/documents/moma_catalogue_1813_300062863.pdf#page=71'],
       ['M+ · Hadid’s plans for the competition','https://www.mplus.org.hk/en/collection/objects/plans-the-peak-project-hong-kong-1983-competition-201529/']
     ]
   },
