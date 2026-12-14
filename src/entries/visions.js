@@ -5,11 +5,11 @@ export const visions=[
     height:100,estimated:true,angle:-.5,elevation:.21,
     description:'At Bhojpur, the builders cut architectural drawings into the rock. Some show the profiles of pillars, others entire roofs. Four columns, each about 12 m tall, still stand inside the sanctuary of Shiva.',
     history:'Work stopped before the builders could complete the tower. The sanctuary remains a place of worship.',
-    model:'India’s submission to UNESCO suggests a tower of at least 100 metres in the Bhumija style. This model borrows seven tiers of miniature spires from the nearby Udayeshwara temple. The outer walls and carvings are conjectural. Adam Hardy argues for a different tradition, the Dravida style.',
+    model:'India’s submission to UNESCO suggests a tower of at least 100 metres in the Bhumija style. This model borrows seven tiers of miniature spires from the nearby Udayeshwara temple. The outer walls and carvings are conjectural. Adam Hardy’s later study of the site drawings supports a seven-tier Bhumija design.',
     sources:[
       ['UNESCO · India’s submission to the Tentative List','https://whc.unesco.org/en/tentativelists/6733/'],
       ['Krishna Deva · The Udayeshwara comparison, pp. 98–99 (PDF)','https://ignca.gov.in/Asi_data/57638.pdf#page=109'],
-      ['Adam Hardy · Drawings at Bhojpur (PDF)','https://www.cardiff.ac.uk/__data/assets/pdf_file/0006/1344345/Dravida-Temples-in-the-Samaranganasutradhara-by-Adam-Hardy.pdf#page=5']
+      ['Adam Hardy · Bhoja, Bhojpur and the Bhumija, p. 40 (PDF)','https://orca.cardiff.ac.uk/id/eprint/65757/1/3%20Hardy_Paramara%20book.pdf#page=6']
     ]
   },
   {
@@ -18,7 +18,7 @@ export const visions=[
     height:86.59,estimated:true,angle:.47,elevation:.47,
     description:'The prayer hall in Rabat would have been so deep that a courtyard at its entrance could bring daylight only part of the way in. The builders left room for two more courts, one on either side of the central aisle.',
     history:'Work stopped when the caliph died in 1199. The sandstone minaret still overlooks rows of unfinished columns.',
-    model:'The court positions follow Archnet’s account of the 140 by 180 m plan. The Rabat heritage foundation’s projected elevation gives the minaret a height of about 85 metres above the court. The model adds 1.6 metres for the platform. The arcades, roof tiles, fountains and upper decoration are conjectural.',
+    model:'The court positions follow Archnet’s account of the 140 by 180 m plan. Four stairways approach from the north, four from the west and three from the east. The ground rises to meet the south side. The exact routes and spacing are inferred. The Rabat heritage foundation’s projected elevation gives the minaret a height of about 85 metres above the court. The model adds 1.6 metres for the platform. The arcades, roof tiles, fountains and upper decoration are conjectural.',
     sources:[
       ['Archnet · Plan and surviving fabric','https://www.archnet.org/sites/2557'],
       ['Rabat heritage foundation · Minaret, photographs and plan, p. 85 (PDF)','https://fspcrabat.ma/wp-content/uploads/2023/01/Catalogue-FSPC-RABAT-3.pdf#page=85'],
@@ -31,7 +31,7 @@ export const visions=[
     height:60,estimated:true,angle:-.33,elevation:.23,
     description:'A visitor at the Trocadéro could have walked from pole to pole. A spiral gallery wound around a relief model of Earth, with mountains and valleys on the same scale as the continents.',
     history:'Reclus first proposed a globe some 127 m across for the Paris exhibition of 1900. Even after he reduced the scale, the project went unbuilt.',
-    model:'Bonnier’s later drawings show a globe about 26 m across inside a 60 m pavilion. The model leaves the outer frame open to show the spiral. Its colours and ribs are conjectural, and the globe uses simplified modern coastlines from Natural Earth.',
+    model:'Bonnier’s later drawings show a globe about 26 m across inside a 60 m pavilion. The model leaves the outer frame open to show the spiral. Its upper landing is conjectural. The lifts and separate stairs are omitted. Its colours and ribs are conjectural, and the globe uses simplified modern coastlines from Natural Earth.',
     sources:[
       ['Les Cafés Géographiques · The 1898 elevation and section (PDF)','https://cafe-geo.net/wp-content/uploads/Dessin_du_Geographe_n20.pdf'],
       ['Federico Ferretti · Reclus’s first proposal (PDF)','https://terrainmodels.ethz.ch/wp-content/uploads/2021/09/ferretti_2014.pdf#page=3'],

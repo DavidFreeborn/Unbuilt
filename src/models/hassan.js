@@ -5,15 +5,51 @@ import {fountain} from './rabatFountain.js'
 import {studio} from './visions.js'
 
 export function build({mat}){
-  const {root,turn,mesh,paint,bronze,gilt,ashlar,wood,ceramic,stairs,around,group,box,cylinder,beam,panel,frame,stack,ball,rand}=studio(mat,1195)
+  const {root,turn,mesh,paint,bronze,gilt,ashlar,wood,ceramic,stairs,around,group,box,cylinder,beam,panel,frame,stack,ball,rand,faces}=studio(mat,1195)
   const stone=ashlar(0xb68c66),trim=paint(0xdcb993),wall=ashlar(0xd2b088),pave=ashlar(0xc7b39c)
   const red=paint(0xac7654),rose=ashlar(0xc48e67),earth=paint(0x895836),ivory=paint(0xead3b4)
   const shade=paint(0x4d362c),recess=paint(0x301f1a),gold=gilt(0xdfbd70),cedar=wood(0x673e25),strap=bronze(0x805c31)
   const tiles=[0x316559,0x437664,0x427769,0x396557,0x477865].map(ceramic)
   const tileFinish=()=>tiles[Math.floor(rand()*tiles.length)]
-  box(root,0,.72,-1,141,1.44,194,stone)
-  box(root,0,1.48,-1,141.4,.22,194.4,pave)
-  stairs(root,7.6,96.2,1.59,9,3.6,trim)
+  // The walls remain 140 by 180 m. Carry the paving outside the projecting
+  // jambs so a visitor can walk between any door and the nearest flight.
+  const side=74,north=98.2,level=1.59
+  box(root,0,.702,0,side*2,1.404,north*2,stone)
+  box(root,0,1.497,0,side*2,.186,north*2,pave)
+
+  // Archnet describes a platform level with the high ground to the south.
+  // Show a narrow section of this grade, with an inferred 1:30 rise from
+  // the last stair. Return the sloping stone apron to the model's datum.
+  const grade=ashlar(0xb79d7e)
+  const bank=[
+    [side,-38,0],[side,-87,level],[side,-north,level],
+    [-side,-north,level],[-side,-87,level],[-side,-38,0]
+  ]
+  const points=[]
+  for(const [x,z,y] of bank){
+    const dx=2.4*Math.sign(x),dz=z===-north?-2.4:0
+    points.push([x,y,z],[x+dx,y,z+dz],[x+2*dx,0,z+2*dz])
+  }
+  const strips=[]
+  for(let j=0;j<bank.length-1;j++){
+    const i=j*3
+    strips.push([i,i+1,i+4,i+3])
+    if(j===0)strips.push([i+1,i+5,i+4])
+    else if(j===bank.length-2)strips.push([i+1,i+2,i+4])
+    else strips.push([i+1,i+2,i+5,i+4])
+  }
+  faces(root,points,strips,grade)
+  function flight(g,x,z){
+    const stair=group(g,0,z,x)
+    stairs(stair,8,0,level,9,3.6,trim)
+    // Solid cheeks carry a sloping coping. Stop the coping at the top
+    // riser to keep the transverse path along the wall unobstructed.
+    for(const k of [-1,1]){
+      const cheek=group(stair,-Math.PI/2,0,k*4.25+.25)
+      panel(cheek,0,0,0,[[0,0],[3.74,0],[3.74,.27],[.28,1.84],[0,1.84]],.50,stone,0)
+      panel(cheek,0,0,-.041,[[0,1.84],[.28,1.84],[3.74,.27],[3.74,.41],[.31,1.98],[0,1.98]],.582,ivory,0)
+    }
+  }
 
   // Two concentric sweeps of a pointed horseshoe arch, with a recessed leaf.
   function arch(g,x,y,z,w,h,m,border){
@@ -78,10 +114,17 @@ export function build({mat}){
     }
     for(const x of positions)portal(g,x,z,4.4)
   }
-  outer(root,140,83,[-51,-22,22,51])
+  const entrances=[-51,-22,22,51]
+  outer(root,140,83,entrances)
   outer(group(root,Math.PI),140,97,[])
-  for(const k of [-1,1])outer(group(root,k*Math.PI/2,-7),180,70,[-67,-23,23,67])
-  for(const x of [-51,-22,22,51])stairs(group(root,0,0,x),8,96.2,1.59,9,3.6,trim)
+  for(const x of entrances)flight(root,x,north)
+  // Four flights flank the minaret. The western four cluster towards
+  // the north. Three more rise along the east. The centres are inferred.
+  for(const k of [-1,1]){
+    const g=group(root,k*Math.PI/2,-7)
+    outer(g,180,70,[-67,-23,23,67])
+    for(const z of k===1?[60,38,16,-6]:[60,16,-30])flight(g,-k*(z+7),side)
+  }
 
   // The crown of each glazed cover tile follows the fall of the roof.
   // The alternating pans and caps share edges. UV.y counts overlaps from

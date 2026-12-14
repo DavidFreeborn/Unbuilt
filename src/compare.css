@@ -1,6 +1,6 @@
 #compare:not([hidden]){
   position:relative;min-width:0;--scale-left:55px;--scale-right:26px;
-  display:grid;grid-template-rows:auto minmax(66px,1fr) auto;
+  display:grid;grid-template-rows:auto minmax(138px,1fr) auto;
   grid-template-columns:minmax(0,1fr) auto;
   height:var(--room-height,var(--available))
 }
@@ -187,3 +187,8 @@
 #compare[data-folded=true] .chart-name.short small {font-size:10px}
 #compare[data-folded=true] .chart-name span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #compare[data-folded=true] .chart-name:focus-visible span:first-child{background:var(--paper);overflow:visible}
+#compare[data-folded=true] .chart-name.short{display:flex;flex-direction:column;align-items:center;gap:1px}
+#compare[data-folded=true] .chart-name.short small{font-size:11px}
+@media(max-width:650px){#compare:not([hidden]){grid-template-rows:auto minmax(171px,1fr) auto}}
+@media(max-width:525px){#compare:not([hidden]){grid-template-rows:auto minmax(228px,1fr) auto}}
+@media(max-width:390px){#compare:not([hidden]){grid-template-rows:auto minmax(294px,1fr) auto}}

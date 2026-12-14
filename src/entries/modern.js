@@ -16,11 +16,11 @@ export const modern=[
   architect:'Le Corbusier and Pierre Jeanneret',status:'Unbuilt',height:40.74,estimated:true,angle:-.47,elevation:.18,
   description:'Four columns lift a curved viewing platform above the governor’s private apartments. From that height visitors could have looked south over the new city and north to the mountains. Below, a deep concrete screen shades the ceremonial rooms.',
   history:'The palace was to crown Chandigarh’s Capitol Complex. The Secretariat, High Court and Assembly went up. Plans for the palace gave way to a proposed Museum of Knowledge.',
-  model:'The ground-floor screen and the apartment windows echo one another in Alexander Gorlin’s drawing. The model follows that pattern and assumes a screen about 58 metres wide. The rear elevation, colours and roof fittings are interpretations.',
+  model:'The model follows Alexander Gorlin’s drawing of the façade and assumes a screen about 58 metres wide. Its height of about 41 metres runs from the base of the plinth at the pedestrian approach to the highest point. The lower vehicle approach is omitted. The rear elevation, colours and roof fittings are interpretations.',
   sources:[
    ['Museum of Modern Art · Model and attribution','https://www.moma.org/collection/works/981'],
    ['Alexander C. Gorlin · Model, plans and elevations (PDF)','https://www.usmodernist.org/OPP/OPP-1980-19-20.pdf#page=156'],
-   ['Chandigarh College of Architecture · The Capitol Complex','https://cca.edu.in/About_Chandigarh']
+   ['Alexander C. Gorlin · Entrances on two levels, figures 12–15 (PDF)','https://www.usmodernist.org/OPP/OPP-1980-19-20.pdf#page=160']
   ]
  },
  {

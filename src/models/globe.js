@@ -175,36 +175,66 @@ export function build({mat}){
     }
   })
 
-  // Continuous curved deck and guard rails. Every fourth post is carried
-  // back to the iron skeleton on a bracket.
-  const start=11.61,end=47.82,turns=10,segments=turns*80
-  const P=(j,s,h=0)=>{
-    const y=start+(end-start)*j/segments
-    const r=radius(y)-1
-    return polar(tau*(j/80+.5/16),y+h,r+s)
-  }
+  // The section indicates a spiral, stairs and lifts but does not locate
+  // a terminal connection in this open model. Finish with a level lookout
+  // inside the narrowing ribs, clear of the foot of the lantern.
+  const start=11.61,end=47.82,turns=10,segments=turns*80,climb=segments-4
+  const walk=Array.from({length:segments+1},(_,j)=>{
+    const y=start+(end-start)*Math.min(1,j/climb)
+    const outer=radius(y)-1-.53*T.MathUtils.smoothstep(y,45.4,end)
+    const sphere=Math.sqrt(Math.max(0,169-(y-cy)**2))
+    const inner=Math.max(outer-2.8,sphere+.96,y>46?7.08:0)
+    const at=(r,h=0)=>polar(tau*(j/80+.5/16),y+h,r)
+    return {inner,outer,y,at}
+  })
+  // Separate normal fields for the two fascias, soffit and walking
+  // surface. The edges stay sharp while the deck rolls into the landing.
   const vertices=[],index=[]
   for(let j=0;j<=segments;j++){
-    const y=start+(end-start)*j/segments
-    const w=Math.max(.81,Math.min(2.8,radius(y)-Math.sqrt(Math.max(0,169-(y-cy)**2))-1.96))
-    vertices.push(...P(j,-w),...P(j,0),...P(j,0,-.31),...P(j,-w,-.31))
+    const {inner,outer,y,at}=walk[j]
+    const corners=[at(inner),at(outer),at(outer,-.31),at(inner,-.31)]
+    for(let k=0;k<4;k++){
+      const a=vertices.length/3
+      vertices.push(...corners[k],...corners[(k+1)%4])
+      if(j<segments)index.push(a,a+1,a+9,a,a+9,a+8)
+    }
+    if(j===0||j===segments){
+      const cap=new T.BufferGeometry()
+      cap.setAttribute('position',new T.Float32BufferAttribute(corners.flat(),3))
+      cap.setIndex(j?[0,1,2,0,2,3]:[0,2,1,0,3,2])
+      cap.computeVertexNormals()
+      mesh(root,cap,ivory,0,0,0)
+    }
     if(j<segments){
-      for(let k=0;k<4;k++){
-        const a=j*4+k,b=j*4+(k+1)%4
-        index.push(a,b,b+4,a,b+4,a+4)
+      const next=walk[j+1]
+      beam(root,at(outer,1.04),next.at(next.outer,1.04),.079,bronze)
+      beam(root,at(outer,.54),next.at(next.outer,.54),.043,iron)
+      beam(root,at(inner,1),next.at(next.inner,1),.074,bronze)
+      beam(root,at(outer,-.23),next.at(next.outer,-.23),.111,iron)
+    }
+    if(j%2===0){
+      beam(root,at(outer,-.14),at(outer,1.06),.079,iron)
+      beam(root,at(inner,-.14),at(inner,1.01),.063,iron)
+    }
+    if(j%5===0)beam(root,at(inner+.12,-.28),at(radius(y-1.18)-.45,-1.18),.17,iron)
+    if(j===segments){
+      // Return both handrails across the end. A riveted edge beam and
+      // iron balusters match the diamond work on the pavilion frieze.
+      for(const [h,b,m] of [[-.22,.14,iron],[.13,.06,iron],[.54,.045,iron],[1.02,.083,bronze]])
+        beam(root,at(inner,h),at(outer,h),b,m)
+      const span=(outer-inner)/4
+      for(let i=0;i<=4;i++){
+        const r=inner+i*span
+        if(i&&i<4)beam(root,at(r,-.16),at(r,1.05),.047,iron)
+        for(const h of [.13,.54,.94])ball(root,...at(r,h),.044,bronze,12)
+        ball(root,...at(r,1.095),.065,bronze,16)
+        if(i<4)for(const s of [-1,1]){
+          const edge=r+span*(1+s)/2
+          beam(root,at(r+span*.5,.13),at(edge,.54),.032,bronze)
+          beam(root,at(edge,.54),at(r+span*.5,.98),.032,bronze)
+        }
       }
-      beam(root,P(j,0,1.04),P(j+1,0,1.04),.079,bronze)
-      beam(root,P(j,0,.54),P(j+1,0,.54),.043,iron)
     }
-    if(j%2===0)beam(root,P(j,0,-.14),P(j,0,1.06),.079,iron)
-    if(j%2===0)beam(root,P(j,-w,-.14),P(j,-w,1.01),.063,iron)
-    if(j<segments){
-      const y1=start+(end-start)*(j+1)/segments
-      const w1=Math.max(.81,Math.min(2.8,radius(y1)-Math.sqrt(Math.max(0,169-(y1-cy)**2))-1.96))
-      beam(root,P(j,-w,1),P(j+1,-w1,1),.074,bronze)
-      beam(root,P(j,0,-.23),P(j+1,0,-.23),.111,iron)
-    }
-    if(j%5===0)beam(root,P(j,-w+.12,-.28),P(j,1.04,-1.18),.17,iron)
   }
   const deck=new T.BufferGeometry()
   deck.setAttribute('position',new T.Float32BufferAttribute(vertices,3))

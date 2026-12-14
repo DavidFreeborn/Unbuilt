@@ -6,6 +6,8 @@ The models show exteriors. No surviving view fixes every façade, repair joint, 
 
 ## Crescent Opera House, Baghdad
 
+At the four places where the arches cross the glazing, the model frames the cut edges of the panes with elliptical collars. These joints are an interpretation of the structure.
+
 [Frank Lloyd Wright’s section and plan, followed by the watercolour and his account, Architectural Forum, May 1958, PDF pages 4–6](https://loriemersondotnet.files.wordpress.com/2014/04/wright-baghdad-plans.pdf#page=4) show two overlapping circular volumes. The audience faces a separate circular stage. A great arch crosses the auditorium, then continues outside to the pools.
 
 The earlier model collapsed both volumes into one, placed a small pavilion on the roof and carried the whole arch above the dome. The revised plan offsets the stage behind the auditorium. A glazed foyer sits behind a tall arcade. Open circles rise above a pale, shallow dome, and the two external wings descend from below its crest. A small gilded figure with a lamp stands against the central opening.
@@ -13,6 +15,8 @@ The earlier model collapsed both volumes into one, placed a small pavilion on th
 Using the plan’s 200-foot scale bar gives an outer promenade diameter of roughly 84 metres. Transferring that span to the section gives approximately 100 metres from pool to spire. The model uses 101 metres. Drawing reduction, the attachment of the outer wings and the exact height of the roof garden remain uncertain. The approach steps terminate at the viewer’s ground plane. The pools, distant parking spiral, gardens and detached mast are omitted. The reliefs are abstract rosettes. Wright intended narrative scenes from the Arabian Nights.
 
 ## Governor’s Palace, Chandigarh
+
+[Gorlin, figures 12–15](https://www.usmodernist.org/OPP/OPP-1980-19-20.pdf#page=160) distinguishes the pedestrian approach from the lower vehicle entrance. The model measures 40.74 m from the base of the plinth on the pedestrian level to the highest point. It omits the lower approach.
 
 [Alexander C. Gorlin’s study in Oppositions, PDF pages 156–172](https://www.usmodernist.org/OPP/OPP-1980-19-20.pdf#page=156) includes the disassembled model, side screens, sectional studies and a diagram of the front elevation. [MoMA’s model record](https://www.moma.org/collection/works/981) credits Le Corbusier and Pierre Jeanneret.
 
@@ -29,6 +33,8 @@ The old radial distribution made the projecting rooms look like unrelated spokes
 The first occupied tiers clear Tokyo’s then 31-metre height limit. The group of three shafts, the 156-metre maximum, the clearances, the spacing and all cabin details are illustrative. This combines two versions and should not be read as an exact view of either. There was no fixed outer perimeter to the system.
 
 ## Hotel Attraction, New York
+
+The curved balconies return to the wall between window openings. The doors in the outer bases and the precise limits of the balconies are inferred from the geometry of this reconstruction.
 
 The [Càtedra Gaudí catalogue](https://mdc.csuc.cat/digital/collection/gaudi/id/240/) identifies Joan Matamala as the draughtsman. [The Musée d’Orsay exhibition guide, PDF page 5](https://www.musee-orsay.fr/sites/default/files/exposition/booklet/2022-04/Brochure_GAUDI_eng.pdf#page=5) dates the known drawings to the 1950s. The 1908 commission and Gaudí’s authorship are disputed.
 

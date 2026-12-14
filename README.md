@@ -1,6 +1,6 @@
 # Unbuilt · Sixth edition
 
-[Open Unbuilt](https://davidfreeborn.github.io/Unbuilt/) · [138 matched pairs](https://davidfreeborn.github.io/Unbuilt/verification/changes.html) · [Illustrated audit](https://davidfreeborn.github.io/Unbuilt/verification/) · [Evidence and tests](verification/README.md)
+[Open Unbuilt](https://davidfreeborn.github.io/Unbuilt/) · [144 matched pairs](https://davidfreeborn.github.io/Unbuilt/verification/changes.html) · [Illustrated audit](https://davidfreeborn.github.io/Unbuilt/verification/) · [Evidence and tests](verification/README.md)
 
 Explore 22 unrealised designs, from the unfinished temple at Bhojpur to a proposed tower in Tokyo Bay. Six designs reached construction in some form. Each model shows one interpretation of the intended exterior.
 
@@ -58,6 +58,7 @@ npm run visitors
 node tools/interaction.mjs
 node tools/wheel.mjs
 node tools/zoom.mjs
+node tools/captions.mjs
 node tools/transitions.mjs
 npm run details
 node tools/day-cycle.mjs

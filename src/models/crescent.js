@@ -17,6 +17,54 @@ export function build({mat}){
  const bead=(g,x,y,z,r,m)=>mesh(g,new T.SphereGeometry(r,r>.4?14:8,r>.4?10:6),m,x,y,z)
  const hall=group(root,0,13)
  const stage=group(root,0,-32)
+ const centre=x=>43-39*(x/86)**2
+ const depth=x=>-.003*(x-40)**2
+ const hallZ=hall.position.z,archZ=-2
+ // The two lower chords strike neighbouring facets of the curved foyer.
+ // Intersect their actual centre lines with each bay. The oblique cut of
+ // a round member is an ellipse. Form its sleeve along that same tangent.
+ function archSocket(f,a,z,width,hi,k){
+   const sign=Math.sign(sin(a)),offset=x=>archZ-hallZ+depth(x)+k*.918
+   let x=32
+   for(let i=0;i<8;i++)x=(z-offset(x)*cos(a))/Math.abs(sin(a))
+   const u=sign*x*cos(a)-offset(x)*sin(a),v=centre(x)-5.24
+   const dz=-.006*(x-40),normal=sign*sin(a)+dz*cos(a)
+   const du=(sign*cos(a)-dz*sin(a))/normal,dv=-78*x/86**2/normal
+   const h=(hi-16.13-.106)/5,lo=hi-h,side=Math.sign(u)
+   glazing(f,0,(lo+16.13)/2,z,width,lo-16.13,4,4,bronze,glass,.106,.21)
+   // A wider opaque panel on the thrust side replaces the cut transom.
+   const joint=side*(Math.abs(u)-.96),near=-side*width/2
+   glazing(f,(near+joint)/2,(hi+lo)/2,z,Math.abs(joint-near),h,3,1,bronze,glass,.106,.21)
+   const left=Math.min(joint,side*width/2),right=Math.max(joint,side*width/2)
+   const point=(t,r,d)=>{
+     const c=cos(t),s=sin(t),scale=Math.sqrt(1+du*du)
+     return [u+d*du+r*c*scale,v+d*dv+r*(du*dv*c+Math.sqrt(1+du*du+dv*dv)*s)/scale,d]
+   }
+   const plate=new T.Shape()
+   plate.moveTo(left,lo)
+   plate.lineTo(right,lo);plate.lineTo(right,hi);plate.lineTo(left,hi);plate.closePath()
+   const hole=new T.Path()
+   for(let i=0;i<48;i++){
+     const [x,y]=point(i*tau/48,.406,0)
+     if(i===0)hole.moveTo(x,y)
+     else hole.lineTo(x,y)
+   }
+   hole.closePath();plate.holes.push(hole)
+   mesh(f,new T.ExtrudeGeometry(plate,{depth:.094,bevelEnabled:false}),teal,0,0,z-.047)
+   for(const end of [left+.048,right-.048])box(f,end,(lo+hi)/2,z+.032,.096,h,.16,bronze)
+   for(const y of [lo+.043,hi-.044])box(f,(left+right)/2,y,z+.026,right-left-.17,.086,.14,bronze)
+   const socket=group(f,0,z),band=shell(socket)
+   const profile=[[.276,-.09],[.475,-.09],[.475,.084],[.44,.124],[.393,.124],[.37,.22],[.275,.22]]
+   for(let i=0;i<48;i++)for(let j=0;j<profile.length-1;j++){
+     const P=(t,n)=>point(t*tau/48,...profile[n])
+     band.face(j===2||j===5?brass:bronze,P(i,j),P(i+1,j),P(i+1,j+1),P(i,j+1))
+   }
+   band.close()
+   for(const t of [.125,.375,.625,.875]){
+     const [x,y]=point(t*tau,.59,0)
+     bead(socket,x,y,.052,.054,brass)
+   }
+ }
  // The stone podium carries the glass foyer behind a continuous arcade.
  for(const [g,r,hi,n] of [[hall,42,34.4,36],[stage,27,31.4,24]]){
    disc(g,r+1,0,g===hall?1.32:1.27,sandstone)
@@ -31,7 +79,10 @@ export function build({mat}){
      if((g===hall&&cos(a)<-.78)||(g===stage&&cos(a)>.50))continue
      const f=group(g,a)
      const gWidth=2*(r-6.52)*Math.tan(bay/2)
-     glazing(f,0,(hi+16.13)/2,r-6.52,gWidth-.061,hi-16.13,4,5,bronze,glass,.106,.21)
+     const bayNumber=Math.min(j,n-j)
+     if(g===hall&&(bayNumber===11||bayNumber===12)){
+       archSocket(f,a,r-6.52,gWidth-.061,hi,bayNumber===11?1:-1)
+     }else glazing(f,0,(hi+16.13)/2,r-6.52,gWidth-.061,hi-16.13,4,5,bronze,glass,.106,.21)
      box(f,-gWidth/2,(hi+16.13)/2,r-6.5,.145,hi-16.13,.25,brass)
      for(const x of [-2.1,0,2.1]){
        if(g===hall&&Math.abs(sin(a))<.26&&cos(a)>0){
@@ -147,9 +198,7 @@ export function build({mat}){
  lampBearer(w,hall)
  // Two open wings. Brass relief panels descend along the curved lower
  // flanges, emerging below the top of the arcade on either side of it.
- const span=group(root,0,-2)
- const centre=x=>43-39*(x/86)**2
- const depth=x=>-.003*(x-40)**2
+ const span=group(root,0,archZ)
  for(const s of [-1,1]){
    const wing=group(span)
    wing.scale.x=s

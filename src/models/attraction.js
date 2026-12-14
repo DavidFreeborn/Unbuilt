@@ -34,7 +34,17 @@ export function build({mat}){
    for(const s of [-1,1])strut(g,[s*11.61,.54,96],[s*9.9,3.81,88.5],.36,sand,7)
  }
  const curve=(r,h,y)=>r*Math.acosh(1+(1-y/h)*(Math.cosh(3.3)-1))/3.3
- function tower(angle,dist,R,h,drift,type){
+ // Keep the plan of all twelve intersecting towers available when setting
+ // the reveals. A bay shared with a neighbouring shaft must be masonry.
+ const towers=[[0,0,39,280,0,'core']]
+ const high=[179,198,171,194]
+ for(let j=0;j<4;j++){
+   towers.push([j*PI/2,42.2,j===2?15.9:22.8,high[j],7.45,'inner'])
+   towers.push([(j+.5)*PI/2,44.8,14.6,136,5.15,'outer'])
+   if(j!==2)towers.push([j*PI/2,66.7,j===0?15.4:10.1,j===0?117:94,4.15,'balcony'])
+ }
+ function tower(spec){
+   const [angle,dist,R,h,drift,type]=spec
    const g=group(crown,angle)
    const body=group(g,0,dist)
    const {face,close}=shell(body)
@@ -51,6 +61,26 @@ export function build({mat}){
      const exposed=cos((j+.5)*tau/n)>-.52||centre
      const wall=(a,b,m=ivory)=>face(m,p(j,a),p(j+1,a),p(j+1,b),p(j,b))
      function aperture(a,b,shape,kind){
+       // Check the entire width at both bed joints, accounting for the
+       // lean of each shell and the depth of the splayed stone reveals.
+       const half=kind==='diamond'?.428:.235
+       for(const other of towers){
+         if(spec===other||other[3]<=a)continue
+         const [axis,D,rad,H,offset]=other
+         const local=axis-angle
+         for(const y of [a,(a+b)/2,Math.min(b,H)]){
+           if(y>H)continue
+           const d=D-offset*y/H
+           const x=d*sin(local),z=d*cos(local)-dist
+           const [x0,,z0]=p(j+.5-half,y),[x1,,z1]=p(j+.5+half,y)
+           const dx=x1-x0,dz=z1-z0
+           const f=Math.max(0,Math.min(1,((x-x0)*dx+(z-z0)*dz)/(dx*dx+dz*dz)))
+           if(Math.hypot(x0+f*dx-x,z0+f*dz-z)<curve(rad,H,y)+.7){
+             wall(a,b)
+             return
+           }
+         }
+       }
        // Adjacent courses share the same straight bed joint, even where
        // a diamond has a midpoint vertex and the blank course has none.
        const f=(x,y,d=0)=>{
@@ -100,8 +130,9 @@ export function build({mat}){
      const diamond=[[.5,.055],[.728,.272],[.918,.5],[.728,.728],[.5,.945],[.272,.728],[.082,.5],[.272,.272]]
      const square=[[.275,.275],[.725,.275],[.725,.725],[.275,.725]]
      if(!small)wall(0,sill,sand)
-     else if(j%2===0){
-       const f=group(body,(j+.5)*tau/n)
+     else if(j<6){
+       // Symmetric pairs leave the axial doorway and stair unobstructed.
+       const f=group(body,(j%2?1:-1)*[.78,1.54,2.19][j>>1])
        cylinder(f,0,sill/2,R*.74,1.27,sill,ivory,12,.91)
        cylinder(f,0,.71,R*.74,1.53,1.42,plinth,12)
        cylinder(f,0,sill-1.34,R*.74,1.05,2.68,sand,12,2.03)
@@ -141,30 +172,58 @@ export function build({mat}){
      }
    }
    if(small){
-     cylinder(body,0,sill/2,0,R*.48,sill,plinth,24)
+     cylinder(body,0,sill/2,0,R*.48,sill,plinth,48)
+     // The first floor closes the soffit over the arcade. Higher balconies
+     // occupy the eight outer facets. Their ends and both guard returns
+     // die into the jambs of this tower, clear of the next tower's glass.
+     const limit=4*tau/n,segments=64
      for(let j=0;j<=7;j++){
        const y=sill+(spring-sill)*j/7,z=-drift*y/h,r=curve(R,h,y)
-       cylinder(body,0,y,z,r+1.5,.84,sand,40,r+2.23)
-       cylinder(body,0,y+.51,z,r+2.19,.28,edge,40)
-       mesh(body,new T.TorusGeometry(r+1.93,.13,6,44),bronze,0,y+1.61,z).rotation.x=PI/2
-       for(let j=0;j<24;j++)cylinder(body,(r+1.93)*sin(tau*j/24),y+1,z+(r+1.93)*cos(tau*j/24),.075,1.23,bronze,7)
+       const floor=group(body,0,z)
+       floor.position.y=y
+       if(j===0)cylinder(floor,0,-.05,0,r+.18,.69,sand,n)
+       const profile=[[r-.73,-.42],[r+1.5,-.42],[r+2.18,.32],[r+2.23,.42],[r+2.23,.49],[r+2.14,.57],[r+2.14,.65],[r-.73,.65]]
+       const slab=shell(floor)
+       const P=(i,k)=>radial(limit*(2*i/segments-1),profile[k][1],profile[k][0])
+       for(let i=0;i<segments;i++)for(let k=0;k<profile.length;k++){
+         const l=(k+1)%profile.length
+         slab.face(k<2?sand:k===3?copper:edge,P(i,k),P(i+1,k),P(i+1,l),P(i,l))
+       }
+       for(let k=1;k<profile.length-1;k++){
+         slab.face(sand,P(0,0),P(0,k),P(0,k+1))
+         slab.face(sand,P(segments,0),P(segments,k+1),P(segments,k))
+       }
+       slab.close()
+       const railR=r+1.92,posts=2*Math.ceil(limit*railR/1.66)
+       for(const [lift,tube] of [[1.09,.043],[1.68,.084]]){
+         const line=arc(segments,t=>radial(limit*(2*t-1),lift,railR))
+         strand(floor,line,tube,bronze,10)
+         for(const s of [-1,1])strut(floor,radial(limit*s,lift,r-.36),radial(limit*s,lift,railR),tube,bronze,10)
+       }
+       for(let i=0;i<=posts;i++){
+         const [x,,z]=radial(limit*(2*i/posts-1),0,railR)
+         cylinder(floor,x,1.16,z,.051,1.09,bronze,9)
+         cylinder(floor,x,.716,z,.107,.144,copper,12)
+       }
      }
-   }else if(!centre){
-     const door=group(body,0,R-.62)
-     const frame=arc(28,t=>[4.27*(t*2-1),17*(1-Math.abs(t*2-1)**2.8)])
+   }
+   // The three inner entrances formerly inside the satellites now open
+   // through their outer plinths. All eight approaches start at +3.50 m.
+   if(small||type==='outer'||(type==='inner'&&R<20)){
+     const door=group(body,0,(small?R*.48:R)-.62)
+     const scale=small?.72:1
+     const frame=arc(40,t=>[4.27*scale*(t*2-1),17*scale*(1-Math.abs(t*2-1)**2.8)])
      panel(door,0,0,-2.71,frame,3.54,bronze,.035)
-     strand(door,frame.map(([x,y])=>[x,y+.34,1.17]),.54,ivory,8)
-     glazing(door,0,5.92,1.04,5.4,11.84,4,4,copper,panes[0],.17,.32)
-     for(let i=0;i<3;i++)box(door,0,.16*(i+1),1.9-i*.4,6.6-i*.31,.32*(i+1),.5,edge)
+     strand(door,frame.map(([x,y])=>[x,y+.34,.9]),.24,ivory,10)
+     glazing(door,0,.8+5.92*scale,1.04,5.4*scale,11.84*scale,4,4,copper,panes[0],.17,.32)
+     for(let i=0;i<4;i++){
+       const h=.16*(i+1)
+       box(door,0,h/2,3.76-i*.39,(7.21-i*.15)*scale,h,.392,edge)
+     }
+     box(door,0,.4,1.627,6.6*scale,.8,1.538,edge)
    }
  }
- tower(0,0,39,280,0,'core')
- const high=[179,198,171,194]
- for(let j=0;j<4;j++){
-   tower(j*PI/2,42.2,j===2?15.9:22.8,high[j],7.45,'inner')
-   tower((j+.5)*PI/2,44.8,14.6,136,5.15,'outer')
-   if(j!==2)tower(j*PI/2,66.7,j===0?15.4:10.1,j===0?117:94,4.15,'balcony')
- }
+ for(const spec of towers)tower(spec)
  // Fig. 15: the star encloses an occupied lookout. Its glazed equator
  // is divided into curved, leaded lights above a fluted metal drum.
  const lantern=group(crown,.18)

@@ -63,7 +63,11 @@ const approaches={
   attraction:[[96.33,85,0,3.5,[.19],all]],
   bhoj:[[38.25,25.05,0,5.57,[.75]]],
   crescent:[[103.66,68,0,16.12,[.23]]],
-  hassan:[[99.75,95,0,1.59,[.37,-21.64,22.36,51.27,-50.73]]],
+  hassan:[
+    [101.75,84.31,0,1.59,[-51,-22,22,51].flatMap(x=>[x-.83,x+.37,x+1.21])],
+    [77.55,71.32,0,1.59,[60,38,16,-6].flatMap(z=>[-z-.83,-z+.33,-z+1.21]),[1]],
+    [77.55,71.32,0,1.59,[60,16,-30].flatMap(z=>[z-.83,z+.33,z+1.21]),[3]]
+  ],
   fuji:[[80.46,70,0,2.73,[.41]],[.96,-12,2.73,8.66,[.31]]],
   liverpool:[[103.45,94,0,3.6,[.34]],[69.45,60,0,3.6,[.31],[1,3]]],
   volkshalle:[[213.95,187,0,9,[.43]],[175.45,150,0,9,[5.37],[1,2,3]]]
@@ -96,6 +100,68 @@ for(const [id,flights] of Object.entries(approaches)){
     }
   })
 }
+
+test('Rabat has four north, four west and three east flights and a landing at every portal',async t=>{
+  const {floor,list}=await inspect('hassan',t)
+  // Count the independent runs in a horizontal section outboard of the
+  // terrace. Check the doors separately: their axes need not match stairs.
+  const down=new T.Raycaster(new T.Vector3(),new T.Vector3(0,-1,0))
+  for(const [k,want] of [[0,4],[1,4],[-1,3]]){
+    let prev=false,n=0
+    for(let u=-36-(k===0?27:0);u<=69;u+=.16){
+      down.ray.origin.set(k?k*76:u,2,k?u:100)
+      const covered=down.intersectObjects(list).length>0
+      if(covered&&!prev)n++
+      prev=covered
+    }
+    assert.equal(n,want)
+  }
+  for(const k of [-1,1]){
+    // South to north, entire longitudinal path, then across it to every
+    // side door. The former 1.6 m drop was invisible at the north stairs.
+    for(let z=-98;z<97;z+=.07)for(const x of [71.65,72.5,73.67])
+      assert.ok(Math.abs(floor(k*x,z,3.6)-1.59)<.005,'broken path at '+[k*x,z])
+    for(const z of [-74,-30,16,60])for(const dz of [-1.2,.31,1.2]){
+      for(let x=71.24;x<=73.97;x+=.04)
+        assert.ok(Math.abs(floor(k*x,z+dz,3.6)-1.59)<.005,'unsupported threshold at '+[k*x,z+dz])
+      const door=new T.Raycaster(new T.Vector3(k*73,2.7,z+dz),new T.Vector3(-k,0,0))
+      const hit=door.intersectObjects(list)[0]
+      assert.ok(hit&&Math.abs(hit.distance-1.96)<.04,'missing or obstructed door')
+    }
+    for(let z=-38.5;z>=-99;z-=.12){
+      const grade=1.59*Math.min(1,(-38-z)/49)
+      assert.ok(Math.abs(floor(k*75.2,z,2)-grade)<.01,'grade at '+[k,z])
+    }
+  }
+})
+
+test('Paris spiral has a continuous ten-turn walk and a level, guarded terminal',async t=>{
+  const {floor,list}=await inspect('globe',t)
+  const a=Math.PI/16
+  // Stop one sample before the cross rail, which is probed separately.
+  for(let i=0;i<4000;i++){
+    const angle=a+i*Math.PI/200
+    const y=11.61+36.21*Math.min(1,i/3980)
+    const radius=y<=26?19.14-.0128*(y-26)**2:19.14*(1-((y-26)/31.65)**1.82)**.87
+    const centre=.5*(radius-1+Math.max(radius-3.8,Math.sqrt(Math.max(0,169-(y-30.75)**2))+.96))
+    const r=Math.min(centre,8.1+(47.82-y)*.72)
+    const top=floor(r*Math.sin(angle),r*Math.cos(angle),y+1.85)
+    assert.ok(Math.abs(top-y)<.035,'interruption at '+[i,y,top])
+  }
+  for(const r of [7.24,7.78,8.08,8.57]){
+    for(let i=1;i<30;i++){
+      const angle=a-i*.01
+      assert.ok(Math.abs(floor(r*Math.sin(angle),r*Math.cos(angle),48.2)-47.82)<.008)
+    }
+    const direction=new T.Vector3(Math.cos(a),0,-Math.sin(a))
+    for(const h of [-.08,.13,.54,1.02]){
+      const origin=new T.Vector3(r*Math.sin(a),47.82+h,r*Math.cos(a))
+      const forward=h>0?1:-1
+      const ray=new T.Raycaster(origin.addScaledVector(direction,-.3*forward),direction.clone().multiplyScalar(forward),0,.4)
+      assert.ok(ray.intersectObjects(list).length,'open terminal at '+[r,h])
+    }
+  }
+})
 
 test('Caracas bridge continues through the right-angle landing to the door',async t=>{
   const {floor}=await inspect('caracas',t)

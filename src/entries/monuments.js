@@ -55,14 +55,15 @@ export const monuments=[
  },
  {
   id:'volkshalle',title:'Volkshalle',place:'Berlin',coords:[13.373,52.524],year:'1939',
-  architect:'Albert Speer',status:'Unbuilt',height:320,estimated:false,angle:-.41,elevation:.18,
+  architect:'Albert Speer',status:'Unbuilt',height:320,estimated:true,angle:-.41,elevation:.18,
   description:'The Great Hall would have stood at the head of a ceremonial avenue running through Berlin. Hitler and Speer intended it for Nazi mass rallies of up to 180,000 people. The dome alone would have spanned about 250 metres.',
   history:'The hall was never built. To clear sites and obtain materials for the wider redevelopment of Berlin, Speer promoted evictions, deportations and forced labour.',
-  model:'The height includes the lantern and eagle. The square base is about 315 metres across. The ribbed dome and paired columns follow the design. Copper patina, granite colour and the spacing of details are conjectural.',
+  model:'Published heights vary. This reconstruction uses 320 metres including the lantern and eagle. Seventeen pairs of columns, about 30 metres tall and 3 metres across, stand at the entrance. Their spacing, the dome profile and the finishes are inferred. The flanking statues and the wings around the square are omitted.',
   sources:[
    ['German History in Documents and Images · Speer’s model of Berlin','https://germanhistorydocs.org/en/nazi-germany-1933-1945/model-of-the-world-capital-germania-following-plans-by-albert-speer-1939'],
    ['Berliner Unterwelten · The plans and their human cost (PDF)','https://www.berliner-unterwelten.de/fileadmin/user_upload/berlinerunterwelten/F%C3%BChrungen_Ausstellungen/BUeV_Flyer_Germania_2026-01_WEB.pdf#page=2'],
    ['Marie Sommer · University of Vienna thesis, in German','https://utheses.univie.ac.at/thesis/8911#page=70'],
+   ['SWR · Entrance columns, page 2 (German PDF)','https://www.swr.de/swrkultur/leben-und-gesellschaft/swr2-zeitwort-2023-06-23-100.pdf#page=2'],
    ['Bundesarchiv · Model of the Great Hall','https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_146-1986-029-02,_%22Germania%22,_Modell_%22Gro%C3%9Fe_Halle%22.jpg']
   ]
  }

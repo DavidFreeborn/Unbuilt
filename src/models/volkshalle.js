@@ -1,6 +1,6 @@
 import {palmCapital,copperShell,lanternEagle} from './hallMetalwork.js'
 // Berlin, c. 1939. Approximation of the massing in the Bundesarchiv model
-// photograph. The ten pairs of portico columns and roof seams are interpretive.
+// photograph. The entablature, reliefs and material joints are inferred.
 import {studio,tau} from './monumental.js'
 export function build({mat}){
  const w=studio(mat)
@@ -40,7 +40,7 @@ export function build({mat}){
      box(g,s*134,75.43,144,48,1.23,32,light)
      box(g,s*134,76.44,144,46.4,.82,30.6,trim)
    }
-   for(let i=-10;i<=10;i++){
+   if(j)for(let i=-10;i<=10;i++){
      const x=10.5*i
      box(g,x,37.5,150,5.3,57,8.6,stone)
      box(g,x,36,153.9,3.85,52,1.8,light)
@@ -61,93 +61,134 @@ export function build({mat}){
    }
    if(j)stair(g,0,157.5,0,9,85,18,44,stone)
  }
- // Projecting pronaos with paired granite shafts and flared capitals.
- slab(0,7,190,38,stone,175)
- slab(7,9,192,38,light,175)
- stair(root,0,194,0,9,190,20,48,stone)
- for(let i=0;i<10;i++)for(const s of [-1,1]){
-   const x=(i-4.5)*19+s*4,z=185
-   box(root,x,10.2,z,7.7,2.4,8,trim)
-   box(root,x,11.69,z,7.56,.63,7.56,light)
-   lathe(root,x,0,z,[[3.24,11.99],[3.78,12.01],[3.83,12.21],[3.42,12.39],[3.66,12.56],[3.36,12.74],[3.38,12.94],[3.69,13.1],[3.68,13.29],[3.35,13.56]],granite,72)
-   // Twenty-four flutes die into a short collar at either end. Entasis
-   // changes the shaft radius independently of the concave channels.
-   grid(root,granite,192,8,(u,t)=>{
-     const a=tau*u,v=.5-.5*cos(t*PI)
-     const r=3.36-.44*v+.057*sin(v*PI)-.127*Math.min(1,v*12,(1-v)*12)*Math.pow(Math.abs(sin(12*a)),.7)
-     return [x+r*sin(a),13.5+40.9*v,z+r*cos(a)]
-   })
-   palmCapital(w,x,z,{light,bronze,metal,gold,dark})
+ // The photograph of the 1939 model shows the paired shafts between
+ // massive antae. SWR gives 34 columns, 30 m high and 3 m across.
+ // From the top step to the underside of the lintel is one full order.
+ // The centre spacing and moulding profiles are reconstructed.
+ const pitch=9.9,halfPair=2.03,z=185
+ const graniteBase=[[1.56,10.18],[1.73,10.22],[1.78,10.31],[1.76,10.39],
+    [1.57,10.47],[1.54,10.52],[1.64,10.58],[1.65,10.63],[1.54,10.67],
+    [1.56,10.72],[1.68,10.78],[1.64,10.86],[1.51,10.94]]
+ // Continue the four courses in the podium without overlapping treads.
+ for(const [lo,hi,start,w,m] of [[0,2,158.5,212,trim],[2,7,157.5,211,stone],
+     [7,8,158.5,212,light],[8,9,157.5,211,trim]]){
+   slab(lo,hi,w,194-start,m,(start+194)/2)
  }
- slab(60,61.7,191,38,light,172)
- slab(61.7,65,190,38,trim,172)
- slab(65,69.4,191,38,stone,172)
- slab(69.4,70.4,193,38,trim,172)
- slab(70.4,71.6,194,40,light,172)
- slab(71.6,72.03,191,38,trim,172)
- for(let i=-19;i<=19;i++){
-   for(let k=-1;k<=1;k++)box(root,i*4.8+k*.55,67.21,191.36,.34,4.41,.8,light)
-   box(root,i*4.8,64.06,191,.98,1.86,1.83,light)
-   box(root,i*4.8,63.19,190.76,.78,.56,1.21,stone)
-   for(let k=0;k<5;k++)box(root,i*4.8-1.92+k*.96,69.68,191.34,.52,.65,1.46,light)
+ stair(root,0,194,0,9,168,20,48,stone)
+ // Each opening in the colonnade faces an entrance at the back of
+ // the porch. The wall above is continuous up to the main cornice.
+ slab(39,66,222,7.6,stone,150.7)
+ for(let i=-8;i<=8;i++){
+   const axis=i*pitch
+   box(root,axis,24,150.5,5.16,30,7.26,stone)
+   box(root,axis,24,154.29,4.5,30,.41,light)
+   if(i<8){
+     const x=axis+pitch/2
+     box(root,x,24,147.1,5.12,30,.77,glass)
+     gate(root,x,9,147.69,4.31,10.6,metal,trim,bronze,6)
+     box(root,x,20,148.2,4.88,.81,1.51,light)
+     for(let k=0;k<4;k++)box(root,x,22.1+k*4.66,147.78,4.89,.44,.74,bronze)
+     for(let k=-1;k<=1;k++)box(root,x+k*1.19,29.7,147.69,.14,18.6,.42,metal)
+   }
+   for(const side of [-1,1]){
+     const x=axis+side*halfPair
+     box(root,x,9.49,z,3.76,.98,3.76,trim)
+     box(root,x,10.09,z,3.67,.22,3.67,light)
+     lathe(root,x,0,z,graniteBase,granite,48)
+     // The flutes die away above the foot and below the necking.
+     grid(root,granite,144,7,(u,t)=>{
+       const a=tau*u,v=.5-.5*cos(t*PI)
+       const r=1.51-.132*v+.038*sin(v*PI)-.048*Math.min(1,v*12,(1-v)*12)*Math.abs(sin(12*a))**.7
+       return [x+r*sin(a),10.92+25.51*v,z+r*cos(a)]
+     })
+     palmCapital(w,x,z,{light,bronze,metal,gold})
+   }
  }
- for(let i=-63;i<=63;i++)box(root,i*1.5,72.68,189.6,.21,1.39,.21,metal)
- box(root,0,73.34,189.6,189,.23,.3,metal)
- // Patterned soffit visible from the foot of the stairs.
- for(let i=-17;i<=17;i++)for(let k=0;k<5;k++)
-   box(root,i*5.43,59.89,156.1+5.50*k,4.76,.37,4.76,trim)
- // Recessed ring of windows above the granite podium.
- disk(74,78,154,trim,200)
- disk(78,80,153,light,200)
- disk(80,129,142,glass,192)
- disk(125.91,128.19,147.4,stone,192)
- disk(125.59,125.91,147.83,light,192)
- for(let i=1;i<=7;i++)disk(80+i*6,80.65+i*6,143,bronze,192)
+ for(const s of [-1,1]){
+   box(root,s*95,24,168.5,22,30,43.1,stone)
+   box(root,s*108.5,24,150.5,5.05,30,7.26,stone)
+   box(root,s*82.9,24,150.5,2.27,30,7.26,stone)
+   box(root,s*95,10.23,169.6,22.5,2.46,42.32,trim)
+   box(root,s*95,11.61,169.6,22.74,.32,42.58,light)
+   box(root,s*95,38.22,169.6,22.86,1.57,42.68,light)
+   box(root,s*95,37.31,169.6,22.47,.27,42.36,trim)
+ }
+ for(const [a,b,width,front,m] of [
+   [39,40.5,213,190.86,light],[40.5,41.12,214,191.1,trim],
+   [41.12,44.1,212,190.31,stone],[44.1,44.52,214,191.36,light],
+   [44.52,48.19,212,190.52,stone],[48.19,48.75,214,191.61,trim],
+   [48.75,49.57,215,192,light],[49.57,50.26,214,191.23,stone],
+   [50.26,50.58,214,191.42,trim],[50.58,58.26,210,188.16,stone],
+   [58.26,58.99,211,188.65,light],[58.99,59.56,212,188.96,trim]]){
+   slab(a,b,width,front-153.8,m,(153.8+front)/2)
+ }
+ // A console centred on each pair carries the projecting cornice.
+ for(let i=-8;i<=8;i++){
+   const x=i*pitch
+   box(root,x,45.93,190.93,1.96,3.67,.99,light)
+   for(const offset of [-.57,0,.57])box(root,x+offset,45.88,191.43,.32,3.06,.27,trim)
+   box(root,x,48.01,191.4,2.49,.47,1.24,light)
+   box(root,x,44,190.79,1.57,.82,.99,trim)
+   box(root,x,43.38,190.66,1.21,.46,.71,light)
+ }
+ for(let i=-102;i<=102;i++)box(root,i*1.03,48.46,191.53,.56,.44,.58,light)
+ for(let i=-8;i<=8;i++)for(let k=0;k<5;k++){
+   box(root,i*pitch,38.94,157.5+5.3*k,9.21,.23,4.71,trim)
+ }
+ // The 1939 photograph shows a low colonnaded drum above the cube.
+ // Speer describes the piers as 66 ft high and the lantern as 132 ft.
+ disk(74,78,153,trim,192)
+ disk(78,80,152,light,192)
+ disk(80,100,142,glass,192)
+ for(let i=1;i<=3;i++)disk(80+i*5,80.38+i*5,142.44,bronze,192)
  ring(root,96,144,g=>{
-   box(g,0,104.5,0,4.28,49,7.18,stone)
-   box(g,0,104.5,3.19,2.86,49,1.87,light)
-   // A rebated central panel and flanking fillets give the drum piers
-   // a continuous edge. Each reveal returns to its window frame.
-   box(g,0,103.62,4.14,1.91,39.42,.109,stone)
+   box(g,0,90,0,3.58,20,6.8,stone)
+   box(g,0,90,3.16,2.68,20,1.45,light)
+   box(g,0,89.67,3.88,1.88,16,.122,stone)
    for(const sign of [-1,1]){
-     box(g,sign*1.24,103.62,4.22,.24,39.46,.32,light)
-     box(g,sign*1.013,103.62,4.20,.076,39.43,.171,trim)
-     box(g,sign*1.78,103.62,3.65,.27,39.43,.47,light)
-     box(g,sign*2.12,103.62,.93,.17,39.43,4.22,trim)
-     box(g,sign*2.23,103.62,-1.23,.24,39.53,.86,light)
+     box(g,sign*1.19,89.67,3.89,.24,16.1,.32,light)
+     box(g,sign*.973,89.67,3.91,.076,16.1,.17,trim)
+     box(g,sign*1.53,89.67,3.39,.27,16.1,.46,light)
+     box(g,sign*1.78,89.67,1.02,.16,16.1,4.22,trim)
+     box(g,sign*1.89,89.67,-1.21,.21,16.1,.83,light)
    }
-   for(const [y,h,w,d,m] of [[84,.49,4.93,8.68,light],[84.36,.23,4.66,8.4,trim],
-       [122.63,.39,4.72,8.63,light],[122.97,.26,4.98,8.81,trim],[123.5,.83,5.25,9.03,stone],
-       [124.11,.37,5.56,9.22,light],[125.61,.28,5.74,9.43,light],[125.87,.17,5.93,9.64,trim]]){
-     box(g,0,y,.13,w,h,d,m)
+   for(const [y,h,b,d,m] of [[80.65,1.3,4.58,8.54,trim],[81.42,.25,4.37,8.28,light],
+       [81.64,.21,4.06,8.04,trim],[97.71,.26,3.98,8.18,light],[97.98,.29,4.26,8.32,trim],
+       [98.54,.87,4.71,8.62,stone],[99.08,.23,5.32,9.01,light],[99.61,.82,5.54,9.38,trim]]){
+     box(g,0,y,.13,b,h,d,m)
    }
-   box(g,0,126,0,5.4,4.53,8.4,light)
-   box(g,0,82,0,5,4,8.1,trim)
-   for(let k=0;k<4;k++)box(g,2.35+k*1.54,104,-1.7,.24,48,.97,bronze)
+   for(let k=0;k<4;k++)box(g,2.67+k*1.36,90,-1.88,.19,20,.68,bronze)
    for(let k=0;k<3;k++){
      const x=k*tau*147/288
-     box(g,x,127.31,3.63,1.17,1.52,3.19,stone)
-     box(g,x,127.61,3.66,1.39,.43,3.43,light)
-     box(g,x,126.36,3.47,.92,.55,2.77,trim)
-     box(g,x,126.17,3.31,.68,.27,2.44,light)
+     box(g,x,101.34,3.66,1.17,1.57,2.6,stone)
+     box(g,x,101.98,3.67,1.39,.43,3.02,light)
+     box(g,x,100.61,3.58,.92,.55,2.55,trim)
+     box(g,x,100.37,3.56,.68,.27,2.41,light)
    }
  })
- for(const [lo,hi,r,m] of [[128,130,149,trim],[130,134,150,light],[134,138,147,stone],[138,140,148,light],[140,144,146,rim],[144,147,144,seam]]){
-   disk(lo,hi,r,m,192)
- }
+ for(const [lo,hi,r,m] of [[100,100.29,148,light],[100.29,102.18,147,stone],
+   [102.18,103.41,150,light],[103.41,106.23,147,stone],[106.23,107.29,148,light],
+   [107.29,109,146,rim],[109,110,144,seam]])disk(lo,hi,r,m,192)
  copperShell(w,{copper,seam,rim})
- disk(287.6,289.2,24.5,trim)
- disk(289.2,290.3,24,light)
- disk(290,301,20,dark)
- ring(root,32,22,g=>{
-   box(g,0,295.5,0,1.76,11,2.3,light)
-   box(g,0,290.45,.27,2.25,1.66,2.91,trim)
-   box(g,0,300.65,.23,2.41,1,2.84,trim)
-   box(g,0,295.5,1.06,.48,9,.84,stone)
+ // The shell returns under the base moulding. The eagle and globe sit
+ // above the lantern, so the complete model still reaches 320 metres.
+ disk(265.45,267.18,25.5,trim)
+ disk(267.18,268.15,25,light)
+ disk(268.15,269.3,22.6,stone)
+ disk(269.3,297.27,17.2,dark)
+ ring(root,32,19.83,g=>{
+   box(g,0,283.29,0,1.73,28,2.45,light)
+   box(g,0,270.27,.27,2.25,1.94,2.91,trim)
+   box(g,0,296.44,.23,2.41,1.71,2.84,trim)
+   box(g,0,283.33,1.14,.48,24.37,.67,stone)
+   for(const s of [-1,1])box(g,s*.538,283.33,1.14,.18,24.37,.43,trim)
+   box(g,1.71,283.26,-2.6,.14,27.93,.31,bronze)
  })
- disk(300.9,302,24,light)
- disk(302,305,24,copper,96,13)
- disk(305,306,8,rim)
+ disk(297.23,298.8,22.23,light)
+ disk(298.8,299.27,22.81,trim)
+ disk(299.27,300.4,22.06,copper,96,21)
+ disk(300.4,304.71,21,copper,96,6.87)
+ disk(304.71,306,6.89,rim)
  lanternEagle(w,{metal,bronze,dark})
  return root
 }

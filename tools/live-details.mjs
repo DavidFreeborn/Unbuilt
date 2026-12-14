@@ -17,7 +17,7 @@ try{
  const links=await p.locator('a.open').evaluateAll(list=>list.map(x=>x.href))
  const all=Object.entries(views).flatMap(([id,views])=>views.map(([name])=>new URL('../Unbuilt.html?detail='+id+'-'+name+'#'+id,gallery).href))
  assert.deepEqual(links.sort(),all.sort())
- for(const [id,study] of [["air","Bridge"],["ouaga","Summit"],["governor","Threshold"],["governor","Roof"],["newton","Approach"],["globe","Steps"],["capitol","Landing"],["benard","Threshold"],["soviets","Cap"],["peak","Landing"],["peak","Bridge"],["peak","Drive"],["melnikov","Stairs"],["melnikov","Spiral"],['tatlin','Evening'],['newton','Tips'],['hassan','Chutes'],['soviets','Statue'],['soviets','Sleeve'],['soviets','Eyes'],['crescent','Chasing'],['soviets','Terraces'],['benard','Nopal'],['hassan','Band'],['bhoj','Shaft'],['attraction','Casements'],['melnikov','Ramp'],['capitol','Coping']]){
+ for(const [id,study] of [["air","Bridge"],["ouaga","Summit"],["governor","Threshold"],["governor","Roof"],["newton","Approach"],["globe","Steps"],["capitol","Landing"],["benard","Threshold"],["soviets","Cap"],["peak","Landing"],["peak","Bridge"],["peak","Drive"],["melnikov","Stairs"],["melnikov","Spiral"],['tatlin','Evening'],['newton','Tips'],['hassan','Chutes'],['soviets','Statue'],['soviets','Sleeve'],['soviets','Eyes'],['crescent','Chasing'],['soviets','Terraces'],['benard','Nopal'],['hassan','Band'],['bhoj','Shaft'],['attraction','Casements'],['melnikov','Ramp'],['capitol','Coping'],['hassan','Side'],['globe','Lookout'],['attraction','Balcony'],['attraction','Entrance'],['crescent','Socket'],['volkshalle','Portico']]){
    await p.goto(gallery+'#'+id+'-'+study)
    await p.locator('#'+id+'-'+study+' a.open').click()
    const c=p.locator('.stage canvas[data-triangles][data-detail="'+study+'"]')
@@ -32,5 +32,5 @@ try{
    console.log(id,study,pivot,hour)
  }
  assert.deepEqual(errors,[])
- console.log(all.length,'links and 28 interactive resets verified')
+ console.log(all.length,'links and 34 interactive resets verified')
 }finally{await browser.close()}

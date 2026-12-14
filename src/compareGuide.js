@@ -66,7 +66,9 @@ export function frame(view,ppm,offset=0,lift=0,overlap=false){
  const limit=Math.max(0,(total-height)/2)+height*.26
  lift=clamp(lift,-limit,limit)
  const y=ideal+lift
- const grid=ppm<=view.fit+.0001?folded(view,overlap):null
+ const fitted=!overlap&&ppm<=view.fit+.0001
+ const missing=fitted&&labels(view,{x,ppm}).length<view.items.length
+ const grid=fitted?folded(view,overlap,missing):null
  return {ppm,x,y,scroll,offset,lift,overlap,grid}
 }
 
@@ -84,6 +86,9 @@ const compact={
  ouaga:'Assembly',accra:'Accra',benard:'Legislature',melnikov:'Columbus',
  peak:'The Peak',skymile:'Sky Mile'
 }
+// Short place names fit the narrowest cells. Each link retains the
+// complete building and location in its title and accessible name.
+const narrow={bhoj:'Bhojpur',fuji:'Fuji',volkshalle:'Berlin',liverpool:'Liverpool',benard:'Mexico',melnikov:'Columbus',attraction:'Hotel',ouaga:'Assembly',governor:'Governor',air:'Tokyo'}
 export function labels(view,pose){
  if(pose.overlap)return []
  const {left,width,h,items}=view,{x,ppm}=pose
@@ -144,7 +149,9 @@ export function comparisonGuide(root){
    lines.innerHTML=marks.map(t=>`<div style="top:${t.y}px" class="comparison-tick${t.value?'':' datum'}"><span>${t.value}${t.value?'':' m'}</span></div>`).join('')
    const captions=grid?grid.rows.flatMap(row=>row.members.map(m=>{
      const pt=grid.positions.get(m)
-     return {site:m.site,name:compact[m.site.id],width:pt.width-1,centre:pt.x,top:row.label}
+     const id=m.site.id
+     const name=pt.width<64&&narrow[id]||compact[id]
+     return {site:m.site,name,width:pt.width-1,centre:pt.x,top:row.label}
    })):labels(view,pose)
    const html=captions.map(({site,name,width,centre,full,row,top})=>
      `<a class="chart-name${full?'':' short'}${row?' lower':''}" href="#${site.id}" data-label="${site.id}" title="${site.name}, ${site.place}" style="left:${centre}px;width:${width}px;${grid?"top:"+top+"px":""}"><span>${name}</span> <small>${fmt(site)}</small><span class="compare-sr">${site.name}, ${site.place}</span></a>`

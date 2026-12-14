@@ -4,17 +4,21 @@ The first five entries revise the models in the original gallery. I compared the
 
 ## Great Mosque of Hassan, Rabat
 
+[Archnet](https://www.archnet.org/sites/2557) records four stairways on the north, four on the west and three on the east, with ground rising to the south. In the reconstruction a continuous terrace connects the side doorways to the stairs. The flights, terrace widths and 1 in 30 approach gradient are inferred.
+
 The first minaret was too tall and narrow, with two separate fields of diamond ornament and a succession of similar windows. The [Rabat heritage foundation’s catalogue, page 85](https://fspcrabat.ma/wp-content/uploads/2023/01/Catalogue-FSPC-RABAT-3.pdf#page=85) shows the four different faces of the surviving tower and a projected elevation. Its 16 m shaft width and 85 m height above the court govern the new model. [Archnet](https://www.archnet.org/sites/2557) gives a slightly narrower 15 m shaft and describes the three courts and the transverse aisles. Accounts also differ on the surviving height, which is roughly 44–45 m.
 
 The revised shaft has a relatively plain lower stage, a separate arched recess, then three arches below a continuous interlaced screen. A smaller lantern rises behind the stepped parapet. The outer doors now have individual leaves, straps and projecting surrounds. The courtyard arcades have inset column shafts, curved openings and recessed back walls. Each roof has tile ribs and eaves. The platform adds 1.59 m to the height. Its depth, the upper ornament, roofs, fountains and doors are inferred. No modern mausoleum is included.
 
 ## Bhojeshwar Temple, Bhojpur
 
-[India’s UNESCO submission](https://whc.unesco.org/en/tentativelists/6733/) describes a surviving sanctuary about 20.1 m square, three blind balconies and a possible tower of at least 100 m. The model assumes the lower end of this estimate. It shows an imagined outer casing around the sanctuary. The masonry already standing at Bhojpur does not determine the full outline. [Adam Hardy](https://www.cardiff.ac.uk/__data/assets/pdf_file/0006/1344345/Dravida-Temples-in-the-Samaranganasutradhara-by-Adam-Hardy.pdf#page=5) interprets the temple in the Dravida tradition. The model explores the competing Bhumija interpretation given in the submission.
+[India’s UNESCO submission](https://whc.unesco.org/en/tentativelists/6733/) describes a surviving sanctuary about 20.1 m square, three blind balconies and a possible tower of at least 100 m. The model assumes the lower end of this estimate. It shows an imagined outer casing around the sanctuary. The masonry already standing at Bhojpur does not determine the full outline. In a later study, [Adam Hardy, p. 40](https://orca.cardiff.ac.uk/id/eprint/65757/1/3%20Hardy_Paramara%20book.pdf#page=6) revisits his earlier interpretation. Drawings A1 and B2 at the site support a seven-tier Bhumija tower about 100 m high. Its precise elevation remains uncertain.
 
 The old square tower had twelve identical horizontal divisions and a very abrupt setback at each course. [Krishna Deva’s description of Udayeshwara, pp. 98–99](https://ignca.gov.in/Asi_data/57638.pdf#page=109) supplies a local comparison. The new tower uses seven levels of diminishing height, with five vertical groups of miniature shrines in each quadrant. Each group leans into the curve of the tower. The four projecting bands have stepped facets and large floral roundels at their feet. I added mouldings, recessed door leaves, panelled balconies and carved pilasters. These patterns are interpretations. The religious figures of the comparison temple have not been transferred to Bhojpur.
 
 ## The Great Globe, Paris
+
+The gallery reaches a level lookout with a guardrail at its upper end. This landing is an interpretation of the route. The model omits the lifts and separate stairways.
 
 The design shown here is the reduced scheme in [Bonnier’s 1898 elevation and section](https://cafe-geo.net/wp-content/uploads/Dessin_du_Geographe_n20.pdf). The inner globe is approximately 26 m across, inside a 60 m structure. [Federico Ferretti](https://terrainmodels.ethz.ch/wp-content/uploads/2021/09/ferretti_2014.pdf#page=3) describes the earlier and much larger 127 m globe.
 

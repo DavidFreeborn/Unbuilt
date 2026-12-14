@@ -7,7 +7,7 @@ const {PI,sin,cos,sqrt}=Math,tau=2*PI
 // of curvature of the dome as the datum, not texture space.
 export function copperShell(w,{copper,seam,rim}){
  const {mesh,root,rand}=w
- const R=143,top=Math.acos(23/R),count=96,rows=44,panels=3
+ const R=143,rise=158,top=Math.acos(23/R),count=96,rows=44,panels=3
  const da=tau/count,db=top/rows
  const pos=[],rgb=[],idx=[],norm=[]
  const tone=(m,t=1,a=1,b=1)=>[m.color.r*t,m.color.g*t*a,m.color.b*t*b]
@@ -15,9 +15,10 @@ export function copperShell(w,{copper,seam,rim}){
  const vector=(a,b)=>[sin(a)*cos(b),sin(b),cos(a)*cos(b)]
  function vertex(a,b,h,t,m,du=0,dv=0){
    const [x,y,z]=vector(a,b)
-   const r=R+h
-   pos.push(r*x,147+r*y,r*z)
-   norm.push(...vector(a+du/Math.max(.28,cos(b)),b+dv))
+   const base=Math.atan2(R*y,rise*cos(b))
+   const n=vector(a,base)
+   pos.push(R*x+h*n[0],110+rise*y+h*n[1],R*z+h*n[2])
+   norm.push(...vector(a+du/Math.max(.28,cos(b)),base+dv))
    rgb.push(...m)
  }
  const quad=(a,b,c,d,m)=>{
@@ -83,17 +84,21 @@ export function copperShell(w,{copper,seam,rim}){
 // The paired shafts terminate in palm capitals. Each frond has two
 // recurved edges, a raised midrib and pairs of angled leaflets, all
 // meeting the same cast bell to avoid exposed sheet ends.
-export function palmCapital(w,x,z,{light,bronze,metal,gold,dark}){
+export function palmCapital(w,x,z,{light,bronze,metal,gold}){
  const {root,group,lathe,box,grid,paint}=w
  const g=group(root,0,z,x)
+ // The full-size mould is fitted between the necking and lintel.
+ // The tiny overlap seats the top course in the underside of the beam.
+ g.scale.set(.465,.464,.465)
+ g.position.y=39.009-60*g.scale.y
  const neck=[[2.885,54.276],[3.025,54.342],[3.113,54.401],[3.156,54.469],
    [3.169,54.531],[3.147,54.604],[3.09,54.678],[2.986,54.709],[2.973,54.776],
    [3.04,54.805],[3.104,54.924],[3.087,54.976],[3.105,55.034]]
- lathe(g,0,0,0,neck,metal,56)
+ lathe(g,0,0,0,neck,metal,44)
  const profile=t=>3.081+.081*t+.721*Math.max(0,t)**2.06
- lathe(g,0,0,0,Array.from({length:12},(_,j)=>[profile(j/11),54.981+3.895*j/11]),bronze,56)
+ lathe(g,0,0,0,Array.from({length:12},(_,j)=>[profile(j/11),54.981+3.895*j/11]),bronze,44)
  for(const [lo,r,h,m] of [[54.746,3.021,.052,gold],[54.94,3.128,.098,metal],[55.036,3.154,.083,gold],[58.707,3.924,.162,metal],[58.865,3.944,.085,gold],[58.949,3.965,.118,bronze]]){
-   lathe(g,0,0,0,[[r-.121,lo],[r,lo+.019],[r+.009,lo+h*.47],[r,lo+h-.018],[r-.129,lo+h]],m,48)
+   lathe(g,0,0,0,[[r-.121,lo],[r,lo+.019],[r+.009,lo+h*.47],[r,lo+h-.018],[r-.129,lo+h]],m,44)
  }
  box(g,0,59.149,0,7.943,.218,7.943,light)
  box(g,0,59.349,0,7.781,.209,7.781,light)
@@ -106,13 +111,13 @@ export function palmCapital(w,x,z,{light,bronze,metal,gold,dark}){
    const r=profile(v)+d
    return [r*sin(a),54.982+3.895*v,r*cos(a)]
  }
- for(let k=0;k<16;k++){
-   const angle=tau*k/16
+ for(let k=0;k<12;k++){
+   const angle=tau*k/12
    const shape=t=>sin(PI*t)**.57
    const depth=t=>.102+.083*t+.074*sin(PI*t)
    // The visible midrib is rolled from a narrow channel with a chase
    // either side. Its base turns back into the binding below.
-   grid(g,gold,8,10,(u,t,i)=>{
+   grid(g,gold,8,8,(u,t,i)=>{
      const x=2*u-1,v=.012+t*.956
      const a=angle+x*(.033-.016*t+.005*sin(PI*t))
      const q=[-.086,.107,.131,.084,.156,.084,.131,.107,-.086][i]
@@ -120,14 +125,14 @@ export function palmCapital(w,x,z,{light,bronze,metal,gold,dark}){
      return centre(a,v,d)
    })
    for(const s of [-1,1]){
-     for(let j=0;j<6;j++){
-       const base=.028+j*.128
-       const span=.16+.022*sin(PI*j/6)
-       const proj=(j+1)/6
-       const width=.105+.081*sin(.76*PI*proj)
+     for(let j=0;j<5;j++){
+       const base=.026+j*.157
+       const span=.193+.022*sin(PI*j/5)
+       const proj=(j+1)/5
+       const width=.135+.108*sin(.76*PI*proj)
        // A stepped ridge on the upper side casts its own shadow.
        // Points at both ends are tucked into the bronze ground.
-       grid(g,(j+k)%2===0?amber:oldGold,6,5,(u,t,i,l)=>{
+       grid(g,(j+k)%2===0?amber:oldGold,5,5,(u,t,i,l)=>{
          u=.5-.5*cos(PI*u)
          const rise=span*shape(u)*(.893+.09*cos(j))
          const spread=width*(.082+.918*u)
@@ -142,27 +147,27 @@ export function palmCapital(w,x,z,{light,bronze,metal,gold,dark}){
    }
    // A second, shorter wreath supports the flaring palms between the
    // ribs. The moulded edges of each leaf sink into the neck ring.
-   grid(g,metal,8,5,(u,t,i)=>{
+   grid(g,metal,8,4,(u,t,i)=>{
      const x=2*u-1,v=.011+.452*t
-     const a=angle+PI/16+.104*x*(.076+.924*(1-t)**.78)
+     const a=angle+PI/12+.137*x*(.076+.924*(1-t)**.78)
      const d=[-.126,.039,.082,.029,.157,.029,.082,.039,-.126][i]
      return centre(a,v,.035+d*shape(t))
    })
    // Inverted scallops return under the upper bead to close each bay.
    grid(g,metal,6,4,(u,t)=>{
-     const a=angle+PI/16+.176*(2*u-1)*(.186+.814*t)
+     const a=angle+PI/12+.233*(2*u-1)*(.186+.814*t)
      const v=.781+.196*t
      return centre(a,v,.028+sin(PI*u)*sin(PI*t)*.161)
    })
  }
  // A ring of ribbed bronze bosses just above the polished granite.
- grid(g,oldGold,240,4,(u,t)=>{
+ grid(g,oldGold,192,3,(u,t)=>{
    const a=u*tau,y=54.351+t*.333
    const r=3.129+.071*sin(PI*t)+.067*(.5+.5*cos(48*a))**.47*sin(PI*t)
    return [r*sin(a),y,r*cos(a)]
  })
  for(const [y,r] of [[54.365,3.182],[54.681,3.174],[58.765,3.948]]){
-   lathe(g,0,0,0,[[r-.081,y-.045],[r+.017,y-.04],[r+.04,y],[r+.017,y+.04],[r-.089,y+.045]],gold,64)
+   lathe(g,0,0,0,[[r-.081,y-.045],[r+.017,y-.04],[r+.04,y],[r+.017,y+.04],[r-.089,y+.045]],gold,44)
  }
 }
 

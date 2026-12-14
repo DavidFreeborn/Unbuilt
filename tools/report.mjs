@@ -21,6 +21,7 @@ function mesh(name,folder='models'){
  return {height:min[1]+size[1],width:size[0],depth:size[2],triangles:parts.reduce((n,p)=>n+p.triangles,0),materials:[...new Set(parts.map(p=>p.kind))]}
 }
 copyFileSync('qa/map-1440.png','preview.png')
+copyFileSync('qa/captions/3d-844.png',out+'/compare-landscape.png')
 for(const name of ['designs','eye','evening','visitors','time','notes','compare','compare-390','compare-768','map-390','phone','still','fallback-comparison','zoom-native-map','zoom-native-compare','zoom-native-tatlin']){
  copyFileSync('qa/'+name+'.png',out+'/'+name+'.png')
 }

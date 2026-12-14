@@ -34,7 +34,23 @@ for(const name of process.argv.length>2?process.argv.slice(2):new Set(sites.flat
      features[i*6+j]=i8[i*stride+j+stride-6]/127
      features[i*6+j+3]=vertices[i*stride+j+stride-3]/255
    }
-   const desired=Math.min(triangles,Math.max(250,Math.floor(triangles*goal/total)))
+   // The central marble ribs run from 125 to 276 m above the 3.5 m
+   // plinth. Pin cross-sections about every 14 m and both ends. Otherwise
+   // the thin tubes collapse to long chords through the curved tower.
+   let reserved=0
+   if(name==='attraction'&&b.kind==='marble'){
+     for(let i=0;i<count;i++){
+       const h=coordinates[i*3+1]+header.min[1]-128.5
+       const x=coordinates[i*3]+header.min[0],z=coordinates[i*3+2]+header.min[2]
+       // Window edges share the marble finish. Only pin the 18 radial ribs.
+       const step=Math.PI/9,a=step*Math.round(Math.atan2(x,z)/step)
+       if(Math.abs(x*Math.cos(a)-z*Math.sin(a))>.32)continue
+       if(h>=-1&&(h<=1||h>=150||Math.abs(h-14*Math.round(h/14))<2.25))locked[i]=1
+     }
+     for(const i of indices)reserved+=locked[i]
+     reserved=Math.ceil(reserved/3)
+   }
+   const desired=Math.min(triangles,reserved+Math.max(250,Math.floor(triangles*goal/total)))
    const simplify=flags=>reducer.simplifyWithAttributes(indices,coordinates,3,features,6,[.001,.001,.001,.002,.002,.002],locked,desired*3,.0025,flags)[0]
    let index=desired===triangles?indices:simplify(['Permissive','Prune'])
    // Meshoptimizer can prune an entire disconnected ornament, even if

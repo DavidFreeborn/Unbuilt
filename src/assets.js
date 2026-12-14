@@ -5,8 +5,9 @@ export function asset(file){
   if(!globalThis.unbuiltFiles){
     const url='./'+file
     if(typeof window==='undefined')return url
+    if(/[/](?:hassan|globe|attraction|volkshalle|crescent)[.-]/.test(file))return url+'?v=review-1'
     if(/[/]soviets[.-]/.test(file))return url+'?v=grip-2'
-    if(/[/](?:newton|globe|capitol|benard|peak|melnikov|ouaga|governor|air)[.-]/.test(file))return url+'?v=access-1'
+    if(/[/](?:newton|capitol|benard|peak|melnikov|ouaga|governor|air)[.-]/.test(file))return url+'?v=access-1'
     return url
   }
   if(!cache.has(file)){
