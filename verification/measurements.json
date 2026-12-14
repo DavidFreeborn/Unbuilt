@@ -150,12 +150,12 @@
     "title": "Volkshalle",
     "place": "Berlin",
     "year": "1939",
-    "estimated": false,
+    "estimated": true,
     "main": {
       "height": 319.9999999268189,
       "width": 351,
       "depth": 389.5,
-      "triangles": 1147856,
+      "triangles": 1185308,
       "materials": [
         "stone",
         "limestone",
@@ -172,7 +172,7 @@
       "height": 319.9999999268189,
       "width": 351,
       "depth": 389.5,
-      "triangles": 83975,
+      "triangles": 79979,
       "materials": [
         "stone",
         "limestone",
@@ -263,7 +263,7 @@
       "height": 101,
       "width": 180.39999961853027,
       "depth": 163.7099999976158,
-      "triangles": 1363258,
+      "triangles": 1368106,
       "materials": [
         "ashlar",
         "copper",
@@ -280,7 +280,7 @@
       "height": 101,
       "width": 180.39999961853027,
       "depth": 163.7099999976158,
-      "triangles": 52002,
+      "triangles": 51978,
       "materials": [
         "ashlar",
         "copper",
@@ -407,7 +407,7 @@
       "height": 300.000000038147,
       "width": 192.74999999642372,
       "depth": 192.74999999642372,
-      "triangles": 890420,
+      "triangles": 1010936,
       "materials": [
         "copper",
         "gold",
@@ -423,7 +423,7 @@
       "height": 300.000000038147,
       "width": 192.74999999642372,
       "depth": 192.74999999642372,
-      "triangles": 96942,
+      "triangles": 86511,
       "materials": [
         "copper",
         "gold",
@@ -455,9 +455,9 @@
     "estimated": true,
     "main": {
       "height": 86.58999994277954,
-      "width": 142.45999999761585,
-      "depth": 198.03399694097044,
-      "triangles": 1401354,
+      "width": 157.60000610351562,
+      "depth": 204.94000000953673,
+      "triangles": 1406340,
       "materials": [
         "ashlar",
         "stone",
@@ -473,9 +473,9 @@
     },
     "scale": {
       "height": 86.58999994277954,
-      "width": 142.45999999761585,
-      "depth": 198.03399694097044,
-      "triangles": 51866,
+      "width": 157.60000610351562,
+      "depth": 204.94000000953673,
+      "triangles": 49856,
       "materials": [
         "ashlar",
         "stone",
@@ -555,7 +555,7 @@
       "height": 59.999999895095826,
       "width": 54.54800000106204,
       "depth": 54.54800000106204,
-      "triangles": 349780,
+      "triangles": 353660,
       "materials": [
         "ashlar",
         "glass",
@@ -573,7 +573,7 @@
       "height": 59.999999895095826,
       "width": 54.54800000106204,
       "depth": 54.54800000106204,
-      "triangles": 56795,
+      "triangles": 56922,
       "materials": [
         "ashlar",
         "glass",
