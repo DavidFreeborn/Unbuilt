@@ -2,7 +2,7 @@
 
 The building dimensions and design history are in the [architectural notes](monuments.md#palace-of-the-soviets). The reconstruction uses the 1939 proposal. It interprets the small details that would have been visible at the scale of the planned monument.
 
-In the [1939 discussion](https://tehne.com/event/arhivsyachina/arhitektura-dvorca-sovetov-1939), G. I. Kepinov describes the hand holding a cap («руки, держащей шапку»). The [longitudinal section](https://tehne.com/assets/i/upload/event/arhitektura-dvortca-sovetov-1939jpg_page107.jpg) places the free arm down by the coat. The model gives this hand a soft cap held by its peak. The cut, grip and folds are inferred. In [his letter of 8 August 1940](https://oms.ru/sergej-merkurov-dvorets-sovetov), Merkurov described the exhibited figure as an experimental study. The pose here belongs to that stage of the design.
+In the [1939 discussion](https://tehne.com/event/arhivsyachina/arhitektura-dvorca-sovetov-1939), G. I. Kepinov describes the hand holding a cap («руки, держащей шапку»). The [longitudinal section](https://tehne.com/assets/i/upload/event/arhitektura-dvortca-sovetov-1939jpg_page107.jpg) places the free arm down by the coat. The fingers close around the folded crown of a soft cap beside the thigh. The cut, grip and folds are inferred. In [his letter of 8 August 1940](https://oms.ru/sergej-merkurov-dvorets-sovetov), Merkurov described the exhibited figure as an experimental study. The pose here belongs to that stage of the design.
 
 ## Summit figure
 

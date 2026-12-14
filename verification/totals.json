@@ -1,18 +1,18 @@
 {
   "fifth": {
-    "faces": 13320910,
-    "vertices": 16528011,
-    "vertexBytes": 479312319,
-    "indexBytes": 151751256,
+    "faces": 13330434,
+    "vertices": 16532689,
+    "vertexBytes": 479447981,
+    "indexBytes": 151865544,
     "visitors": 1484492,
-    "standaloneBytes": 133661347
+    "standaloneBytes": 133668186
   },
   "sixth": {
-    "faces": 15321450,
-    "vertices": 15867789,
-    "vertexBytes": 344935329,
-    "indexBytes": 175504344,
+    "faces": 15330974,
+    "vertices": 15872422,
+    "vertexBytes": 345032622,
+    "indexBytes": 175618632,
     "visitors": 1484492,
-    "standaloneBytes": 121830433
+    "standaloneBytes": 121839131
   }
 }

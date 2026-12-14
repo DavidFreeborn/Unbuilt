@@ -54,7 +54,8 @@ for(const folder of ['models','scale'])test('Moscow '+folder+' mesh retains the 
   assert.ok(Math.abs(crown-416.5)<.02&&Math.abs(feet-316.5)<.05,[feet,crown])
   assert.ok(tip[2]>54&&Math.abs(tip[0])<6&&tip[1]>400&&tip[1]<414,tip)
   assert.ok(statue.some(([x,y,z])=>z< -17&&y>355&&y<368&&Math.abs(x)<9),'left arm down')
-  assert.ok(statue.some(([x,y,z])=>x< -5&&z< -23&&y>345&&y<353),'cap below the lowered hand')
+  assert.ok(statue.some(([x,y,z])=>x< -3&&x> -7&&z< -19&&y>351&&y<353.3),'folded cap below the lowered hand')
+  assert.ok(statue.every(([,y,z])=>y>=360||z>=-23),'cap stays close to the thigh')
   if(folder==='models'){
     assert.ok(statue.every(([x,y,z])=>y>316.52||Math.hypot(x,z)<rim-.02),'both soles sit on the plinth')
     assert.ok(statue.some(([,y,z])=>z>tip[2]-7&&y<tip[1]-3),'other fingers folded')
@@ -65,7 +66,7 @@ for(const folder of ['models','scale'])test('Moscow '+folder+' mesh retains the 
     assert.ok(Math.abs(a-63.5)<1&&Math.abs(b-40.5)<1&&Math.abs(c-27.5)<1&&Math.abs(d-22.5)<1,JSON.stringify(slices))
   }
 })
-test('The left fingers hold the visor and the visor meets the crown',async()=>{
+test('The folded cap is centred under the left fist with a broad grip and an attached peak',async()=>{
   const T=await import('three')
   const {studio}=await import('../src/models/monumental.js')
   const {figure}=await import('../src/models/lenin.js')
@@ -75,24 +76,45 @@ test('The left fingers hold the visor and the visor meets the crown',async()=>{
   const hand=shop.root.getObjectByName('Left hand')
   const cap=shop.root.getObjectByName('Cap')
   const visor=cap.getObjectByName('Visor')
-  const shell=cap.children[0]
-  // Cast along each longitudinal rail of the bill. A ray may only hit
-  // within the length of its own segment, never beyond the mesh.
-  const p=visor.geometry.attributes.position
-  const {wrap}=visor.geometry.userData
-  const step=wrap+1
-  const pos=i=>new T.Vector3().fromBufferAttribute(p,i).applyMatrix4(visor.matrixWorld)
-  const ray=new T.Raycaster()
-  for(const [surface,label] of [[hand,'grip'],[shell,'crown']]){
-    let contacts=0
-    for(let u=0;u<wrap;u+=2){
-      for(let i=u;i+step<p.count;i+=step){
-        const a=pos(i),d=pos(i+step).sub(a)
+  const crown=cap.getObjectByName('Folded crown')
+  const at=(o,i)=>new T.Vector3().fromBufferAttribute(o.geometry.attributes.position,i).applyMatrix4(o.matrixWorld)
+  function occupied(o,limit=Infinity){
+    const box=new T.Box3()
+    for(const i of new Set(o.geometry.index.array)){
+      const p=at(o,i)
+      if(p.y<limit)box.expandByPoint(p)
+    }
+    return box
+  }
+  // The old visor touched the hand, but left the cap displaced laterally
+  // by more than the width of the fist. Check the silhouette in both axes.
+  const fist=occupied(hand,360)
+  const cloth=occupied(crown).union(occupied(visor))
+  const delta=cloth.getCenter(new T.Vector3()).sub(fist.getCenter(new T.Vector3()))
+  assert.ok(Math.hypot(delta.x,delta.z)<2.1,'mass of the cap under the hand')
+  const drop=fist.min.y-cloth.min.y
+  assert.ok(drop>3&&drop<5.5,'cap projects '+drop+' m below the fingers')
+  assert.ok(cloth.max.y-fist.min.y>2.5,'cloth gathered into the fist')
+
+  // Trace closed cross sections of the two pieces. A point contact or
+  // a single corner of the bill in the fingers must not count as a grip.
+  function contactRows(piece,other){
+    const step=piece.geometry.userData.wrap+1
+    const n=piece.geometry.attributes.position.count
+    const ray=new T.Raycaster()
+    let touched=0
+    for(let row=0;row<n;row+=step*2){
+      let hits=0
+      for(let i=row;i<row+step-1;i++){
+        const a=at(piece,i),d=at(piece,i+1).sub(a)
         ray.far=d.length()
+        if(!ray.far)continue
         ray.set(a,d.normalize())
-        if(ray.intersectObject(surface,false).length){contacts++;break}
+        if(ray.intersectObject(other,false).length&&++hits>=2){touched++;break}
       }
     }
-    assert.ok(contacts>=3,label+' touches only '+contacts+' rails')
+    return touched
   }
+  assert.ok(contactRows(crown,hand)>=10,'fingers wrap the gathered crown')
+  assert.ok(contactRows(visor,crown)>=4,'peak is set into the band')
 })

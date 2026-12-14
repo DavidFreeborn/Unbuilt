@@ -444,8 +444,8 @@ export function figure({root,group,paint,grid,mesh,ellipsoid}){
      // the outer edge of the ring finger cannot inherit the little finger's bend.
      const little=smooth((-z0-30-.28*(u-95))/7)
      const ring=smooth((-z0-5-.158*(u-95))/8)
-     const length=1-.156*little-.046*ring
-     const curl=(out?1-pole:.71-.21*pole)*(1-big)
+     const length=out?1-.156*little-.046*ring:1-.021*little-.021*ring
+     const curl=(out?1-pole:.746-.036*pole-.028*little-.024*ring)*(1-big)
      const amount=smooth((u-50)/55)
      p.x+=((u-74)*.275*amount+5.6*t)*(1-big)
      p.z+=((1.5-joint*.19)*spread-5.9*t)*(1-big)
@@ -462,53 +462,99 @@ export function figure({root,group,paint,grid,mesh,ellipsoid}){
        p.x+=pole*smooth((u-92)/61)*6.3*(1-big)
        p.z-=big*smooth((u-42)/58)*33
        p.y+=big*smooth((u-55)/58)*12
-     }else p.z-=big*smooth((u-42)/58)*17
+     }else{
+       const thumbTurn=big*smooth((u-48)/55)
+       p.z+=1.26*little*smooth((u-91)/41)-thumbTurn*49.5
+       p.y-=thumbTurn*2.7
+       p.x-=thumbTurn*15.8
+       // Fold the fingertips back into the palm around the gathered cloth.
+       p.x+=smooth((u/length-136)/46)*(1-big)*(9+4*ring-12*little)
+     }
      vertices.push(p.multiplyScalar(out?.064:.058))
      colour.push(value,value,value)
    }
    const palm=anatomy(layer,skin,smoothPatch(vertices,palmFaces,.327),palmFaces)
    palm.geometry.setAttribute('color',new T.Float32BufferAttribute(colour,3))
    if(!out){
-     // Kepinov describes a hand holding a cap in the 1939 discussion.
-     // Work in the fingers' own frame. The underside, sweatband, crown
-     // and seams deform together where the fingers pinch the peak.
+     // In the 1939 silhouettes the cloth is gathered in the lowered fist.
+     // The fold, the cut of the peak and the grip are inferred. Cross sections
+     // run from the short peak to the heel of the cap in the wrist frame.
      palm.name='Left hand'
      const cap=group(layer)
      cap.name='Cap'
-     const xyz=(h,p,q)=>[h-1.59,-11.06+.686*p+.728*q,-7.81+.728*p-.686*q]
-     const profile=[[0,3.89],[.29,3.65],[.53,3.06],[.72,2.02],
-       [.743,.83],[.747,.14],[.77,0],[.81,.04],[.819,.31],[.827,1.05],
-       [.892,1.16],[1.01,1.28],[1.035,1.61],[1.016,1.99],[.93,2.77],
-       [.8,3.26],[.58,3.97],[.32,4.35],[0,4.51]]
-     const shell=(a,t)=>{
-       let [r,h]=interp(profile,t)
-       const top=smooth((t-.5)*6),fold=smooth((t-.49)*14)*smooth((1-t)*5)
-       const roll=sin(5*a+.34)+.61*cos(3*a+1.1)
-       const crease=gauss(sin(4*a),.138)
-       const pinch=gauss(sin(a*.5),.31)
-       r+=fold*(.025*roll-.018*crease-.057*gauss(h-1.93+.14*roll,.26)+.009*sin(13*a+h))
-       h+=r*(.13*roll-.75*pinch*top-.064*crease*fold+.035*sin(11*a-.4*h))
-       return xyz(h,5.77*r*cos(a)+.91*pinch*r*top-.63*(1-r),4.94*r*sin(a))
+     // z, horizontal centre, band elevation, half width, crown height
+     const sections=[
+       [-5.27,-1.4,-8.74,0,0],[-5.13,-1.4,-8.87,.9,.91],
+       [-4.81,-1.46,-9.11,1.6,1.77],[-4.14,-1.52,-9.38,2.12,2.61],
+       [-3.15,-1.48,-9.42,2.47,2.82],[-2.18,-1.43,-9.61,2.54,3.42],
+       [-1.24,-1.27,-9.74,2.44,4.4],[-.19,-1.01,-9.83,2.28,4.86],
+       [.79,-.75,-9.73,2.1,4.34],[1.62,-.44,-9.54,1.89,3.62],
+       [2.22,-.16,-9.37,1.63,2.73],[2.78,.05,-9.16,1.36,2.29],
+       [3.32,.24,-8.92,.93,1.79],[3.56,.32,-8.59,.56,1.1],[3.68,.33,-8.24,0,0]]
+     // A soft crown falls over a rolled band and folds up into the lining.
+     const cross=[[-1,.39],[-.94,.59],[-.68,.82],[-.32,.972],
+       [0,1],[.29,.983],[.67,.85],[.91,.65],[1,.48],[.96,.35],
+       [.9,.297],[.757,.212],[.739,.181],[.752,.154],[.73,.031],
+       [.69,0],[.62,.014],[.604,.104],[.56,.128],[.53,.095],[.31,.09],
+       [.062,.19],[-.27,.123],[-.56,.082],[-.609,.015],[-.709,0],
+       [-.77,.05],[-.8,.18],[-.92,.224],[-1,.32],[-1,.39]]
+     function place(x,y,z){
+       const free=smooth((-y-5.18)/3.65)
+       const turn=.234*free
+       const tilt=.139*free
+       const dx=x+1.56,dy=y+6.3
+       const height=dy*cos(tilt)-dx*sin(tilt)-1.04*free
+       return [dx*cos(tilt)+dy*sin(tilt)-1.56+.47*free,
+         height*cos(turn)+z*sin(turn)-6.3,z*cos(turn)-height*sin(turn)-1.21*free]
      }
-     surface(cap,suit,112,54,(u,t)=>shell(tau*u,t),true)
-     for(const t of [7/18,9/18])stroke(cap,press,108,u=>shell(tau*u,t),.069)
-     for(let i=0;i<8;i++)stroke(cap,press,38,u=>shell(tau*i/8,.61+u*.39),.035)
-     ellipsoid(cap,...shell(0,1),.128,.36,.36,press,24,10)
-     // A cupped peak narrowing between the folded fingers and thumb.
-     const bill=(a,t)=>{
-       const u=sin(a),w=cos(a)
-       const p=mix(3.26+1.25*w*w,10.05-1.37*u*u,t)
-       const q=u*(3.19-1.06*t-1.07*t*t)
-       return xyz(.54-.88*t-.57*u*u+.13*w+.13*sin(t*PI)+.14*u,p,q)
+     const cloth=(u,t)=>{
+       const [z,c,y,w,h]=interp(sections,t)
+       const [a,b]=interp(cross,u)
+       const lift=h*b
+       const press=smooth((z+4.16)/1.05)*smooth((2.95-z)/1.45)
+       const pinch=press*smooth((y+lift+8.91)/2.24)
+       const draw=smooth((b-.16)/.46)
+       const pleats=.093*sin(4.8*z-1.4*b+.72*a)+.078*sin(2.47*z+3.6*b)
+         -.22*gauss(z+.79-2.1*(b-.5),.3)-.17*gauss(z+1.94+.83*(b-.4),.31)
+       const side=w*a*(1-.045*draw*press)
+       // The pinched folds spread towards the stiffer lower band.
+       const drape=.27*gauss(z+.84+1.39*(1-b),.31)+.21*gauss(z-.46-.51*(1-b),.24)
+       const gather=gauss(y+lift+7.77,1.04)*smooth((b-.23)/.3)
+       const xx=mix(c+side,-2.13+.67*a,pinch)+(1-.82*pinch)*draw*pleats*.55*w-drape*gather*a
+       const yy=y+lift+w*(.04*sin(.9*z+.71*a)+.073*a*a-.016*cos(z*1.82+2*a))
+         +draw*w*.04*cos(z*2.4-3*a)-.49*drape*gather
+       return place(xx,yy,z+w*(.054*sin(3*b+1.8*a)-.04*a))
      }
-     const peak=surface(cap,press,48,24,(u,t)=>bill(tau*u,t))
-     peak.name='Visor'
-     for(const t of [0,1])grid(cap,press,40,2,(u,v)=>{
-       const a=Math.asin(2*u-1)
-       const front=bill(a,t),back=bill(PI-a,t)
-       return [mix(back[0],front[0],v),front[1],front[2]]
-     },!!t)
-     stroke(cap,suit,42,u=>bill((u-.5)*PI,.946),.046)
+     const crown=surface(cap,suit,120,88,cloth,true)
+     const band=[]
+     for(let j=0;j<=88;j++)for(let i=0;i<=120;i++){
+       const roll=i/4
+       const leather=smooth((roll-12.1)/.77)*smooth((27.7-roll)/.71)
+       const patina=1-.18*leather-.31*smooth((roll-15.4)/1.9)*smooth((25-roll)/1.86)
+       band.push(patina,patina,patina)
+     }
+     crown.geometry.setAttribute('color',new T.Float32BufferAttribute(band,3))
+     crown.name='Folded crown'
+     // The visor curves up at the corners and rolls down at the nose.
+     const peak=(a,t)=>{
+       const q=sin(a),s=cos(a),bend=t*t
+       const w=(1.16+.68*smooth(t*1.32))*sqrt(max(0,1-bend))
+       return place(-1.45+q*w+.18*t,-8.76-1.65*t+1.02*bend+.14*q*q*(1-bend)+s*.152*sqrt(max(0,1-bend)),
+         -3.08-3.51*t+.19*q*q*(1-bend))
+     }
+     const visor=surface(cap,press,52,32,(u,t)=>peak(tau*u,t))
+     visor.name='Visor'
+     for(const sign of [-1,1]){
+       stroke(cap,press,63,u=>cloth((sign>0?12.2:27)/30,u),u=>.051*sin(PI*u)**.44)
+       stroke(cap,suit,70,u=>cloth((sign>0?15:25)/30,u),u=>.049*sin(PI*u)**.42)
+       stroke(cap,suit,49,u=>peak(sign*PI/2,sin(u*PI*.5)),.066)
+     }
+     // The side darts converge into the gathered fold at the knuckles.
+     for(const side of [-1,1]){
+       const dart=t=>cloth((4+side*(3.87-2.7*sin(PI*t)**.85))/30,t)
+       stroke(cap,press,76,dart,t=>.032*sin(PI*t))
+     }
+     stroke(cap,press,65,t=>cloth((4.14+.5*sin(t*PI))/30,t),t=>.042*sin(PI*t))
    }
  }
 
